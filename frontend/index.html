@@ -1,0 +1,3439 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سیستم داروخانه - گزارش پیشرفته</title>
+
+<style>
+/* ─── تعریف فونت IRANYekan ─── */
+@font-face {
+    font-family: 'IRANYekan';
+    src: url('/fonts/IRANYekan/iranyekanwebregular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'IRANYekan';
+    src: url('/fonts/IRANYekan/iranyekanwebmedium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'IRANYekan';
+    src: url('/fonts/IRANYekan/iranyekanwebbold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+/* ─── تنظیمات اصلی ─── */
+:root{
+  --bg:#f0f2f5;
+  --surface:#ffffff;
+  --card:#ffffff;
+  --border:#e2e8f0;
+  --primary:#2563eb;
+  --success:#16a34a;
+  --danger:#dc2626;
+  --warn:#f59e0b;
+  --info:#0891b2;
+  --purple:#8b5cf6;
+  --pink:#ec4899;
+  --teal:#14b8a6;
+  --muted:#6b7280;
+  --text:#1e293b;
+  --text2:#475569;
+  --shadow:0 1px 3px rgba(0,0,0,0.08);
+  --shadow-lg:0 4px 20px rgba(0,0,0,0.12);
+  --radius:12px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'IRANYekan', 'Segoe UI', Tahoma, sans-serif;font-size:14px;min-height:100vh}
+.shell{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:220px;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;padding:16px 0;flex-shrink:0;box-shadow:2px 0 8px rgba(0,0,0,0.04)}
+.logo{padding:0 16px 20px;font-size:18px;font-weight:700;color:var(--primary);border-bottom:1px solid var(--border);margin-bottom:12px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;transition:.2s;color:var(--text2);font-size:13px;border-radius:8px;margin:0 8px}
+.nav-item:hover{background:var(--bg);color:var(--text)}
+.nav-item.active{background:rgba(37,99,235,0.08);color:var(--primary);border-right:3px solid var(--primary);border-radius:8px}
+.nav-icon{font-size:16px;width:20px;text-align:center}
+.main{flex:1;overflow-y:auto;padding:24px;background:var(--bg)}
+.page{display:none}.page.active{display:block}
+.page-title{font-size:20px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card-title{font-size:14px;font-weight:600;color:var(--text2);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.form-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;align-items:flex-end}
+.form-group{display:flex;flex-direction:column;gap:4px;flex:1;min-width:150px}
+label{font-size:12px;color:var(--text2);font-weight:500}
+input,select{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-size:13px;outline:none;transition:.2s;font-family:inherit;width:100%}
+input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,0.12)}
+.btn{padding:8px 18px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;transition:.2s;font-family:inherit;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:#1d4ed8}
+.btn-success{background:var(--success);color:#fff}.btn-success:hover{background:#15803d}
+.btn-danger{background:var(--danger);color:#fff}.btn-danger:hover{background:#b91c1c}
+.btn-warn{background:var(--warn);color:#fff}.btn-warn:hover{background:#d97706}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text2)}.btn-outline:hover{border-color:var(--primary);color:var(--primary)}
+.btn-sm{padding:4px 12px;font-size:12px;border-radius:6px}
+.tbl-wrap{overflow:auto;border-radius:10px;border:1px solid var(--border);background:var(--surface);max-height:75vh;position:relative}
+.tbl-wrap::-webkit-scrollbar{width:10px;height:10px}
+.tbl-wrap::-webkit-scrollbar-track{background:var(--bg);border-radius:5px}
+.tbl-wrap::-webkit-scrollbar-thumb{background:var(--primary);border-radius:5px;border:2px solid var(--bg)}
+.tbl-wrap::-webkit-scrollbar-thumb:hover{background:#1d4ed8}
+.tbl-wrap::-webkit-scrollbar-corner{background:var(--bg)}
+table{width:100%;border-collapse:collapse;min-width:1600px}
+th{background:var(--bg);padding:10px 12px;text-align:right;font-size:12px;color:var(--text2);font-weight:600;white-space:nowrap;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:10}
+/* ─── هدر و جمع انتهای جدول همیشه قابل مشاهده باشند ─── */
+.tbl-wrap > table > thead > tr > th{
+    position:sticky !important;
+    top:0 !important;
+    z-index:30 !important;
+    background:var(--bg) !important;
+    box-shadow:0 2px 4px rgba(0,0,0,.08);
+}
+.tbl-wrap > table > tfoot > tr > td{
+    position:sticky;
+    bottom:0;
+    z-index:25;
+    background:var(--surface) !important;
+    border-top:3px solid var(--primary);
+    font-weight:800;
+    white-space:nowrap;
+    box-shadow:0 -2px 5px rgba(0,0,0,.08);
+}
+.tbl-wrap > table > tfoot > tr > td.total-label{
+    color:var(--primary);
+    background:var(--bg) !important;
+}
+td{padding:10px 12px;border-top:1px solid var(--border);font-size:13px;vertical-align:middle}
+
+/* ─── ستون‌های قابل کلیک ─── */
+.clickable-header {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+    position: relative;
+}
+.clickable-header:hover {
+    background: var(--primary) !important;
+    color: #fff !important;
+}
+.clickable-header.active {
+    background: var(--primary) !important;
+    color: #fff !important;
+}
+.clickable-header .icon {
+    display: inline-block;
+    margin-right: 4px;
+    transition: transform 0.3s ease;
+}
+.clickable-header.active .icon {
+    transform: rotate(180deg);
+}
+.clickable-header .badge-count {
+    background: rgba(255,255,255,0.2);
+    padding: 0 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    margin-right: 4px;
+}
+
+/* ─── سلول‌های ستون شماره ─── */
+.number-cell {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.number-cell.expanded {
+    background: rgba(37, 99, 235, 0.08) !important;
+}
+.sub-detail-cell {
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background: rgba(37, 99, 235, 0.04);
+    margin: 1px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.sub-detail-cell .name {
+    color: var(--text2);
+    font-weight: 500;
+}
+.sub-detail-cell .amount {
+    font-weight: 600;
+    color: var(--primary);
+}
+.sub-detail-cell .amount.green { color: var(--success); }
+.sub-detail-cell .amount.purple { color: var(--purple); }
+.sub-detail-cell .amount.pink { color: var(--pink); }
+.sub-detail-cell .amount.orange { color: var(--warn); }
+.sub-detail-cell .amount.teal { color: var(--teal); }
+.sub-detail-cell .amount.red { color: var(--danger); }
+
+/* ─── رنگ‌بندی فاکتورها ─── */
+tr.row-paid td {
+    background: rgba(22, 163, 74, 0.15) !important;
+    border-left: 4px solid #16a34a !important;
+}
+tr.row-paid:hover td {
+    background: rgba(22, 163, 74, 0.25) !important;
+}
+tr.row-unpaid td {
+    background: rgba(220, 38, 38, 0.1) !important;
+    border-left: 4px solid #dc2626 !important;
+}
+tr.row-unpaid:hover td {
+    background: rgba(220, 38, 38, 0.2) !important;
+}
+tr.row-no-payment td {
+    background: #e5e7eb !important;
+    border-left: 4px solid #6b7280 !important;
+    color: #4b5563 !important;
+}
+tr.row-no-payment:hover td {
+    background: #d1d5db !important;
+}
+tr.row-insurance-only td {
+    background: rgba(139, 92, 246, 0.15) !important;
+    border-left: 4px solid #8b5cf6 !important;
+}
+tr.row-insurance-only:hover td {
+    background: rgba(139, 92, 246, 0.25) !important;
+}
+tr.row-empty td {
+    background: rgba(245, 158, 11, 0.12) !important;
+    border-left: 4px solid #f59e0b !important;
+}
+tr.row-empty:hover td {
+    background: rgba(245, 158, 11, 0.22) !important;
+}
+tr:hover td {
+    background: var(--bg) !important;
+}
+
+/* ─── جمع‌بندی پایین جدول ─── */
+.table-footer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.table-footer .total-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: var(--bg);
+}
+.table-footer .total-item .label {
+    color: var(--text2);
+    font-weight: 500;
+}
+.table-footer .total-item .value {
+    color: var(--primary);
+}
+.table-footer .total-item .value.green { color: var(--success); }
+.table-footer .total-item .value.red { color: var(--danger); }
+.table-footer .total-item .value.purple { color: var(--purple); }
+.table-footer .total-item .value.pink { color: var(--pink); }
+.table-footer .total-item .value.teal { color: var(--teal); }
+.table-footer .total-item .value.orange { color: var(--warn); }
+.table-footer .total-item .value.info { color: var(--info); }
+
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-ok{background:rgba(22,163,74,0.12);color:var(--success)}
+.b-err{background:rgba(220,38,38,0.12);color:var(--danger)}
+.b-warn{background:rgba(245,158,11,0.12);color:var(--warn)}
+.b-info{background:rgba(8,145,178,0.12);color:var(--info)}
+.b-purple{background:rgba(139,92,246,0.12);color:var(--purple)}
+.b-pink{background:rgba(236,72,153,0.12);color:var(--pink)}
+.b-blue{background:rgba(37,99,235,0.12);color:var(--primary)}
+.b-gray{background:rgba(107,114,128,0.12);color:var(--muted)}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 24px;font-size:13px;z-index:9999;transition:.3s;opacity:0;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,0.12)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.success{border-color:var(--success);color:var(--success)}
+.toast.warning{border-color:var(--warn);color:var(--warn)}
+.toast.error{border-color:var(--danger);color:var(--danger)}
+.placeholder{text-align:center;padding:40px;color:var(--muted)}
+.pi{font-size:40px;margin-bottom:8px}
+
+.toolbar{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:12px 16px;
+    margin-bottom:12px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+}
+.toolbar .select-group{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+.toolbar .select-group input[type="checkbox"]{
+    width:18px;height:18px;cursor:pointer;
+}
+.toolbar .select-group label{
+    font-size:13px;cursor:pointer;color:var(--text2);margin:0;
+}
+.toolbar .selected-count{
+    font-size:12px;color:var(--muted);
+}
+.toolbar .actions{
+    display:flex;gap:8px;flex-wrap:wrap;margin-right:auto;
+}
+
+.summary-advanced{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:10px;
+    margin-top:16px;
+    padding:16px 18px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+.summary-advanced .stat-item{
+    text-align:center;
+    padding:6px 8px;
+    border-radius:8px;
+    background:var(--bg);
+}
+.summary-advanced .stat-item .num{
+    font-size:18px;font-weight:700;
+}
+.summary-advanced .stat-item .lbl{
+    font-size:11px;color:var(--muted);margin-top:2px;
+}
+.summary-advanced .stat-item .num.green{color:var(--success)}
+.summary-advanced .stat-item .num.blue{color:var(--primary)}
+.summary-advanced .stat-item .num.orange{color:var(--warn)}
+.summary-advanced .stat-item .num.red{color:var(--danger)}
+.summary-advanced .stat-item .num.purple{color:var(--purple)}
+.summary-advanced .stat-item .num.pink{color:var(--pink)}
+.summary-advanced .stat-item .num.teal{color:var(--teal)}
+.summary-advanced .stat-item .num.info{color:var(--info)}
+.summary-advanced .stat-item .num.gray{color:var(--muted)}
+.summary-advanced .stat-item .count-badge{
+    font-size:10px;background:var(--border);padding:0 8px;border-radius:10px;color:var(--text2);
+}
+
+#load-more-container {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    margin-top: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    flex-wrap: wrap;
+}
+
+.detail-row {
+    display: none;
+    background: var(--bg);
+    border-top: 2px solid var(--primary);
+}
+.detail-row.open {
+    display: table-row;
+}
+.detail-row td {
+    padding: 20px !important;
+    background: #f8fafc !important;
+}
+.detail-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.detail-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    box-shadow: var(--shadow);
+    transition: all 0.2s ease;
+}
+.detail-box:hover {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+.detail-box .label {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 500;
+    display: block;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.detail-box .value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+.detail-box .value.green { color: var(--success); }
+.detail-box .value.blue { color: var(--primary); }
+.detail-box .value.orange { color: var(--warn); }
+.detail-box .value.red { color: var(--danger); }
+.detail-box .value.purple { color: var(--purple); }
+.detail-box .value.pink { color: var(--pink); }
+.detail-box .value.teal { color: var(--teal); }
+.detail-box .value.info { color: var(--info); }
+.detail-box .value.gray { color: var(--muted); }
+
+.detail-box.payment-box{
+    grid-column:1/-1;
+    background:var(--primary);
+    color:#fff;
+    border-color:var(--primary);
+}
+.detail-box.payment-box .label{color:rgba(255,255,255,0.8)}
+.detail-box.payment-box .btn-pay{
+    background:#fff;
+    color:var(--primary);
+    font-weight:700;
+    border:none;
+    padding:6px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:13px;
+    transition:.2s;
+}
+.detail-box.payment-box .btn-pay:hover{background:#f0f2f5;transform:scale(1.02)}
+.detail-box.payment-box .remain-text{font-size:12px;color:rgba(255,255,255,0.7);margin-right:10px}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.items-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 10px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+.items-table td {
+    padding: 8px 10px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    text-align: center;
+    background: white;
+}
+.items-table tr:nth-child(even) td {
+    background: #f8fafc;
+}
+.items-table tr:hover td {
+    background: var(--bg) !important;
+}
+.items-table .item-total {
+    font-weight: 600;
+    color: var(--primary);
+}
+.items-table .item-code {
+    font-family: monospace;
+    font-size: 11px;
+    background: var(--bg);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+.detail-chart {
+    margin-top: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+}
+.detail-chart .chart-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+.bar-chart {
+    display: flex;
+    gap: 3px;
+    height: 32px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--bg);
+}
+.bar-chart .bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: #fff;
+    min-width: 40px;
+    padding: 0 6px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    transition: width 0.3s ease;
+}
+.bar-chart .bar.cash { background: linear-gradient(90deg, #14b8a6, #2dd4bf); }
+.bar-chart .bar.card { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+.bar-chart .bar.remain { background: linear-gradient(90deg, #ef4444, #f87171); }
+.bar-chart .bar.paid { background: linear-gradient(90deg, #22c55e, #4ade80); }
+.bar-chart .bar.insurance { background: linear-gradient(90deg, #0891b2, #22d3ee); }
+
+/* ─── مودال ─── */
+#paymentModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+#paymentModal .modal-content {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 24px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+#paymentModal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+#paymentModal .modal-header h3 {
+    margin: 0;
+    color: var(--text);
+}
+#paymentModal .modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text2);
+}
+#paymentModal .payment-info {
+    background: var(--bg);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+#paymentModal .payment-info .row {
+    display: flex;
+    justify-content: space-between;
+}
+#paymentModal .payment-info .label {
+    color: var(--text2);
+}
+#paymentModal .payment-info .value {
+    font-weight: 600;
+}
+#paymentModal .payment-types {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+}
+#paymentModal .payment-types .option {
+    padding: 10px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+#paymentModal .payment-types .option:hover {
+    border-color: var(--primary);
+}
+#paymentModal .payment-types .option.selected {
+    border-color: var(--primary);
+    background: rgba(37,99,235,0.08);
+}
+#paymentModal .payment-types .option .icon {
+    font-size: 24px;
+}
+#paymentModal .payment-types .option .name {
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 4px;
+}
+#paymentModal input[type="number"],
+#paymentModal input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    background: var(--bg);
+    color: var(--text);
+}
+#paymentModal input:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+#paymentModal .form-group {
+    margin-bottom: 12px;
+}
+#paymentModal .form-group label {
+    display: block;
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 4px;
+}
+#paymentModal .btn-confirm {
+    width: 100%;
+    justify-content: center;
+    padding: 12px;
+    font-size: 16px;
+}
+.row-checkbox{
+    width:16px;
+    height:16px;
+    cursor:pointer;
+    accent-color:var(--primary);
+}
+
+.db-status-box {
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-right: 4px solid var(--muted);
+}
+.db-status-box.success {
+    border-right-color: var(--success);
+}
+.db-status-box.error {
+    border-right-color: var(--danger);
+}
+.db-status-box .icon {
+    font-size: 24px;
+}
+.db-status-box .text {
+    font-size: 14px;
+    font-weight: 500;
+}
+.db-result-box {
+    padding: 12px;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 8px;
+    font-family: 'Consolas', monospace;
+    font-size: 12px;
+    white-space: pre-wrap;
+    max-height: 250px;
+    overflow-y: auto;
+    direction: ltr;
+    text-align: left;
+}
+.db-result-box .success { color: #4ade80; }
+.db-result-box .error { color: #f87171; }
+.db-result-box .info { color: #60a5fa; }
+
+.crm-multi-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);margin:5px 0;cursor:pointer}
+.crm-multi-item input{width:18px;height:18px}.crm-multi-actions{display:flex;gap:8px;position:sticky;bottom:0;background:var(--surface);padding:10px;border-top:1px solid var(--border)}
+@media(max-width:800px){.sidebar{width:180px}.main{padding:12px}.form-group{min-width:100%!important;max-width:none!important}.btn{min-height:38px}.form-row .btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="sidebar">
+  <div class="logo">💊 داروخانه<div style="font-size:11px;font-weight:500;color:var(--muted);margin-top:5px;direction:ltr;text-align:right">ShahabDRG <span data-app-version>v1.0.50</span></div></div>
+  <div class="nav-item" data-menu="patients" onclick="showPage('patients',this);loadPatientPage()"><span class="nav-icon">👤</span>پرونده بیماران</div>
+  <div class="nav-item active" data-menu="advanced_reports" onclick="showPage('advanced_reports',this)"><span class="nav-icon">📊</span>گزارش پیشرفته</div>
+  <div class="nav-item" data-menu="settings" onclick="showPage('settings',this)"><span class="nav-icon">⚙️</span>تنظیمات</div>
+  <div class="nav-item" data-menu="logs" onclick="showPage('logs',this)"><span class="nav-icon">🕵️</span>بررسی تغییرات</div>
+  <div class="nav-item" data-menu="whatsapp_sales" onclick="showPage('whatsapp_sales',this)"><span class="nav-icon">📱</span>فروش واتساپی</div>
+  <div class="nav-item" data-menu="kheyrie_manager" onclick="showPage('kheyrie_manager',this)"><span class="nav-icon">🏷️</span>مدیریت تکمیلی</div>
+  <div class="nav-item" data-menu="db_settings" onclick="showPage('db_settings',this)"><span class="nav-icon">🔌</span>تنظیمات دیتابیس</div>
+</div>
+
+<div class="main">
+
+<!-- CHECKER -->
+<div class="page" id="page-checker">
+  <div class="page-title">🔍 ثبت فروش</div>
+  <div class="card">
+    <div class="card-title">📄 بارگذاری فاکتور</div>
+    <div class="form-row">
+      <div class="form-group" style="max-width:200px">
+        <label>شماره فاکتور</label>
+        <input id="inv-input" type="text" placeholder="مثال: 1001" onkeydown="if(event.key==='Enter')loadInvoice()">
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:8px">
+        <button class="btn btn-primary" onclick="loadInvoice()">🔍 بارگذاری</button>
+        <button class="btn btn-outline" onclick="clearAll()">🗑 پاک</button>
+      </div>
+    </div>
+  </div>
+  <div id="inv-detail" style="display:none"><div class="card"><div class="placeholder">جزئیات فاکتور</div></div></div>
+</div>
+
+<!-- ADVANCED REPORTS -->
+<div class="page active" id="page-advanced_reports">
+  <div class="page-title">📊 گزارش پیشرفته نسخه‌ها <span style="font-size:11px;color:var(--muted);font-weight:500;direction:ltr"><span data-app-version>v1.0.50</span></span></div>
+
+  <div class="card">
+    <div class="card-title" style="justify-content:space-between">🔍 فیلترها <span style="font-size:11px;color:var(--muted);font-weight:500">نسخه نرم‌افزار: <b style="color:var(--primary);direction:ltr;display:inline-block"><span data-app-version>v1.0.50</span></b></span></div>
+    <div class="form-row">
+      <div class="form-group" style="max-width:150px">
+        <label>از تاریخ</label>
+        <input type="text" id="adv-date-from" placeholder="14050101"
+               >
+      </div>
+      <div class="form-group" style="max-width:150px">
+        <label>تا تاریخ</label>
+        <input type="text" id="adv-date-to" placeholder="14051229"
+               >
+      </div>
+      <div class="form-group" style="max-width:125px">
+        <label>از ساعت</label>
+        <input type="text" id="adv-time-from" placeholder="08:00" inputmode="numeric" maxlength="5">
+      </div>
+      <div class="form-group" style="max-width:125px">
+        <label>تا ساعت</label>
+        <input type="text" id="adv-time-to" placeholder="22:00" inputmode="numeric" maxlength="5">
+      </div>
+      <div class="form-group" style="max-width:150px">
+        <label>صندوقدار</label>
+        <select id="adv-cashier"><option value="">همه</option></select>
+      </div>
+      <div class="form-group" style="max-width:150px">
+        <label>نوع نسخه</label>
+        <select id="adv-invoice-type">
+          <option value="">همه</option>
+          <option value="paid">✅ کامل</option>
+          <option value="partial">❌ مانده باز</option>
+          <option value="no_payment">⬜ فاقد پرداخت</option>
+          <option value="empty">🟡 بدون کالا</option>
+          <option value="insurance_only">🟣 فقط بیمه (سهم بیمار صفر)</option>
+        </select>
+      </div>
+      <div class="form-group" style="max-width:150px">
+        <label>فروشنده</label>
+        <select id="adv-seller"><option value="">همه</option></select>
+      </div>
+      <div class="form-group" style="max-width:150px">
+        <label>نوع بیمه</label>
+        <select id="adv-insurance-type"><option value="">همه</option></select>
+      </div>
+      <div class="form-group" style="max-width:180px">
+        <label>پوشش بیمه‌ای</label>
+        <select id="adv-coverage-type">
+          <option value="">همه فیش‌ها</option>
+          <option value="base">فقط بیمه پایه</option>
+          <option value="supplementary">فقط بیمه تکمیلی</option>
+          <option value="both">بیمه پایه + تکمیلی</option>
+          <option value="none">بدون بیمه / آزاد</option>
+        </select>
+      </div>
+      <div class="form-group" style="max-width:170px">
+        <label>وضعیت ثبت صندوق</label>
+        <select id="adv-cashier-status">
+          <option value="">همه فیش‌ها</option>
+          <option value="open">فقط فیش‌های باز (ثبت‌نشده در صندوق)</option>
+          <option value="registered">فقط فیش‌های ثبت‌شده در صندوق</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="loadAdvancedReports(true)">🔍 جستجو</button>
+        <button class="btn btn-outline" onclick="resetAdvancedFilters()">🗑 پاک</button>
+        <button class="btn btn-success" onclick="setToday()">📅 امروز</button>
+        <button class="btn btn-outline" onclick="exportAdvancedCSV()">📥 خروجی CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="select-group">
+      <input type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+      <label for="selectAll">انتخاب همه</label>
+    </div>
+    <span class="selected-count" id="selectedCount">۰ فاکتور انتخاب شده</span>
+    <div class="actions">
+      <select id="bulkPaymentType" style="padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-family:inherit;font-size:13px">
+        <option value="4">🔄 صفر کردن بدهی</option>
+        <option value="2">💰 پرداخت نقدی</option>
+        <option value="1">💳 پرداخت با کارت</option>
+        <option value="3">🏦 واریز به کارت ملت</option>
+      </select>
+      <button class="btn btn-success btn-sm" onclick="bulkPayment()">✅ تسویه انتخابی</button>
+      <button class="btn btn-outline btn-sm" onclick="clearSelection()">🗑 پاک کردن انتخاب</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="tbl-wrap" id="table-wrapper">
+      <table>
+        <thead>
+          <tr id="table-header">
+            <th style="width:40px">#</th>
+            <th style="min-width:90px" class="clickable-header" id="number-header" onclick="toggleNumberColumns()">
+              📋 شماره <span class="icon">▼</span> <span class="badge-count" id="registrar-count-badge">0</span>
+            </th>
+            <th style="min-width:100px">💰 مبلغ کل</th>
+            <th style="min-width:100px">💳 پرداختی</th>
+            <th style="min-width:100px">📊 مانده</th>
+            <th style="min-width:100px" class="clickable-header" id="cash-header" onclick="toggleCashColumns()">
+              💰 نقدی <span class="icon">▼</span>
+            </th>
+            <th style="min-width:100px" class="clickable-header" id="card-header" onclick="toggleCardColumns()">
+              💳 بانکی <span class="icon">▼</span>
+            </th>
+            <th style="min-width:100px" class="clickable-header" id="insurance-header" onclick="toggleInsuranceColumns()">
+              🏦 بیمه پایه <span class="icon">▼</span>
+            </th>
+            <th style="min-width:100px" class="clickable-header" id="kheyrie-header" onclick="toggleKheyrieColumns()">
+              🏷 تکمیلی <span class="icon">▼</span>
+            </th>
+            <th style="min-width:100px" class="clickable-header" id="misc-header" onclick="toggleMiscColumns()">
+              📦 متفرقه <span class="icon">▼</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="adv-table-body">
+          <tr><td colspan="10" class="placeholder"><div class="pi">⏳</div>در حال بارگذاری...</td></tr>
+        </tbody>
+        <tfoot id="adv-table-foot">
+          <tr><td colspan="10" class="total-label">⏳ در حال محاسبه جمع...</td></tr>
+        </tfoot>
+      </table>
+      <div class="table-footer" id="table-footer">
+        <div class="total-item"><span class="label">📋 تعداد فاکتورها:</span><span class="value" id="total-count">۰</span></div>
+        <div class="total-item"><span class="label">💰 جمع کل:</span><span class="value" id="total-amount">۰ ریال</span></div>
+        <div class="total-item"><span class="label">💳 جمع وصولی صندوق:</span><span class="value green" id="total-paid">۰ ریال</span></div>
+        <div class="total-item"><span class="label">📊 جمع مانده:</span><span class="value red" id="total-remain">۰ ریال</span></div>
+        <div class="total-item"><span class="label">💰 جمع نقدی صندوق:</span><span class="value teal" id="total-cash">۰ ریال</span></div>
+        <div class="total-item"><span class="label">💳 جمع کارت صندوق:</span><span class="value purple" id="total-card">۰ ریال</span></div>
+        <div class="total-item"><span class="label">🏦 جمع بیمه پایه:</span><span class="value info" id="total-insurance">۰ ریال</span></div>
+        <div class="total-item"><span class="label">🏷 جمع تکمیلی:</span><span class="value pink" id="total-discount">۰ ریال</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="load-more-container" style="display:none">
+    <span id="load-more-info" style="color:var(--text2);font-size:13px">بارگذاری...</span>
+    <button class="btn btn-primary" onclick="loadMore()" id="load-more-btn">📥 بارگذاری بیشتر</button>
+    <span style="font-size:11px;color:var(--muted)">در بازه چندروزه، هر بار ۵۰۰ فاکتور (یک‌روزه همه فاکتورها)</span>
+  </div>
+
+  <div class="summary-advanced" id="adv-summary-advanced" style="display:none"></div>
+</div>
+
+<!-- KHEYRIE MANAGER -->
+<div class="page" id="page-kheyrie_manager">
+  <div class="page-title">🏷️ مدیریت انواع بیمه تکمیلی و تخفیف</div>
+  <div class="card">
+    <div class="card-title">📋 لیست انواع</div>
+    <div style="margin-bottom:12px">
+      <button class="btn btn-success" onclick="loadKheyrieTypes()">🔄 بارگذاری مجدد</button>
+      <span style="font-size:11px;color:var(--muted);margin-right:12px">💡 روی نوع کلیک کنید تا تغییر دهید</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>کد</th><th>نام</th><th>نوع</th><th>وضعیت</th><th>عملیات</th></tr></thead>
+        <tbody id="kheyrie-table-body"><tr><td colspan="5" class="placeholder"><div class="pi">⏳</div>در حال بارگذاری...</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- DB SETTINGS -->
+<div class="page" id="page-db_settings">
+  <div class="page-title">🔌 تنظیمات اتصال دیتابیس</div>
+  <div class="card">
+    <div class="card-title">📡 وضعیت اتصال</div>
+    <div class="db-status-box" id="db-status-box">
+      <span class="icon" id="db-status-icon">⏳</span>
+      <span class="text" id="db-status-text">در حال بررسی...</span>
+      <button class="btn btn-primary" onclick="testDbConnection()" style="margin-right:auto;">🔄 تست اتصال</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">⚙️ تنظیمات دیتابیس</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>سرور (Server)</label>
+        <input type="text" id="db-server" placeholder="مثال: ARIYA\ARIASOFT">
+      </div>
+      <div class="form-group">
+        <label>نام دیتابیس</label>
+        <input type="text" id="db-database" placeholder="مثال: Drug">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>نام کاربری</label>
+        <input type="text" id="db-username" placeholder="مثال: robot">
+      </div>
+      <div class="form-group">
+        <label>رمز عبور</label>
+        <input type="password" id="db-password" placeholder="رمز عبور">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group" style="max-width:200px">
+        <label>درایور</label>
+        <select id="db-driver">
+          <option value="ODBC Driver 17 for SQL Server">ODBC Driver 17</option>
+          <option value="ODBC Driver 13 for SQL Server">ODBC Driver 13</option>
+          <option value="SQL Server">SQL Server</option>
+        </select>
+      </div>
+      <div class="form-group" style="max-width:200px">
+        <label>حالت احراز هویت</label>
+        <select id="db-trusted">
+          <option value="no">یوزر و پسورد</option>
+          <option value="yes">ویندوز (Trusted)</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn btn-success" onclick="saveDbConfig()">💾 ذخیره تنظیمات</button>
+      <button class="btn btn-primary" onclick="loadDbConfig()">📥 بارگذاری تنظیمات</button>
+      <button class="btn btn-warn" onclick="testDbConnection()">🔌 تست اتصال</button>
+    </div>
+  </div>
+  <div class="card" id="db-result-card" style="display:none">
+    <div class="card-title">📋 نتیجه تست</div>
+    <div class="db-result-box" id="db-result"></div>
+  </div>
+</div>
+
+<!-- PATIENT CRM -->
+<div class="page" id="page-patients">
+  <div class="page-title">👤 پرونده بیماران</div>
+  <div class="card">
+    <div class="card-title">🔎 جستجوی بیمار</div>
+    <div class="form-row">
+      <div class="form-group" style="max-width:360px">
+        <label>کد ملی / موبایل / نام بیمار</label>
+        <input id="patient-search" type="text" placeholder="مثلاً 3760166334 یا 0912..." onkeydown="if(event.key==='Enter')searchPatients()">
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:8px">
+        <button class="btn btn-primary" onclick="searchPatients()">🔍 جستجو</button>
+        <button class="btn btn-success" onclick="setupPatientCRM()">⚙️ آماده‌سازی پرونده</button>
+        <button class="btn btn-outline" onclick="syncPatientCRM()">🔄 همگام‌سازی</button>
+      </div>
+    </div>
+    <div class="patient-segments" style="margin-top:14px">
+      <div class="card-title" style="font-size:14px">📊 بخش‌های آماده</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-outline btn-sm" onclick="loadPatientSegment('today')">📅 بیماران امروز</button>
+        <button class="btn btn-outline btn-sm" onclick="loadPatientSegment('frequent')">🔥 پرمراجعه‌ترین‌ها</button>
+        <button class="btn btn-outline btn-sm" onclick="loadPatientSegment('top_spenders')">💰 بیشترین خرید</button>
+        <button class="btn btn-outline btn-sm" onclick="loadPatientSegment('inactive')">⏳ کم‌مراجعه/قدیمی</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:12px;border:2px solid rgba(37,99,235,.16)">
+      <div class="card-title">📅 ۱) اول بازه تاریخ را انتخاب کنید</div>
+      <div class="form-row">
+        <div class="form-group" style="max-width:170px"><label>از تاریخ</label><input id="crm-date-from" placeholder="14050101"></div>
+        <div class="form-group" style="max-width:170px"><label>تا تاریخ</label><input id="crm-date-to" placeholder="14051229"></div>
+        <button class="btn btn-outline" onclick="setCRMDateToday()">📅 امروز</button>
+        <button class="btn btn-outline" onclick="setCRMDateLast30()">۳۰ روز اخیر</button>
+      </div>
+      <div class="card-title" style="margin-top:8px">🔎 ۲) فیلترهای بیمار</div>
+      <div class="form-row">
+        <div class="form-group" style="min-width:250px"><label>شماره موبایل / کد ملی / نام</label><input id="crm-patient-q" placeholder="جستجوی بیمار..."></div>
+        <div class="form-group" style="min-width:230px"><label>پزشک — چند انتخابی</label><div class="picker-input"><input id="crm-doctor-display" readonly placeholder="همه پزشکان"><button class="btn btn-outline btn-sm" type="button" onclick="openDoctorPicker()">انتخاب</button></div></div>
+        <div class="form-group" style="min-width:230px"><label>بیمه</label><div class="picker-input"><input id="crm-insurance-display" readonly placeholder="همه بیمه‌ها"><button class="btn btn-outline btn-sm" type="button" onclick="openInsurancePicker()">انتخاب</button></div></div>
+        <div class="form-group" style="min-width:230px"><label>دارو</label><div class="picker-input"><input id="crm-product-display" readonly placeholder="همه داروها"><button class="btn btn-outline btn-sm" type="button" onclick="openProductPicker()">انتخاب</button></div></div>
+        <input type="hidden" id="crm-doctor-filter" value="">
+        <input type="hidden" id="crm-insurance-filter" value="">
+        <input type="hidden" id="crm-drug-code" value="">
+        <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="runPatientAnalysis('frequent')">🔎 نمایش لیست</button><button class="btn btn-outline" onclick="runPatientAnalysis('all')">📋 لیست کامل مراجعین</button>
+          <button class="btn btn-outline" onclick="searchDrugPatients()">💊 بیماران این دارو</button>
+          <button class="btn btn-warning" onclick="loadDue72()">⏰ تمدید تا ۷۲ ساعت آینده</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">🚫 استثناهای تمدید دارو</div>
+      <div class="form-row">
+        <div class="form-group" style="max-width:150px"><label>کد دارو</label><input id="reorder-ex-code" placeholder="مثلاً 12345"></div>
+        <div class="form-group" style="min-width:260px"><label>نام دارو</label><input id="reorder-ex-name" placeholder="نام دارو"></div>
+        <div class="form-group" style="min-width:260px"><label>دلیل</label><input id="reorder-ex-note" placeholder="مثلاً آنتی‌بیوتیک / دوره کوتاه"></div>
+        <button class="btn btn-danger" onclick="saveReorderException()">➕ عدم محاسبه تمدید</button>
+        <button class="btn btn-outline" onclick="loadReorderExceptions()">🔄 بروزرسانی</button>
+      </div>
+      <div id="reorder-exceptions-list"></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="card-title">👨‍⚕️ گزارش عملکرد پزشک</div>
+      <div class="form-row">
+        <div class="form-group" style="min-width:280px"><label>پزشک</label><div class="picker-input"><input id="crm-doctor-report-display" readonly placeholder="انتخاب پزشک"><button class="btn btn-outline btn-sm" type="button" onclick="openDoctorPicker('report')">انتخاب</button></div><input type="hidden" id="crm-doctor-report-filter" value=""></div>
+        <div class="form-group"><label>از تاریخ</label><input id="crm-doctor-date-from" placeholder="14050101"></div>
+        <div class="form-group"><label>تا تاریخ</label><input id="crm-doctor-date-to" placeholder="14051229"></div>
+        <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" onclick="loadDoctorReport()">📊 گزارش پزشک</button><button class="btn btn-success" onclick="exportDoctorReport()">📥 خروجی Excel</button></div>
+      </div>
+      <div id="doctor-report-results"></div>
+    </div>
+    <div id="patient-segment-results"></div>
+    <div id="patient-search-results"></div>
+  </div>
+  <div id="patient-profile-card" style="display:none"></div>
+</div>
+
+<!-- سایر صفحات -->
+<div class="page" id="page-reports"><div class="card"><div class="placeholder">گزارش نسخه‌ها</div></div></div>
+<div class="page" id="page-product_analysis"><div class="card"><div class="placeholder">تحلیل محصول</div></div></div>
+<div class="page" id="page-returns"><div class="card"><div class="placeholder">مرجوعی</div></div></div>
+<div class="page" id="page-cardex"><div class="card"><div class="placeholder">کاردکس</div></div></div>
+<div class="page" id="page-settings"><div class="card"><div class="placeholder">تنظیمات</div></div></div>
+<div class="page" id="page-logs">
+  <div class="page-title">🕵️ بررسی تغییرات</div>
+
+  <div class="card">
+    <div class="card-title">🔍 فیلترها</div>
+    <div class="form-row">
+      <div class="form-group" style="max-width:150px">
+        <label>از تاریخ</label>
+        <input type="text" id="chg-date-from" placeholder="14050101">
+      </div>
+      <div class="form-group" style="max-width:150px">
+        <label>تا تاریخ</label>
+        <input type="text" id="chg-date-to" placeholder="14051229">
+      </div>
+      <div class="form-group" style="max-width:150px">
+        <label>شماره نسخه (اختیاری)</label>
+        <input type="text" id="chg-sh-noskhe" placeholder="مثال: 159576">
+      </div>
+      <div class="form-group" style="max-width:180px">
+        <label>کاربر (اختیاری)</label>
+        <input type="text" id="chg-user" placeholder="نام کاربری">
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="loadChangesLog()">🔍 نمایش تغییرات</button>
+        <button class="btn btn-outline" onclick="setChangesToday()">📅 امروز</button>
+        <button class="btn btn-danger" onclick="loadViolations()">🚨 بررسی تخلف (تغییر بعد از ۳ ساعت)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="changes-list" class="card">
+    <div class="placeholder">برای مشاهده‌ی تغییرات، فیلترها را تنظیم و روی «نمایش تغییرات» کلیک کنید</div>
+  </div>
+</div>
+
+<div class="page" id="page-whatsapp_sales">
+  <div class="page-title">📱 گزارش فروش واتساپی</div>
+
+  <div class="card">
+    <div class="card-title">🔍 فیلترها</div>
+    <div class="form-row">
+      <div class="form-group" style="max-width:150px">
+        <label>از تاریخ</label>
+        <input type="text" id="wa-date-from" placeholder="14050101">
+      </div>
+      <div class="form-group" style="max-width:150px">
+        <label>تا تاریخ</label>
+        <input type="text" id="wa-date-to" placeholder="14051229">
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="loadWhatsappSales()">🔍 جستجو</button>
+        <button class="btn btn-outline" onclick="setWhatsappToday()">📅 امروز</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="whatsapp-summary" class="card" style="display:none"></div>
+
+  <div id="whatsapp-list" class="card">
+    <div class="placeholder">برای مشاهده‌ی نسخه‌های واتساپی، بازه‌ی تاریخ را انتخاب و جستجو کنید</div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- ─── مودال ثبت پرداخت ─── -->
+<div id="paymentModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>💳 ثبت پرداخت جدید</h3>
+            <button class="modal-close" onclick="closePaymentModal()">×</button>
+        </div>
+        <div class="payment-info">
+            <div class="row"><span class="label">شماره فاکتور:</span><span class="value" id="modalShNoskhe">-</span></div>
+            <div class="row" style="margin-top:4px"><span class="label">مانده قابل پرداخت:</span><span class="value" id="modalRemain" style="color:var(--danger)">-</span></div>
+        </div>
+        <div class="form-group">
+            <label>نوع پرداخت</label>
+            <div class="payment-types" id="paymentTypes"></div>
+        </div>
+        <div class="form-group">
+            <label>مبلغ (ریال)</label>
+            <input type="number" id="modalAmount" placeholder="مبلغ را وارد کنید...">
+        </div>
+        <div class="form-group">
+            <label>توضیحات (اختیاری)</label>
+            <input type="text" id="modalDescription" placeholder="توضیحات...">
+        </div>
+        <button class="btn btn-success btn-confirm" onclick="confirmPayment()">✅ تایید و ثبت پرداخت</button>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<style>
+.picker-input{display:flex;gap:6px;align-items:center}.picker-input input{flex:1;min-width:0;cursor:pointer;background:var(--bg)}
+.crm-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
+.crm-modal{width:min(720px,96vw);max-height:82vh;background:var(--card);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.crm-modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border)}
+.crm-modal-head h3{margin:0;font-size:16px}.crm-modal-body{padding:14px;overflow:auto}.crm-picker-search{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);margin-bottom:10px}
+.crm-picker-list{display:flex;flex-direction:column;gap:6px}.crm-picker-item{border:1px solid var(--border);background:var(--bg);border-radius:10px;padding:10px 12px;text-align:right;cursor:pointer}.crm-picker-item:hover{border-color:var(--primary);background:var(--card)}
+.crm-picker-item strong{display:block}.crm-picker-meta{font-size:11px;color:var(--text2);margin-top:3px}.crm-picker-empty{text-align:center;padding:24px;color:var(--text2)}
+.product-analysis-result{margin-top:12px}.product-analysis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}.product-analysis-stat{padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg)}.product-analysis-stat .n{font-size:18px;font-weight:800}.product-analysis-stat .l{font-size:11px;color:var(--text2)}
+</style>
+<script>
+const API_BASE = (location.protocol.startsWith('http') ? location.origin : 'http://127.0.0.1:5007') + '/api';
+let advInvoices = [];
+let openDetailIndex = null;
+let allInvoices = [];
+let selectedShNoskhs = new Set();
+let currentPage = 1;
+const PER_PAGE = 500;
+let isLoading = false;
+let hasMore = true;
+let totalInvoices = 0;
+let cashierStats = {};
+
+// وضعیت‌های ستون‌ها
+let numberColumnsExpanded = false;
+let cashColumnsExpanded = false;
+let cardColumnsExpanded = false;
+let insuranceColumnsExpanded = false;
+let kheyrieColumnsExpanded = false;
+let miscColumnsExpanded = false;
+
+const fmtMoney = n => {
+    const num = Number(n || 0);
+    if (num === 0) return '۰ ریال';
+    return num.toLocaleString('fa-IR') + ' ریال';
+};
+
+// ─── دیکشنری Kheyrie ───
+const KHEYRIE_MAP = {
+    1:{name:'تکمیلی دی 0% با حق فنی',type:'insurance'},2:{name:'تکمیلی دی 10% با حق فنی',type:'insurance'},
+    3:{name:'تکمیلی دی 15% با حق فنی',type:'insurance'},4:{name:'تکمیلی دی 20% با حق فنی',type:'insurance'},
+    5:{name:'تکمیلی دی 25% با حق فنی',type:'insurance'},6:{name:'تکمیلی دی 30% با حق فنی',type:'insurance'},
+    7:{name:'تکمیلی دی 40% با حق فنی',type:'insurance'},8:{name:'تکمیلی سینا 0%',type:'insurance'},
+    9:{name:'تکمیلی سینا 10%',type:'insurance'},10:{name:'تکمیلی سینا 15%',type:'insurance'},
+    11:{name:'تکمیلی سینا 20%',type:'insurance'},12:{name:'تکمیلی سینا 25%',type:'insurance'},
+    13:{name:'تکمیلی سینا 30%',type:'insurance'},14:{name:'تکمیلی سینا 40%',type:'insurance'},
+    15:{name:'تکمیلی ایران 0% با حق فنی',type:'insurance'},16:{name:'تکمیلی ایران 10% با حق فنی',type:'insurance'},
+    17:{name:'تکمیلی ایران 15% با حق فنی',type:'insurance'},18:{name:'تکمیلی ایران 20% با حق فنی',type:'insurance'},
+    19:{name:'تکمیلی ایران 25% با حق فنی',type:'insurance'},20:{name:'تکمیلی ایران 30% با حق فنی',type:'insurance'},
+    21:{name:'تکمیلی ایران 40% با حق فنی',type:'insurance'},22:{name:'تکمیلی اس او اس 0%',type:'insurance'},
+    23:{name:'تکمیلی اس او اس 10%',type:'insurance'},24:{name:'تکمیلی اس او اس 15%',type:'insurance'},
+    25:{name:'تکمیلی اس او اس 20%',type:'insurance'},26:{name:'تکمیلی اس او اس 25%',type:'insurance'},
+    27:{name:'تکمیلی اس او اس 30%',type:'insurance'},28:{name:'تکمیلی اس او اس 40%',type:'insurance'},
+    29:{name:'خرید پرسنلی',type:'discount'},30:{name:'تخفیف بهداشتی',type:'discount'},
+    31:{name:'سهم صعب العلاج تامین اجتماعی',type:'insurance'},32:{name:'تخفیف سایت',type:'discount'},
+    33:{name:'تخفیف نقدی سایت',type:'discount'},34:{name:'حق فنی',type:'fee'},
+    35:{name:'تکمیلی دی 5% با حق فنی',type:'insurance'},36:{name:'تکمیلی سینا 5%',type:'insurance'},
+    37:{name:'تکمیلی البرز 0%',type:'insurance'},38:{name:'تکمیلی البرز 5%',type:'insurance'},
+    39:{name:'تکمیلی البرز 10%',type:'insurance'},40:{name:'تکمیلی البرز 15%',type:'insurance'},
+    41:{name:'تکمیلی البرز 20%',type:'insurance'},42:{name:'تکمیلی البرز 25%',type:'insurance'},
+    43:{name:'تکمیلی البرز 30%',type:'insurance'},44:{name:'تکمیلی ایران 5% با حق فنی',type:'insurance'},
+    45:{name:'تکمیلی ملت 10% با حق فنی',type:'insurance'},46:{name:'تکمیلی ملت 20% با حق فنی',type:'insurance'},
+    47:{name:'تکمیلی ملت 30% با حق فنی',type:'insurance'},48:{name:'تخفیف دارویی',type:'discount'},
+    49:{name:'تکمیلی دی 0% بدون حق فنی',type:'insurance'},50:{name:'تکمیلی دی 10% بدون حق فنی',type:'insurance'},
+    51:{name:'تکمیلی دی 15% بدون حق فنی',type:'insurance'},52:{name:'تکمیلی دی 20% بدون حق فنی',type:'insurance'},
+    53:{name:'تکمیلی دی 25% بدون حق فنی',type:'insurance'},54:{name:'تکمیلی دی 30% بدون حق فنی',type:'insurance'},
+    55:{name:'تکمیلی دی 40% بدون حق فنی',type:'insurance'},56:{name:'تکمیلی ایران 0% بدون حق فنی',type:'insurance'},
+    57:{name:'تکمیلی ایران 10% بدون حق فنی',type:'insurance'},58:{name:'تکمیلی ایران 15% بدون حق فنی',type:'insurance'},
+    59:{name:'تکمیلی ایران 20% بدون حق فنی',type:'insurance'},60:{name:'تکمیلی ایران 25% بدون حق فنی',type:'insurance'},
+    61:{name:'تکمیلی ایران 30% بدون حق فنی',type:'insurance'},62:{name:'تکمیلی ایران 40% بدون حق فنی',type:'insurance'},
+    63:{name:'تکمیلی دی 5% بدون حق فنی',type:'insurance'},64:{name:'تکمیلی ایران 5% بدون حق فنی',type:'insurance'},
+    65:{name:'تکمیلی ملت 10% بدون حق فنی',type:'insurance'},66:{name:'تکمیلی ملت 20% بدون حق فنی',type:'insurance'},
+    67:{name:'تکمیلی ملت 30% بدون حق فنی',type:'insurance'},68:{name:'تکمیلی اس او اس 5%',type:'insurance'},
+    69:{name:'تکمیلی کوثر 0%',type:'insurance'},70:{name:'تکمیلی کوثر 5%',type:'insurance'},
+    71:{name:'تکمیلی کوثر 10%',type:'insurance'},72:{name:'تکمیلی کوثر 15%',type:'insurance'},
+    73:{name:'تکمیلی کوثر 20%',type:'insurance'},74:{name:'تکمیلی کوثر 25%',type:'insurance'},
+    75:{name:'تکمیلی کوثر 30%',type:'insurance'},76:{name:'تکمیلی کانون سردفتران 95%',type:'insurance'},
+    77:{name:'تکمیلی ملت 0% با حق فنی',type:'insurance'},78:{name:'تکمیلی ملت 0% بدون حق فنی',type:'insurance'},
+    79:{name:'قطع سرور',type:'other'},80:{name:'تکمیلی ملت 5% با حق فنی',type:'insurance'},
+    81:{name:'تکمیلی ملت 5% بدون حق فنی',type:'insurance'},82:{name:'تکمیلی ملت 15% با حق فنی',type:'insurance'},
+    83:{name:'تکمیلی ملت 15% بدون حق فنی',type:'insurance'},84:{name:'تجهیزات',type:'equipment'},
+    85:{name:'کسورات نسخ',type:'other'}
+};
+
+function getKheyrieInfo(code) {
+    if (!code) return null;
+    return KHEYRIE_MAP[code] || null;
+}
+
+// ─── تاریخ شمسی ───
+// ─── تبدیل میلادی به شمسی (اصلاح‌شده) ───
+// نسخه‌ی قبلی این تابع الگوریتم دستی و ناقصی داشت که باعث می‌شد
+// تاریخ امروز اشتباه (مثلاً سال ۱۴۰۰ به‌جای سال جاری) محاسبه شود.
+// نسخه‌ی جدید از تقویم فارسی داخلی مرورگر (Intl) استفاده می‌کند که
+// دقیق و استاندارد است و نیازی به فرمول دستی ندارد.
+function toPersianDate(gy, gm, gd) {
+    try {
+        const date = new Date(gy, gm - 1, gd);
+        const fmt = new Intl.DateTimeFormat('en-US-u-ca-persian', {
+            year: 'numeric', month: 'numeric', day: 'numeric'
+        });
+        const parts = fmt.formatToParts(date);
+        const get = (type) => parts.find(p => p.type === type)?.value;
+        const jy = parseInt(get('year'), 10);
+        const jm = parseInt(get('month'), 10);
+        const jd = parseInt(get('day'), 10);
+        if (!isNaN(jy) && !isNaN(jm) && !isNaN(jd)) {
+            return { jy: jy, jm: jm, jd: jd };
+        }
+    } catch (e) {
+        // اگر مرورگر از تقویم فارسی پشتیبانی نکرد، به الگوریتم پشتیبان زیر می‌رویم
+    }
+    return toPersianDateFallback(gy, gm, gd);
+}
+
+// الگوریتم پشتیبان (استاندارد و صحیح، مبتنی بر jalaali) برای مواقعی که Intl در دسترس نیست
+function toPersianDateFallback(gy, gm, gd) {
+    function div(a, b) { return Math.trunc(a / b); }
+    function mod(a, b) { return a - div(a, b) * b; }
+    function g2d(gy, gm, gd) {
+        var d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4)
+            + div(153 * mod(gm + 9, 12) + 2, 5)
+            + gd - 34840408;
+        d = d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+        return d;
+    }
+    function jalCalLeap(jy) {
+        var breaks = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+        var gy2 = jy + 621;
+        var leapJ = -14, jp = breaks[0];
+        var jump = 0;
+        for (var i = 1; i < breaks.length; i += 1) {
+            var jm = breaks[i];
+            jump = jm - jp;
+            if (jy < jm) break;
+            leapJ = leapJ + div(jump, 33) * 8 + div(mod(jump, 33), 4);
+            jp = jm;
+        }
+        var n = jy - jp;
+        leapJ = leapJ + div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+        if (mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+        var leapG = div(gy2, 4) - div((div(gy2, 100) + 1) * 3, 4) - 150;
+        var march = 20 + leapJ - leapG;
+        if (jump - n < 6) n = n - jump + div(jump, 33) * 33;
+        var leap = mod(mod(n + 1, 33) - 1, 4);
+        if (leap === -1) leap = 4;
+        return { leap: leap, march: march };
+    }
+    function d2g(jdn) {
+        var j = 4 * jdn + 139361631;
+        j = j + div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+        var i = div(mod(j, 1461), 4) * 5 + 308;
+        var gd = div(mod(i, 153), 5) + 1;
+        var gm = mod(div(i, 153), 12) + 1;
+        var gy = div(j, 1461) - 100100 + div(8 - gm, 6);
+        return { gy: gy, gm: gm, gd: gd };
+    }
+    var jy = gy - 621;
+    var r = jalCalLeap(jy);
+    var jdn1f = g2d(gy, 3, r.march);
+    var jdn = g2d(gy, gm, gd);
+    var k = jdn - jdn1f;
+    var jm, jd;
+    if (k >= 0) {
+        if (k <= 185) {
+            jm = 1 + div(k, 31);
+            jd = mod(k, 31) + 1;
+            return { jy: jy, jm: jm, jd: jd };
+        } else {
+            k -= 186;
+        }
+    } else {
+        jy -= 1;
+        k += 179;
+        if (r.leap === 1) k += 1;
+    }
+    jm = 7 + div(k, 30);
+    jd = mod(k, 30) + 1;
+    return { jy: jy, jm: jm, jd: jd };
+}
+
+function getTodayPersian() {
+    const now = new Date();
+    const p = toPersianDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
+    return `${p.jy}${String(p.jm).padStart(2, '0')}${String(p.jd).padStart(2, '0')}`;
+}
+
+function formatPersianDate(ymd) {
+    if (!ymd) return ymd;
+    const clean = String(ymd).replace(/[\/\-]/g, '');
+    if (clean.length < 8) return ymd;
+    return `${clean.substring(0,4)}/${clean.substring(4,6)}/${clean.substring(6,8)}`;
+}
+
+function syncDateTo() {}
+
+function syncDateFrom() {}
+
+let toastTimer;
+function showToast(msg, type='success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast ' + type;
+  void t.offsetWidth;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+  if (id === 'advanced_reports') loadAdvancedReports(true);
+  if (id === 'kheyrie_manager') loadKheyrieTypes();
+  if (id === 'db_settings') {
+      loadDbConfig();
+      setTimeout(testDbConnection, 500);
+  }
+  if (id === 'logs' && !document.getElementById('chg-date-from').value) {
+      setChangesToday();
+  }
+  if (id === 'whatsapp_sales' && !document.getElementById('wa-date-from').value) {
+      setWhatsappToday();
+  }
+}
+
+// ─── توابع کلیک روی ستون‌ها ───
+function toggleNumberColumns() {
+    numberColumnsExpanded = !numberColumnsExpanded;
+    const header = document.getElementById('number-header');
+    if (header) header.classList.toggle('active');
+    renderAdvancedTable(advInvoices);
+    updateRegistrarBadge();
+}
+
+function toggleCashColumns() {
+    cashColumnsExpanded = !cashColumnsExpanded;
+    const header = document.getElementById('cash-header');
+    if (header) header.classList.toggle('active');
+    renderAdvancedTable(advInvoices);
+}
+
+function toggleCardColumns() {
+    cardColumnsExpanded = !cardColumnsExpanded;
+    const header = document.getElementById('card-header');
+    if (header) header.classList.toggle('active');
+    renderAdvancedTable(advInvoices);
+}
+
+function toggleInsuranceColumns() {
+    insuranceColumnsExpanded = !insuranceColumnsExpanded;
+    const header = document.getElementById('insurance-header');
+    if (header) header.classList.toggle('active');
+    renderAdvancedTable(advInvoices);
+}
+
+function toggleKheyrieColumns() {
+    kheyrieColumnsExpanded = !kheyrieColumnsExpanded;
+    const header = document.getElementById('kheyrie-header');
+    if (header) header.classList.toggle('active');
+    renderAdvancedTable(advInvoices);
+}
+
+function toggleMiscColumns() {
+    miscColumnsExpanded = !miscColumnsExpanded;
+    const header = document.getElementById('misc-header');
+    if (header) header.classList.toggle('active');
+    renderAdvancedTable(advInvoices);
+}
+
+function updateRegistrarBadge() {
+    const badge = document.getElementById('registrar-count-badge');
+    if (!badge) return;
+    const allRegistrars = new Set();
+    advInvoices.forEach(inv => {
+        if (inv.seller_name) allRegistrars.add(inv.seller_name);
+        if (inv.cashier_name && inv.cashier_name !== inv.seller_name) {
+            allRegistrars.add(inv.cashier_name);
+        }
+    });
+    badge.textContent = allRegistrars.size;
+}
+
+function getRegistrars(inv) {
+    const registrars = [];
+    if (inv.seller_name) {
+        registrars.push({ name: inv.seller_name, role: 'فروشنده' });
+    }
+    if (inv.cashier_name && inv.cashier_name !== inv.seller_name) {
+        registrars.push({ name: inv.cashier_name, role: 'صندوقدار' });
+    }
+    return registrars;
+}
+
+// ─── دریافت داده‌های تفکیکی ───
+function getCashBreakdown(inv) {
+    if (inv.cash_breakdown && Object.keys(inv.cash_breakdown).length > 0) {
+        return inv.cash_breakdown;
+    }
+    return { [inv.cashier_name || 'نامشخص']: inv.cash_payment || 0 };
+}
+
+function getCardBreakdown(inv) {
+    if (inv.card_breakdown && Object.keys(inv.card_breakdown).length > 0) {
+        return inv.card_breakdown;
+    }
+    return { [inv.cashier_name || 'نامشخص']: inv.card_payment || 0 };
+}
+
+function getInsuranceBreakdown(inv) {
+    if (inv.insurance_breakdown && Object.keys(inv.insurance_breakdown).length > 0) {
+        return inv.insurance_breakdown;
+    }
+    if (inv.insurance_share > 0) {
+        return { [inv.insurance_name || 'بیمه']: inv.insurance_share };
+    }
+    return {};
+}
+
+function getKheyrieBreakdown(inv) {
+    if (inv.kheyrie_breakdown && Object.keys(inv.kheyrie_breakdown).length > 0) {
+        return inv.kheyrie_breakdown;
+    }
+    if (inv.discount > 0) {
+        const kInfo = getKheyrieInfo(inv.kheyrie_code);
+        const name = kInfo ? kInfo.name : 'تخفیف';
+        return { [name]: inv.discount };
+    }
+    return {};
+}
+
+function getMiscBreakdown(inv) {
+    return { 'متفرقه': 0 };
+}
+
+function getPaymentStatus(inv) {
+    if (inv && ['paid','partial','no_payment'].includes(inv.payment_status)) {
+        return inv.payment_status;
+    }
+    const remain = Number(inv?.remain_amount || 0);
+    const paid = Number(inv?.paid_amount || 0);
+    if (remain <= 0) return 'paid';
+    return paid > 0 ? 'partial' : 'no_payment';
+}
+
+function getInvoiceType(inv) {
+    if (inv && ['empty','insurance_only','paid','partial','no_payment'].includes(inv.invoice_type)) {
+        return inv.invoice_type;
+    }
+    const hasItems = Number(inv?.item_count || 0) > 0 || (inv.items && inv.items.length > 0);
+    if (!hasItems) return 'empty';
+    return getPaymentStatus(inv);
+}
+
+function getRowClass(status, total, inv) {
+    if (total === 0) {
+        if (inv.has_sandogh) return 'row-paid';
+        return 'row-empty';
+    }
+    if (status === 'insurance_only') return 'row-insurance-only';
+    const map = {
+        'paid': 'row-paid',
+        'partial': 'row-unpaid',
+        'no_payment': 'row-no-payment',
+        'empty': 'row-pending'
+    };
+    return map[status] || '';
+}
+
+function getStatusBadge(status) {
+    const map = {
+        'paid': '<span class="badge b-ok">✅ کامل</span>',
+        'partial': '<span class="badge b-err">❌ مانده باز</span>',
+        'no_payment': '<span class="badge b-gray">⬜ فاقد پرداخت</span>',
+        'empty': '<span class="badge b-warn">🟡 بدون کالا</span>',
+        'insurance_only': '<span class="badge b-purple">🟣 سهم بیمار صفر (بیمه/تکمیلی)</span>'
+    };
+    return map[status] || '';
+}
+
+function toggleSelectAll() {
+    const checked = document.getElementById('selectAll').checked;
+    document.querySelectorAll('.row-checkbox:not(:disabled)').forEach(cb => {
+        cb.checked = checked;
+        const sh = parseInt(cb.dataset.sh);
+        if (checked) selectedShNoskhs.add(sh);
+        else selectedShNoskhs.delete(sh);
+    });
+    updateSelection();
+}
+
+function updateSelection() {
+    selectedShNoskhs.clear();
+    document.querySelectorAll('.row-checkbox:checked').forEach(cb => {
+        selectedShNoskhs.add(parseInt(cb.dataset.sh));
+    });
+    document.getElementById('selectedCount').textContent = `${selectedShNoskhs.size} فاکتور انتخاب شده`;
+    const allCbs = document.querySelectorAll('.row-checkbox:not(:disabled)');
+    const checkedCbs = document.querySelectorAll('.row-checkbox:checked');
+    document.getElementById('selectAll').checked = allCbs.length > 0 && allCbs.length === checkedCbs.length;
+}
+
+function clearSelection() {
+    document.querySelectorAll('.row-checkbox').forEach(cb => cb.checked = false);
+    selectedShNoskhs.clear();
+    document.getElementById('selectAll').checked = false;
+    updateSelection();
+}
+
+async function bulkPayment() {
+    const selected = Array.from(selectedShNoskhs);
+    if (selected.length === 0) {
+        showToast('لطفاً حداقل یک فاکتور را انتخاب کنید', 'warning');
+        return;
+    }
+    const paymentType = parseInt(document.getElementById('bulkPaymentType').value);
+    const typeNames = {1: 'کارت', 2: 'نقدی', 3: 'ملت', 4: 'صفر کردن بدهی'};
+    if (!confirm(`آیا از تسویه ${selected.length} فاکتور با روش "${typeNames[paymentType]}" اطمینان دارید؟`)) return;
+
+    const btn = document.querySelector('.toolbar .btn-success');
+    btn.disabled = true;
+    btn.textContent = '⏳ در حال پردازش...';
+    try {
+        const res = await fetch(`${API_BASE}/payments/bulk`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            cache: 'no-store',
+            body: JSON.stringify({
+                sh_noskhe_list: selected,
+                payment_type: paymentType,
+                description: `تسویه گروهی - ${typeNames[paymentType]}`
+            })
+        });
+        const result = await res.json();
+        if (result.success) {
+            showToast(result.message, 'success');
+            clearSelection();
+            loadAdvancedReports(true);
+        } else {
+            showToast(result.message || 'خطا در تسویه', 'error');
+        }
+    } catch (error) {
+        showToast('خطا در ارتباط با سرور', 'error');
+        console.error(error);
+    } finally {
+        btn.disabled = false;
+        btn.textContent = '✅ تسویه انتخابی';
+    }
+}
+
+async function loadMore() {
+    if (isLoading || !hasMore) return;
+    currentPage++;
+    await loadAdvancedReports(false);
+}
+
+function populateFilters(invoices) {
+    const sellerSelect = document.getElementById('adv-seller');
+    const currentSeller = sellerSelect.value;
+    const sellers = new Set();
+    invoices.forEach(inv => { if (inv.seller_name) sellers.add(inv.seller_name); });
+    sellerSelect.innerHTML = '<option value="">همه</option>';
+    sellers.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        sellerSelect.appendChild(opt);
+    });
+    if (currentSeller) sellerSelect.value = currentSeller;
+
+    const insuranceSelect = document.getElementById('adv-insurance-type');
+    const currentInsurance = insuranceSelect.value;
+    const insurances = new Set();
+    invoices.forEach(inv => { if (inv.insurance_name) insurances.add(inv.insurance_name); });
+    insuranceSelect.innerHTML = '<option value="">همه</option>';
+    insurances.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s;
+        opt.textContent = s;
+        insuranceSelect.appendChild(opt);
+    });
+    if (currentInsurance) insuranceSelect.value = currentInsurance;
+}
+
+async function loadAdvancedReports(reset = true) {
+    const startTime = Date.now();
+
+    if (reset) {
+        currentPage = 1;
+        advInvoices = [];
+        hasMore = true;
+        document.getElementById('load-more-container').style.display = 'none';
+    }
+
+    if (isLoading) return;
+    isLoading = true;
+
+    const tbody = document.getElementById('adv-table-body');
+    if (!tbody) {
+        isLoading = false;
+        return;
+    }
+    if (reset) {
+        tbody.innerHTML = '<tr><td colspan="10" class="placeholder"><div class="pi">⏳</div>در حال بارگذاری...</td></tr>';
+    }
+
+    const dateFrom = document.getElementById('adv-date-from').value.trim();
+    const dateTo = document.getElementById('adv-date-to').value.trim();
+    const singleDayMode = !!dateFrom && !!dateTo &&
+        dateFrom.replace(/[^0-9]/g, '') === dateTo.replace(/[^0-9]/g, '');
+    const timeFrom = document.getElementById('adv-time-from')?.value || '';
+    const timeTo = document.getElementById('adv-time-to')?.value || '';
+    const normalizeUiTime = (v) => {
+        v = (v || '').trim().replace(/[^0-9:]/g, '');
+        if (!v) return ['', ''];
+        if (!v.includes(':') && v.length <= 2) v = v.padStart(2, '0') + ':00';
+        const [h, m='00'] = v.split(':');
+        return [h.padStart(2, '0'), m.padStart(2, '0').slice(0,2)];
+    };
+    const [hourFrom, minuteFrom] = normalizeUiTime(timeFrom);
+    const [hourTo, minuteTo] = normalizeUiTime(timeTo);
+    const cashier = document.getElementById('adv-cashier').value;
+    const invoiceType = document.getElementById('adv-invoice-type').value;
+    const seller = document.getElementById('adv-seller').value;
+    const insuranceType = document.getElementById('adv-insurance-type').value;
+    const coverageType = document.getElementById('adv-coverage-type')?.value || '';
+    const cashierStatus = document.getElementById('adv-cashier-status')?.value || '';
+
+    if ((timeFrom && !timeTo) || (!timeFrom && timeTo)) {
+        showToast('⚠️ برای جستجوی ساعتی، هر دو «از ساعت» و «تا ساعت» را وارد کنید', 'warning');
+        isLoading = false;
+        return;
+    }
+
+    if (dateFrom && dateTo && dateFrom.replace(/[^0-9]/g, '') > dateTo.replace(/[^0-9]/g, '')) {
+        showToast('⚠️ تاریخ شروع نمی‌تواند بعد از تاریخ پایان باشد', 'warning');
+        isLoading = false;
+        return;
+    }
+
+    let url = `${API_BASE}/reports/advanced-final?filter=all&page=${reset ? 1 : currentPage}&per_page=${singleDayMode ? 10000 : PER_PAGE}&count=true`;
+    if (singleDayMode) url += '&all_day=1';
+    if (dateFrom) url += `&date_from=${dateFrom}`;
+    if (dateTo) url += `&date_to=${dateTo}`;
+    if (hourFrom !== '') url += `&hour_from=${hourFrom}`;
+    if (hourTo !== '') url += `&hour_to=${hourTo}`;
+    if (minuteFrom !== '') url += `&minute_from=${minuteFrom}`;
+    if (minuteTo !== '') url += `&minute_to=${minuteTo}`;
+
+    try {
+        const res = await fetch(url);
+        const result = await res.json();
+
+        if (!result.success) {
+            const msg = result.error || result.message || 'خطای نامشخص در API';
+            tbody.innerHTML = `<tr><td colspan="10" class="placeholder"><div class="pi">❌</div>خطا در بارگذاری<br><small dir="ltr">${String(msg).replace(/</g,'&lt;')}</small></td></tr>`;
+            showToast('❌ ' + msg, 'error');
+            isLoading = false;
+            return;
+        }
+
+        totalInvoices = result.total || 0;
+        hasMore = result.has_more || false;
+        cashierStats = result.cashier_stats || {};
+
+        if (reset) {
+            allInvoices = result.data || [];
+        } else {
+            allInvoices = [...allInvoices, ...(result.data || [])];
+        }
+
+        let filtered = allInvoices.filter(inv => {
+            if (inv.patient_name && inv.patient_name.includes('فورس دارويي563')) return false;
+            return true;
+        });
+        if (cashier) filtered = filtered.filter(inv => inv.cashier_name === cashier);
+        if (invoiceType) filtered = filtered.filter(inv => getInvoiceType(inv) === invoiceType);
+        if (seller) filtered = filtered.filter(inv => inv.seller_name === seller);
+        if (insuranceType) filtered = filtered.filter(inv => inv.insurance_name === insuranceType);
+        if (coverageType) filtered = filtered.filter(inv => (inv.coverage_type || 'none') === coverageType);
+        if (cashierStatus === 'open') filtered = filtered.filter(inv => !inv.has_cashier_registration);
+        if (cashierStatus === 'registered') filtered = filtered.filter(inv => !!inv.has_cashier_registration);
+
+        advInvoices = filtered;
+        renderAdvancedTable(advInvoices);
+        const hasClientFilter = !!(cashier || invoiceType || seller || insuranceType || coverageType || cashierStatus);
+        renderSummaryAdvanced(advInvoices, cashierStats, hasClientFilter ? null : (result.stats || null));
+        populateFilters(allInvoices);
+        populateCashierList(allInvoices);
+        updateRegistrarBadge();
+        updateTotals(advInvoices, hasClientFilter ? null : (result.stats || null));
+
+        const loadMoreContainer = document.getElementById('load-more-container');
+        if (loadMoreContainer) {
+            // اگر یک روز انتخاب شده باشد، Backend همه فاکتورهای همان روز را یکجا داده است.
+            if (!singleDayMode && hasMore && advInvoices.length < totalInvoices) {
+                loadMoreContainer.style.display = 'flex';
+                document.getElementById('load-more-info').textContent =
+                    `نمایش ${advInvoices.length} از ${totalInvoices} فاکتور`;
+            } else {
+                loadMoreContainer.style.display = 'none';
+                if (totalInvoices > 0) {
+                    showToast(
+                        singleDayMode
+                            ? `✅ همه ${totalInvoices} فاکتور این روز یکجا بارگذاری شد`
+                            : `✅ همه ${totalInvoices} فاکتور بارگذاری شد`,
+                        'success'
+                    );
+                }
+            }
+        }
+
+        const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+        showToast(`✅ ${advInvoices.length} فاکتور بارگذاری شد (${elapsed} ثانیه)`, 'success');
+
+    } catch (error) {
+        console.error(error);
+        if (reset) {
+            tbody.innerHTML = '<tr><td colspan="10" class="placeholder"><div class="pi">❌</div>خطا در ارتباط با سرور</td></tr>';
+        }
+    } finally {
+        isLoading = false;
+    }
+}
+
+function updateTotals(invoices, serverStats = null) {
+    const totalCount = invoices.length;
+    let totalAmount = 0, totalPaid = 0, totalRemain = 0;
+    let totalCash = 0, totalCard = 0, totalInsurance = 0, totalDiscount = 0;
+
+    invoices.forEach(inv => {
+        totalAmount += inv.total_amount || 0;
+        totalPaid += inv.paid_amount || 0;
+        totalRemain += inv.remain_amount || 0;
+        totalCash += inv.cash_payment || 0;
+        totalCard += inv.card_payment || 0;
+        totalInsurance += inv.insurance_share || 0;
+        totalDiscount += inv.discount || 0;
+    });
+
+    if (serverStats) {
+        totalAmount = Number(serverStats.total_amount || 0);
+        totalPaid = Number(serverStats.total_paid || 0);
+        totalRemain = Number(serverStats.total_remain || 0);
+        totalCash = Number(serverStats.cash || 0);
+        totalCard = Number(serverStats.card || 0);
+        totalInsurance = Number(serverStats.insurance || 0);
+        totalDiscount = Number(serverStats.discount || 0);
+    }
+
+    document.getElementById('total-count').textContent = serverStats ? Number(serverStats.total || 0).toLocaleString('fa-IR') : totalCount;
+    document.getElementById('total-amount').textContent = fmtMoney(totalAmount);
+    document.getElementById('total-paid').textContent = fmtMoney(totalPaid);
+    document.getElementById('total-remain').textContent = fmtMoney(totalRemain);
+    document.getElementById('total-cash').textContent = fmtMoney(totalCash);
+    document.getElementById('total-card').textContent = fmtMoney(totalCard);
+    document.getElementById('total-insurance').textContent = fmtMoney(totalInsurance);
+    document.getElementById('total-discount').textContent = fmtMoney(totalDiscount);
+}
+
+function populateCashierList(invoices) {
+    const select = document.getElementById('adv-cashier');
+    if (!select) return;
+    const currentValue = select.value;
+    const cashiers = new Set();
+    invoices.forEach(inv => { if (inv.cashier_name) cashiers.add(inv.cashier_name); });
+    select.innerHTML = '<option value="">همه</option>';
+    cashiers.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        select.appendChild(opt);
+    });
+    if (currentValue) select.value = currentValue;
+}
+
+// ─── خروجی CSV دقیقاً مطابق جدول فعلی ───
+function exportAdvancedCSV() {
+    const table = document.querySelector('#table-wrapper > table');
+    const tbody = document.getElementById('adv-table-body');
+    const thead = table ? table.querySelector(':scope > thead > tr') : null;
+    const tfoot = table ? table.querySelector(':scope > tfoot > tr') : null;
+
+    if (!table || !tbody || !thead) {
+        showToast('⚠️ جدول گزارش پیدا نشد', 'warning');
+        return;
+    }
+
+    const visibleRows = Array.from(tbody.querySelectorAll(':scope > tr:not(.detail-row)'))
+        .filter(row => !row.classList.contains('placeholder'));
+
+    if (!visibleRows.length) {
+        showToast('⚠️ داده‌ای برای خروجی گرفتن وجود ندارد', 'warning');
+        return;
+    }
+
+    // CSV از خود جدول ساخته می‌شود تا ستون‌های بازشده/بسته‌شده، ترتیب ستون‌ها
+    // و جمع‌های پایین جدول دقیقاً همان چیزی باشد که کاربر روی صفحه می‌بیند.
+    const rows = [];
+
+    const cellText = (cell) => {
+        if (!cell) return '';
+        if (cell.querySelector('input[type="checkbox"]')) return '';
+        return cell.innerText.replace(/ریال/g, '').replace(/\s+/g, ' ').trim();
+    };
+
+    rows.push(Array.from(thead.children).map(cellText));
+
+    visibleRows.forEach(row => {
+        rows.push(Array.from(row.children).map(cellText));
+    });
+
+    // ردیف جمع کل دقیقاً در انتهای CSV قرار می‌گیرد.
+    if (tfoot) {
+        rows.push(Array.from(tfoot.children).map(cellText));
+    }
+
+    const csv = rows.map(row => row.map(csvEscape).join(',')).join('\r\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+
+    const dateFrom = (document.getElementById('adv-date-from')?.value || '').replace(/[^0-9]/g, '');
+    const dateTo = (document.getElementById('adv-date-to')?.value || '').replace(/[^0-9]/g, '');
+    const fileDate = dateFrom && dateTo ? `${dateFrom}-${dateTo}` : (dateFrom || dateTo || 'report');
+
+    a.href = url;
+    a.download = `گزارش_نسخه_${fileDate}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    showToast(`✅ خروجی CSV دقیقاً مطابق جدول با ${visibleRows.length.toLocaleString('fa-IR')} نسخه ایجاد شد`, 'success');
+}
+
+function csvEscape(value) {
+    if (value === null || value === undefined) return '""';
+    let text = String(value);
+    if (/^[=+\-@]/.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"';
+}
+
+// ─── جمع زیر تک‌تک ستون‌های قابل مشاهده ───
+function renderAdvancedTableFooter(invoices, registrarList, cashList, cardList, insuranceList, kheyrieList) {
+    const foot = document.getElementById('adv-table-foot');
+    if (!foot) return;
+
+    if (!invoices || invoices.length === 0) {
+        foot.innerHTML = '<tr><td colspan="10" class="total-label">جمع: ۰</td></tr>';
+        return;
+    }
+
+    const sum = (getter) => invoices.reduce((acc, inv) => acc + Number(getter(inv) || 0), 0);
+    const count = (getter) => invoices.reduce((acc, inv) => acc + (getter(inv) ? 1 : 0), 0);
+    const money = value => fmtMoney(value);
+
+    const total = sum(inv => inv.total_amount);
+    const paid = sum(inv => inv.paid_amount);
+    const remain = sum(inv => {
+        if (inv.remain_amount !== undefined && inv.remain_amount !== null) return inv.remain_amount;
+        return Number(inv.total_amount || 0) - Number(inv.paid_amount || 0);
+    });
+    const cash = sum(inv => inv.cash_payment);
+    const card = sum(inv => inv.card_payment);
+    const insurance = sum(inv => inv.insurance_share);
+    const discount = sum(inv => inv.discount);
+
+    let html = '<tr>';
+
+    // ستون انتخاب
+    html += `<td class="total-label" style="text-align:center">جمع</td>`;
+
+    // شماره نسخه
+    html += `<td class="total-label" style="text-align:center">${invoices.length.toLocaleString('fa-IR')} نسخه</td>`;
+
+    // نام کاربر + تاریخ و ساعت: ستون جمع ندارد
+    if (numberColumnsExpanded) {
+        html += '<td class="total-label" style="text-align:center">—</td>';
+        html += '<td class="total-label" style="text-align:center">—</td>';
+        html += '<td class="total-label" style="text-align:center">—</td>';
+    }
+
+    html += `<td style="color:var(--primary)">${money(total)}</td>`;
+    html += `<td style="color:var(--success)">${money(paid)}</td>`;
+    html += `<td style="color:${remain > 0 ? 'var(--danger)' : 'var(--success)'}">${money(remain)}</td>`;
+
+    // نقدی
+    html += `<td style="color:var(--teal)">${money(cash)}</td>`;
+    if (cashColumnsExpanded) {
+        cashList.forEach(name => {
+            const value = sum(inv => getCashBreakdown(inv)[name]);
+            html += `<td style="color:var(--teal)">${money(value)}</td>`;
+        });
+    }
+
+    // بانکی
+    html += `<td style="color:var(--purple)">${money(card)}</td>`;
+    if (cardColumnsExpanded) {
+        cardList.forEach(name => {
+            const value = sum(inv => getCardBreakdown(inv)[name]);
+            html += `<td style="color:var(--purple)">${money(value)}</td>`;
+        });
+    }
+
+    // بیمه پایه
+    html += `<td style="color:var(--info)">${money(insurance)}</td>`;
+    if (insuranceColumnsExpanded) {
+        insuranceList.forEach(name => {
+            const value = sum(inv => getInsuranceBreakdown(inv)[name]);
+            html += `<td style="color:var(--info)">${money(value)}</td>`;
+        });
+    }
+
+    // تکمیلی / تخفیف
+    html += `<td style="color:var(--pink)">${money(discount)}</td>`;
+    if (kheyrieColumnsExpanded) {
+        kheyrieList.forEach(name => {
+            const value = sum(inv => getKheyrieBreakdown(inv)[name]);
+            html += `<td style="color:var(--pink)">${money(value)}</td>`;
+        });
+    }
+
+    // متفرقه فعلاً در ساختار فعلی صفر است.
+    const miscTotal = sum(inv => 0);
+    html += `<td style="color:var(--warn)">${money(miscTotal)}</td>`;
+
+    html += '</tr>';
+    foot.innerHTML = html;
+}
+
+// ─── رندر جدول ───
+function renderAdvancedTable(invoices) {
+    const tbody = document.getElementById('adv-table-body');
+    if (!tbody) return;
+    if (!invoices || invoices.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" class="placeholder"><div class="pi">📊</div>هیچ نسخه‌ای یافت نشد</td></tr>';
+        return;
+    }
+
+    // ─── ثبت‌کنندگان موجود در همین صفحه ───
+    // این متغیر عمداً داخل تابع تعریف شده تا به داده‌های فعلی جدول وابسته باشد
+    // و به متغیر global یا مقدار stale وابسته نباشد.
+    const allRegistrars = new Set();
+    invoices.forEach(inv => {
+        if (inv.seller_name) allRegistrars.add(inv.seller_name);
+        if (inv.cashier_name && inv.cashier_name !== inv.seller_name) {
+            allRegistrars.add(inv.cashier_name);
+        }
+    });
+    const registrarList = Array.from(allRegistrars);
+
+    // جمع‌آوری داده‌های تفکیکی
+    const allCashItems = new Set();
+    const allCardItems = new Set();
+    const allInsuranceItems = new Set();
+    const allKheyrieItems = new Set();
+
+    invoices.forEach(inv => {
+        Object.keys(getCashBreakdown(inv)).forEach(k => allCashItems.add(k));
+        Object.keys(getCardBreakdown(inv)).forEach(k => allCardItems.add(k));
+        Object.keys(getInsuranceBreakdown(inv)).forEach(k => allInsuranceItems.add(k));
+        Object.keys(getKheyrieBreakdown(inv)).forEach(k => allKheyrieItems.add(k));
+    });
+
+    const cashList = Array.from(allCashItems);
+    const cardList = Array.from(allCardItems);
+    const insuranceList = Array.from(allInsuranceItems);
+    const kheyrieList = Array.from(allKheyrieItems);
+
+    // ─── ساخت هدر ───
+    const headerRow = document.getElementById('table-header');
+    if (!headerRow) return;
+
+    let headerHtml = '<th style="width:40px">#</th>';
+
+    // ستون شماره
+    if (numberColumnsExpanded) {
+        headerHtml += `<th style="min-width:90px" class="clickable-header active" onclick="toggleNumberColumns()">
+            📋 شماره <span class="icon">▲</span> <span class="badge-count">${registrarList.length}</span>
+        </th>`;
+        // نام کاربر ثبت‌کننده + تاریخ و ساعت ثبت
+        headerHtml += `<th style="min-width:110px;font-size:11px;color:var(--text2);font-weight:500;border-bottom:1px solid var(--border);background:var(--bg)">👤 نام کاربر</th>`;
+        headerHtml += `<th style="min-width:100px;font-size:11px;color:var(--text2);font-weight:500;border-bottom:1px solid var(--border);background:var(--bg)">📅 تاریخ و ساعت</th>`;
+        headerHtml += `<th style="min-width:150px;font-size:11px;color:var(--text2);font-weight:500;border-bottom:1px solid var(--border);background:var(--bg)">💳 شماره کارت</th>`;
+    } else {
+        headerHtml += `<th style="min-width:90px" class="clickable-header" onclick="toggleNumberColumns()">
+            📋 شماره <span class="icon">▼</span> <span class="badge-count">${registrarList.length}</span>
+        </th>`;
+    }
+
+    // ستون‌های ثابت
+    headerHtml += `
+        <th style="min-width:100px">💰 مبلغ کل</th>
+        <th style="min-width:100px">💳 پرداختی</th>
+        <th style="min-width:100px">📊 مانده</th>
+    `;
+
+    // ستون نقدی
+    if (cashColumnsExpanded && cashList.length > 0) {
+        headerHtml += `<th style="min-width:100px" class="clickable-header active" onclick="toggleCashColumns()">💰 نقدی <span class="icon">▲</span></th>`;
+        cashList.forEach(name => {
+            headerHtml += `<th style="min-width:70px;font-size:11px;color:var(--text2);font-weight:500;border-bottom:1px solid var(--border);background:var(--bg)">💰 ${name}</th>`;
+        });
+    } else {
+        headerHtml += `<th style="min-width:100px" class="clickable-header" onclick="toggleCashColumns()">💰 نقدی <span class="icon">▼</span></th>`;
+    }
+
+    // ستون بانکی
+    if (cardColumnsExpanded && cardList.length > 0) {
+        headerHtml += `<th style="min-width:100px" class="clickable-header active" onclick="toggleCardColumns()">💳 بانکی <span class="icon">▲</span></th>`;
+        cardList.forEach(name => {
+            headerHtml += `<th style="min-width:70px;font-size:11px;color:var(--text2);font-weight:500;border-bottom:1px solid var(--border);background:var(--bg)">💳 ${name}</th>`;
+        });
+    } else {
+        headerHtml += `<th style="min-width:100px" class="clickable-header" onclick="toggleCardColumns()">💳 بانکی <span class="icon">▼</span></th>`;
+    }
+
+    // ستون بیمه پایه
+    if (insuranceColumnsExpanded && insuranceList.length > 0) {
+        headerHtml += `<th style="min-width:100px" class="clickable-header active" onclick="toggleInsuranceColumns()">🏦 بیمه پایه <span class="icon">▲</span></th>`;
+        insuranceList.forEach(name => {
+            headerHtml += `<th style="min-width:70px;font-size:11px;color:var(--text2);font-weight:500;border-bottom:1px solid var(--border);background:var(--bg)">🏦 ${name}</th>`;
+        });
+    } else {
+        headerHtml += `<th style="min-width:100px" class="clickable-header" onclick="toggleInsuranceColumns()">🏦 بیمه پایه <span class="icon">▼</span></th>`;
+    }
+
+    // ستون تکمیلی
+    if (kheyrieColumnsExpanded && kheyrieList.length > 0) {
+        headerHtml += `<th style="min-width:100px" class="clickable-header active" onclick="toggleKheyrieColumns()">🏷 تکمیلی <span class="icon">▲</span></th>`;
+        kheyrieList.forEach(name => {
+            headerHtml += `<th style="min-width:70px;font-size:11px;color:var(--text2);font-weight:500;border-bottom:1px solid var(--border);background:var(--bg)">🏷 ${name}</th>`;
+        });
+    } else {
+        headerHtml += `<th style="min-width:100px" class="clickable-header" onclick="toggleKheyrieColumns()">🏷 تکمیلی <span class="icon">▼</span></th>`;
+    }
+
+    // ستون متفرقه
+    headerHtml += `<th style="min-width:100px" class="clickable-header" onclick="toggleMiscColumns()">📦 متفرقه <span class="icon">▼</span></th>`;
+
+    headerRow.innerHTML = headerHtml;
+
+    // جمع دقیق زیر هر ستون، مطابق ستون‌های فعلی جدول
+    renderAdvancedTableFooter(invoices, registrarList, cashList, cardList, insuranceList, kheyrieList);
+
+    // ─── رندر سطرها ───
+    tbody.innerHTML = invoices.map((inv, index) => {
+        const shNoskhe = (inv.sh_noskhe ?? index);
+        const total = inv.total_amount || 0;
+        const paid = inv.paid_amount || 0;
+        const remain = Number(inv.remain_amount ?? Math.max(total - paid, 0));
+        const cash = inv.cash_payment || 0;
+        const card = inv.card_payment || 0;
+        const insuranceShare = inv.insurance_share || 0;
+        const discount = inv.discount || 0;
+
+        const invoiceType = getInvoiceType(inv);
+        const status = getPaymentStatus(inv);
+        const rowClass = getRowClass(invoiceType, total, inv);
+        const statusBadge = getStatusBadge(invoiceType);
+
+        const cashBreakdown = getCashBreakdown(inv);
+        const cardBreakdown = getCardBreakdown(inv);
+        const insuranceBreakdown = getInsuranceBreakdown(inv);
+        const kheyrieBreakdown = getKheyrieBreakdown(inv);
+        const miscBreakdown = getMiscBreakdown(inv);
+
+        // ─── ستون شماره ───
+        let numberCell = `<td class="number-cell" onclick="toggleDetail(${index})"><strong>#${shNoskhe}</strong></td>`;
+
+        if (numberColumnsExpanded) {
+            const registeredBy = inv.seller_name || inv.cashier_name || '—';
+            numberCell = `<td class="number-cell expanded" onclick="toggleDetail(${index})"><strong>#${shNoskhe}</strong></td>`;
+            numberCell += `<td style="text-align:center;font-size:12px;font-weight:600">👤 ${registeredBy}</td>`;
+            numberCell += `<td style="font-size:11px;line-height:1.5">
+                <div>${inv.date_fac || ''}</div>
+                <div style="color:var(--muted);font-size:10px">${inv.time_fac || '—'}</div>
+            </td>`;
+            numberCell += `<td style="text-align:center;font-size:11px;direction:ltr">${inv.card_mask || '—'}</td>`;
+        }
+
+        // ─── ستون‌های ثابت ───
+        const fixedColumns = `
+            <td style="font-weight:600;color:var(--primary)">${fmtMoney(total)}</td>
+            <td style="font-weight:600;color:var(--success)">${fmtMoney(paid)}</td>
+            <td style="font-weight:600;color:${remain > 0 ? 'var(--danger)' : 'var(--success)'}">${fmtMoney(remain)}</td>
+        `;
+
+        // ─── ستون نقدی ───
+        let cashColumn = `<td style="color:var(--teal)">${fmtMoney(cash)}</td>`;
+        if (cashColumnsExpanded && cashList.length > 0) {
+            cashColumn = `<td style="color:var(--teal)">${fmtMoney(cash)}</td>`;
+            cashList.forEach(name => {
+                const amount = cashBreakdown[name] || 0;
+                cashColumn += `<td style="text-align:center;font-size:12px;color:${amount > 0 ? 'var(--teal)' : 'var(--muted)'}">${amount > 0 ? fmtMoney(amount) : '—'}</td>`;
+            });
+        }
+
+        // ─── ستون بانکی ───
+        let cardColumn = `<td style="color:var(--purple)">${fmtMoney(card)}</td>`;
+        if (cardColumnsExpanded && cardList.length > 0) {
+            cardColumn = `<td style="color:var(--purple)">${fmtMoney(card)}</td>`;
+            cardList.forEach(name => {
+                const amount = cardBreakdown[name] || 0;
+                cardColumn += `<td style="text-align:center;font-size:12px;color:${amount > 0 ? 'var(--purple)' : 'var(--muted)'}">${amount > 0 ? fmtMoney(amount) : '—'}</td>`;
+            });
+        }
+
+        // ─── ستون بیمه پایه ───
+        let insuranceColumn = `<td style="font-weight:600;color:var(--info)">${fmtMoney(insuranceShare)}</td>`;
+        if (insuranceColumnsExpanded && insuranceList.length > 0) {
+            insuranceColumn = `<td style="font-weight:600;color:var(--info)">${fmtMoney(insuranceShare)}</td>`;
+            insuranceList.forEach(name => {
+                const amount = insuranceBreakdown[name] || 0;
+                insuranceColumn += `<td style="text-align:center;font-size:12px;color:${amount > 0 ? 'var(--info)' : 'var(--muted)'}">${amount > 0 ? fmtMoney(amount) : '—'}</td>`;
+            });
+        }
+
+        // ─── ستون تکمیلی ───
+        let kheyrieColumn = `<td style="font-weight:600;color:var(--pink)">${fmtMoney(discount)}</td>`;
+        if (kheyrieColumnsExpanded && kheyrieList.length > 0) {
+            kheyrieColumn = `<td style="font-weight:600;color:var(--pink)">${fmtMoney(discount)}</td>`;
+            kheyrieList.forEach(name => {
+                const amount = kheyrieBreakdown[name] || 0;
+                kheyrieColumn += `<td style="text-align:center;font-size:12px;color:${amount > 0 ? 'var(--pink)' : 'var(--muted)'}">${amount > 0 ? fmtMoney(amount) : '—'}</td>`;
+            });
+        }
+
+        // ─── ستون متفرقه ───
+        const miscColumn = `<td style="font-weight:600;color:var(--warn)">${fmtMoney(0)}</td>`;
+
+        // ─── ثبت پرداخت ───
+        // دکمه پرداخت برای همه فاکتورها نمایش داده می‌شود؛ حتی اگر مانده صفر باشد.
+        // در فاکتور تسویه‌شده نیز امکان ثبت پرداخت/اصلاح پرداخت وجود دارد.
+        const paymentBtn = `
+            <div class="detail-box payment-box">
+                <span class="label">💳 ثبت پرداخت</span>
+                <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:4px">
+                    <button
+                        class="btn-pay"
+                        type="button"
+                        onclick="event.stopPropagation(); openPaymentModal(${shNoskhe}, ${Math.max(0, remain)})"
+                    >💳 ثبت پرداخت بانکی / نقدی</button>
+                    <span class="remain-text">
+                        ${
+                            remain > 0
+                            ? `مانده قابل پرداخت: ${fmtMoney(remain)}`
+                            : 'مانده قابل پرداخت ندارد'
+                        }
+                    </span>
+                </div>
+            </div>
+        `;
+
+        const itemsHtml = (inv.items && inv.items.length > 0) ? renderItemsHtml(inv.items) : '';
+
+        return `
+        <tr class="${rowClass}" style="cursor:pointer" onclick="toggleDetail(${index})">
+            <td><input type="checkbox" class="row-checkbox" data-sh="${shNoskhe}" onclick="event.stopPropagation()" onchange="updateSelection()" ${invoiceType === 'paid' ? 'disabled' : ''}></td>
+            ${numberCell}
+            ${fixedColumns}
+            ${cashColumn}
+            ${cardColumn}
+            ${insuranceColumn}
+            ${kheyrieColumn}
+            ${miscColumn}
+        </tr>
+        <tr id="detail-${index}" class="detail-row">
+            <td colspan="${10 + (numberColumnsExpanded ? 3 : 0) + (cashColumnsExpanded ? cashList.length : 0) + (cardColumnsExpanded ? cardList.length : 0) + (insuranceColumnsExpanded ? insuranceList.length : 0) + (kheyrieColumnsExpanded ? kheyrieList.length : 0)}">
+                <div class="detail-boxes">
+                    <div class="detail-box"><span class="label">📋 شماره نسخه</span><span class="value blue">#${shNoskhe}</span></div>
+                    <div class="detail-box"><span class="label">👤 بیمار</span><span class="value">${inv.patient_name || 'نامشخص'}</span></div>
+                    <div class="detail-box"><span class="label">📅 تاریخ</span><span class="value">${inv.date_fac || ''}</span></div>
+                    <div class="detail-box"><span class="label">🕐 ساعت</span><span class="value">${inv.time_fac || ''}</span></div>
+                    <div class="detail-box"><span class="label">👤 فروشنده</span><span class="value">${inv.seller_name || '—'}</span></div>
+                    <div class="detail-box"><span class="label">🏪 صندوقدار</span><span class="value">${inv.cashier_name || '—'}</span></div>
+                    <div class="detail-box"><span class="label">📊 وضعیت</span><span class="value">${statusBadge}</span></div>
+                    <div class="detail-box"><span class="label">💰 مبلغ کل</span><span class="value blue">${fmtMoney(total)}</span></div>
+                    <div class="detail-box"><span class="label">💳 پرداختی</span><span class="value green">${fmtMoney(paid)}</span></div>
+                    <div class="detail-box"><span class="label">📊 مانده</span><span class="value ${remain > 0 ? 'red' : 'green'}">${fmtMoney(remain)}</span></div>
+                    <div class="detail-box"><span class="label">💰 نقدی</span><span class="value teal">${fmtMoney(cash)}</span></div>
+                    <div class="detail-box"><span class="label">💳 بانکی</span><span class="value purple">${fmtMoney(card)}</span></div>
+                    <div class="detail-box"><span class="label">🏦 بیمه پایه</span><span class="value info">${fmtMoney(insuranceShare)}</span></div>
+                    <div class="detail-box"><span class="label">🏷 تکمیلی</span><span class="value pink">${fmtMoney(discount)}</span></div>
+                    <div class="detail-box"><span class="label">🏷 بیمه تکمیلی / تخفیف</span><span class="value pink">${getKheyrieInfo(inv.kheyrie_code)?.name || 'ندارد'}</span></div>
+                    <div class="detail-box"><span class="label">🏷 نوع بیمه پایه</span><span class="value">${inv.insurance_name || 'آزاد'}</span></div>
+                    <div class="detail-box"><span class="label">💳 شماره کارت</span><span class="value">${inv.card_mask || '—'}</span></div>
+                    <div class="detail-box"><span class="label">📱 موبایل</span><span class="value">${inv.mobile || '—'}</span></div>
+                    ${paymentBtn}
+                </div>
+                <div id="items-box-${index}">${itemsHtml}</div>
+                <div class="detail-chart">
+                    <div class="chart-header">
+                        <span>📊 نمودار پرداخت</span>
+                        <span>نقدی: ${fmtMoney(cash)} | بانکی: ${fmtMoney(card)} | بیمه: ${fmtMoney(insuranceShare)} | مانده: ${fmtMoney(remain)}</span>
+                    </div>
+                    <div class="bar-chart">
+                        ${cash > 0 ? `<div class="bar cash" style="width:${Math.max((cash / Math.max(total, 1)) * 100, 5)}%">${fmtMoney(cash)}</div>` : ''}
+                        ${card > 0 ? `<div class="bar card" style="width:${Math.max((card / Math.max(total, 1)) * 100, 5)}%">${fmtMoney(card)}</div>` : ''}
+                        ${insuranceShare > 0 ? `<div class="bar insurance" style="width:${Math.max((insuranceShare / Math.max(total, 1)) * 100, 5)}%">${fmtMoney(insuranceShare)}</div>` : ''}
+                        ${remain > 0 ? `<div class="bar remain" style="width:${Math.max((remain / Math.max(total, 1)) * 100, 5)}%">${fmtMoney(remain)}</div>` : ''}
+                        ${paid > 0 && remain <= 0 ? `<div class="bar paid" style="width:100%">✅ کامل</div>` : ''}
+                    </div>
+                </div>
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function renderItemsHtml(items) {
+    if (!items || items.length === 0) {
+        return '<div class="items-section-title">📦 این فاکتور فاقد قلم کالا است</div>';
+    }
+    return `
+    <div class="items-section-title">📦 لیست اقلام فاکتور <span class="count-badge">${items.length} قلم</span></div>
+    <table class="items-table">
+        <thead><tr><th style="width:80px">کد کالا</th><th>نام کالا</th><th style="width:60px">تعداد</th><th style="width:100px">فی واحد</th><th style="width:100px">فی جمع</th><th style="width:100px">مبلغ بیمه</th><th style="width:100px">سهم بیمار</th></tr></thead>
+        <tbody>${items.map(item => `
+            <tr>
+                <td><span class="item-code">${item.Code || ''}</span></td>
+                <td style="text-align:right">${item.DrugName || item.FaName || 'نامشخص'}</td>
+                <td>${item.Ted || 0}</td>
+                <td>${fmtMoney(item.Gh || 0)}</td>
+                <td class="item-total">${fmtMoney(item.JamRadif || 0)}</td>
+                <td>${fmtMoney(item.SahmSazeman || 0)}</td>
+                <td>${fmtMoney(item.SahmBimar || 0)}</td>
+            </tr>
+        `).join('')}</tbody>
+    </table>`;
+}
+
+// ─── تابع toggleDetail ───
+async function toggleDetail(index) {
+    const detail = document.getElementById('detail-' + index);
+    if (!detail) return;
+    const isOpen = detail.classList.contains('open');
+    if (openDetailIndex !== null && openDetailIndex !== index) {
+        const prev = document.getElementById('detail-' + openDetailIndex);
+        if (prev) prev.classList.remove('open');
+    }
+    if (isOpen) {
+        detail.classList.remove('open');
+        openDetailIndex = null;
+        return;
+    }
+
+    detail.classList.add('open');
+    openDetailIndex = index;
+
+    const inv = advInvoices[index];
+    if (inv && (!inv.items || inv.items.length === 0) && !inv._itemsLoaded) {
+        const itemsBox = document.getElementById('items-box-' + index);
+        if (itemsBox) itemsBox.innerHTML = '<div class="items-section-title">⏳ در حال دریافت اقلام فاکتور...</div>';
+        try {
+            const res = await fetch(`${API_BASE}/reports/invoice/${inv.code_fac_heder}`);
+            const result = await res.json();
+            if (result.success && result.data) {
+                inv.items = result.data.items || [];
+            }
+        } catch (e) {
+            console.error(e);
+        }
+        inv._itemsLoaded = true;
+        if (itemsBox) itemsBox.innerHTML = renderItemsHtml(inv.items);
+    }
+}
+
+function renderSummaryAdvanced(invoices, cashierStats, serverStats = null) {
+    const container = document.getElementById('adv-summary-advanced');
+    if (!container) return;
+    if (!invoices || invoices.length === 0) {
+        container.style.display = 'none';
+        return;
+    }
+
+    let total = 0, paid = 0, cash = 0, card = 0;
+    let discountTotal = 0, discountCount = 0;
+    let paidCount = 0, partialCount = 0, noPaymentCount = 0, emptyCount = 0, insuranceOnlyCount = 0;
+
+    const insuranceStats = {};
+
+    invoices.forEach(inv => {
+        const invType = getInvoiceType(inv);
+        if (invType === 'empty') emptyCount++;
+        else if (invType === 'no_payment') noPaymentCount++;
+        else if (invType === 'partial') partialCount++;
+        else if (invType === 'paid') paidCount++;
+        else if (invType === 'insurance_only') insuranceOnlyCount++;
+
+        total += inv.total_amount || 0;
+        paid += inv.paid_amount || 0;
+        cash += inv.cash_payment || 0;
+        card += inv.card_payment || 0;
+
+        const ins = inv.insurance_share || 0;
+        const insName = inv.insurance_name || 'آزاد';
+        if (ins > 0) {
+            if (!insuranceStats[insName]) {
+                insuranceStats[insName] = { count: 0, total: 0 };
+            }
+            insuranceStats[insName].count++;
+            insuranceStats[insName].total += ins;
+        }
+
+        const disc = inv.discount || 0;
+        discountTotal += disc;
+        if (disc > 0) discountCount++;
+    });
+
+    if (serverStats) {
+        total = Number(serverStats.total_amount || 0);
+        paid = Number(serverStats.total_paid || 0);
+        cash = Number(serverStats.cash || 0);
+        card = Number(serverStats.card || 0);
+        discountTotal = Number(serverStats.discount || 0);
+        // تعداد وضعیت‌ها در سرور بر اساس کل گزارش است؛ برای نمایش خلاصه کل از همین‌ها استفاده می‌کنیم.
+        paidCount = Number(serverStats.paid || 0);
+        partialCount = Number(serverStats.partial || 0);
+        noPaymentCount = Number(serverStats.no_payment || 0);
+        emptyCount = Number(serverStats.empty || 0);
+        insuranceOnlyCount = Number(serverStats.insurance_only || 0);
+    }
+
+    let insuranceBreakdownHtml = '';
+    Object.keys(insuranceStats).forEach(key => {
+        const stat = insuranceStats[key];
+        if (stat.total > 0) {
+            insuranceBreakdownHtml += `
+                <div class="stat-item">
+                    <div class="num info">${fmtMoney(stat.total)} <span class="count-badge">${stat.count}</span></div>
+                    <div class="lbl">🏦 ${key}</div>
+                </div>
+            `;
+        }
+    });
+
+    let cashierHtml = '';
+    let cashierEntries = Object.entries(cashierStats || {});
+    const selectedCashier = document.getElementById('adv-cashier')?.value || '';
+    if (selectedCashier) {
+        cashierEntries = cashierEntries.filter(([name, stat]) =>
+            name === selectedCashier || String(stat.user_id || '') === String(selectedCashier)
+        );
+    }
+
+    // صورت جلسه صندوق: اعداد دقیقاً از cashier_stats که بر اساس منطق
+    // SP_LstSandoghNew / SP_LstSandoghNewSum ساخته شده‌اند.
+    const sessionSaleTotal = cashierEntries.reduce((sum, [, s]) => sum + Number(s.total || 0), 0);
+    const sessionReturnTotal = cashierEntries.reduce((sum, [, s]) => sum + Number(s.return_total || 0), 0);
+    const sessionNetTotal = sessionSaleTotal + sessionReturnTotal;
+    const sessionCardTotal = cashierEntries.reduce((sum, [, s]) => sum + Number(s.card || 0), 0);
+    const sessionCashTotal = cashierEntries.reduce((sum, [, s]) => sum + Number(s.cash || 0), 0) + sessionReturnTotal;
+    const sessionDiscountTotal = cashierEntries.reduce((sum, [, s]) => sum + Number(s.discount || 0), 0);
+    const sessionDiscountCount = cashierEntries.reduce((sum, [, s]) => sum + Number(s.discount_count || 0), 0);
+
+    if (cashierEntries.length > 0) {
+        // در گزارش صندوق، «کل فروش» و «مانده فروش» از Sandogh می‌آیند؛
+        // نباید با JamKolNoskhe فاکتورها مخلوط شوند.
+        total = sessionSaleTotal;
+        paid = sessionNetTotal;
+        cash = sessionCashTotal;
+        card = sessionCardTotal;
+        discountTotal = sessionDiscountTotal;
+        discountCount = sessionDiscountCount;
+
+        const rowsHtml = cashierEntries.map(([name, stat]) => {
+            const sale = Number(stat.total || 0);
+            const ret = Number(stat.return_total || 0);
+            const net = sale + ret;
+            const c = Number(stat.card || 0);
+            const n = Number(stat.cash || 0) + ret;
+            return `
+                <tr>
+                    <td>${name}</td>
+                    <td>${fmtMoney(sale)}</td>
+                    <td>${fmtMoney(ret)}</td>
+                    <td>${fmtMoney(net)}</td>
+                    <td>${fmtMoney(n)}</td>
+                    <td>${fmtMoney(c)}</td>
+                </tr>`;
+        }).join('');
+
+        cashierHtml = `
+            <div class="stat-item" style="grid-column:1 / -1; background:var(--primary); color:#fff; border-radius:var(--radius); padding:16px 18px; margin-top:8px; overflow:auto;">
+                <div style="font-size:17px;font-weight:800;text-align:center;margin-bottom:4px;">📋 صورت جلسه صندوق</div>
+                <div style="font-size:12px;text-align:center;opacity:.9;margin-bottom:12px;">فروش، برگشتی، مانده فروش، نقدی و کارتی بر اساس تراکنش‌های واقعی Sandogh</div>
+                <table style="width:100%;border-collapse:collapse;background:#fff;color:var(--text);border-radius:8px;overflow:hidden;min-width:760px;">
+                    <thead>
+                        <tr>
+                            <th>صندوق‌دار</th>
+                            <th>کل فروش</th>
+                            <th>برگشتی</th>
+                            <th>مانده فروش</th>
+                            <th>نقدی</th>
+                            <th>کارتی</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHtml}
+                        <tr style="font-weight:800;background:#f3f4f6;">
+                            <td>جمع</td>
+                            <td>${fmtMoney(sessionSaleTotal)}</td>
+                            <td>${fmtMoney(sessionReturnTotal)}</td>
+                            <td>${fmtMoney(sessionNetTotal)}</td>
+                            <td>${fmtMoney(sessionCashTotal)}</td>
+                            <td>${fmtMoney(sessionCardTotal)}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="font-size:11px;opacity:.8;margin-top:9px;text-align:center;">⚠️ فرمول‌ها مطابق گزارش FastReport (Shif3Jam): خیریه (KheyrieCode≠0) حذف شده، بازه بر اساس TimeSandogh.</div>
+                ${cashierEntries.some(([,s]) => Number(s.discount_count || 0) > 0) ? `
+                    <div style="margin-top:12px;overflow:auto;">
+                        <div style="font-weight:800;text-align:center;margin-bottom:6px;">🏷 جمع کل تخفیفات</div>
+                        <table style="width:100%;border-collapse:collapse;background:#fff;color:var(--text);min-width:500px;">
+                            <thead><tr><th>نام صندوق‌دار</th><th>تعداد تخفیف</th><th>جمع کل تخفیفات</th></tr></thead>
+                            <tbody>
+                                ${cashierEntries.filter(([,s]) => Number(s.discount_count || 0) > 0).map(([name,s]) => `
+                                    <tr><td>${name}</td><td>${Number(s.discount_count || 0).toLocaleString('fa-IR')}</td><td>${fmtMoney(s.discount || 0)}</td></tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>` : ''}
+            </div>
+        `;
+    }
+
+    // برگشتی داخل ستون «برگشتی» صورت جلسه نمایش داده می‌شود و کارت جداگانه ندارد.
+    let returnHtml = '';
+
+    container.style.display = 'grid';
+    container.innerHTML = `
+        <div class="stat-item"><div class="num blue">${fmtMoney(total)}</div><div class="lbl">💰 جمع کل فروش</div></div>
+        <div class="stat-item"><div class="num green">${fmtMoney(paid)}</div><div class="lbl">💳 جمع وصولی صندوق</div></div>
+        <div class="stat-item"><div class="num red">${fmtMoney(Math.max(total - paid, 0))}</div><div class="lbl">📊 مانده قابل وصول</div></div>
+        <div class="stat-item"><div class="num teal">${fmtMoney(cash)}</div><div class="lbl">💰 جمع نقدی صندوق</div></div>
+        <div class="stat-item"><div class="num purple">${fmtMoney(card)}</div><div class="lbl">💳 جمع کارت صندوق</div></div>
+        ${insuranceBreakdownHtml}
+        <div class="stat-item"><div class="num pink">${fmtMoney(discountTotal)} <span class="count-badge">${discountCount}</span></div><div class="lbl">🏷 تکمیلی/تخفیف</div></div>
+        <div class="stat-item"><div class="num blue">${invoices.length}</div><div class="lbl">📊 کل فاکتورها</div></div>
+        <div class="stat-item"><div class="num green">${paidCount}</div><div class="lbl">✅ کامل</div></div>
+        <div class="stat-item"><div class="num red">${partialCount}</div><div class="lbl">❌ مانده باز</div></div>
+        <div class="stat-item"><div class="num gray">${noPaymentCount}</div><div class="lbl">⬜ فاقد پرداخت</div></div>
+        <div class="stat-item"><div class="num purple">${insuranceOnlyCount}</div><div class="lbl">🟣 فقط بیمه</div></div>
+        <div class="stat-item"><div class="num orange">${emptyCount}</div><div class="lbl">🟡 بدون کالا</div></div>
+        ${cashierHtml}
+        ${returnHtml}
+    `;
+}
+
+function setToday() {
+    const today = getTodayPersian();
+    document.getElementById('adv-date-from').value = today;
+    document.getElementById('adv-date-to').value = today;
+    loadAdvancedReports(true);
+    showToast(`📅 گزارش امروز: ${formatPersianDate(today)}`, 'success');
+}
+
+function resetAdvancedFilters() {
+    const today = getTodayPersian();
+    document.getElementById('adv-date-from').value = today;
+    document.getElementById('adv-date-to').value = today;
+    document.getElementById('adv-time-from').value = '';
+    document.getElementById('adv-time-to').value = '';
+    document.getElementById('adv-cashier').value = '';
+    document.getElementById('adv-invoice-type').value = '';
+    document.getElementById('adv-seller').value = '';
+    document.getElementById('adv-insurance-type').value = '';
+    if (document.getElementById('adv-coverage-type')) document.getElementById('adv-coverage-type').value = '';
+    if (document.getElementById('adv-cashier-status')) document.getElementById('adv-cashier-status').value = '';
+    loadAdvancedReports(true);
+    showToast('🗑 فیلترها پاک شدند', 'warning');
+}
+
+// ─── Kheyrie Functions ───
+async function loadKheyrieTypes() {
+    const tbody = document.getElementById('kheyrie-table-body');
+    if (!tbody) return;
+    tbody.innerHTML = '<tr><td colspan="5" class="placeholder"><div class="pi">⏳</div>در حال بارگذاری...</td></tr>';
+    try {
+        const res = await fetch(`${API_BASE}/kheyrie/types`);
+        const result = await res.json();
+        if (!result.success) { tbody.innerHTML = '<tr><td colspan="5" class="placeholder"><div class="pi">❌</div>خطا در بارگذاری</td></tr>'; return; }
+        const items = result.data || [];
+        renderKheyrieTable(items);
+    } catch (error) { console.error(error); tbody.innerHTML = '<tr><td colspan="5" class="placeholder"><div class="pi">❌</div>خطا در ارتباط با سرور</td></tr>'; }
+}
+
+function renderKheyrieTable(items) {
+    const tbody = document.getElementById('kheyrie-table-body');
+    if (!tbody) return;
+    if (!items || items.length === 0) { tbody.innerHTML = '<tr><td colspan="5" class="placeholder"><div class="pi">📊</div>هیچ موردی یافت نشد</td></tr>'; return; }
+    const typeLabels = { 'insurance': 'بیمه تکمیلی', 'discount': 'تخفیف', 'fee': 'حق فنی', 'other': 'سایر', 'equipment': 'تجهیزات', 'unknown': 'نامشخص' };
+    tbody.innerHTML = items.map(item => `
+        <tr>
+            <td><strong>${item.code}</strong></td>
+            <td>${item.name}</td>
+            <td>
+                <select class="kheyrie-type-select" data-code="${item.code}" onchange="updateKheyrieType(${item.code}, this.value)">
+                    ${Object.keys(typeLabels).map(key => `<option value="${key}" ${item.type === key ? 'selected' : ''}>${typeLabels[key]}</option>`).join('')}
+                </select>
+            </td>
+            <td><span class="badge ${item.is_active ? 'b-ok' : 'b-err'}">${item.is_active ? '✅ فعال' : '❌ غیرفعال'}</span></td>
+            <td><button class="btn btn-danger btn-xs" onclick="toggleKheyrie(${item.code})">${item.is_active ? '🗑 غیرفعال' : '🔄 فعال'}</button></td>
+        </tr>
+    `).join('');
+}
+
+async function updateKheyrieType(code, type) {
+    try {
+        const res = await fetch(`${API_BASE}/kheyrie/types`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, type }) });
+        const result = await res.json();
+        if (result.success) { showToast('✅ نوع با موفقیت بروزرسانی شد', 'success'); loadKheyrieTypes(); }
+        else { showToast('❌ خطا: ' + result.error, 'error'); }
+    } catch (error) { showToast('❌ خطا در ارتباط با سرور', 'error'); }
+}
+
+async function toggleKheyrie(code) {
+    try {
+        const res = await fetch(`${API_BASE}/kheyrie/types/${code}`, { method: 'DELETE' });
+        const result = await res.json();
+        if (result.success) { showToast('✅ وضعیت تغییر کرد', 'success'); loadKheyrieTypes(); }
+        else { showToast('❌ خطا: ' + result.error, 'error'); }
+    } catch (error) { showToast('❌ خطا در ارتباط با سرور', 'error'); }
+}
+
+// ─── Payment Modal ───
+let currentPaymentShNoskhe = null;
+let currentPaymentRemain = 0;
+let selectedPaymentType = null;
+
+function openPaymentModal(shNoskhe, remain) {
+    currentPaymentShNoskhe = Number(shNoskhe);
+    currentPaymentRemain = Math.max(0, Number(remain || 0));
+    selectedPaymentType = null;
+
+    const shEl = document.getElementById('modalShNoskhe');
+    const remainEl = document.getElementById('modalRemain');
+    const amountEl = document.getElementById('modalAmount');
+    const descEl = document.getElementById('modalDescription');
+    const typesEl = document.getElementById('paymentTypes');
+    const modalEl = document.getElementById('paymentModal');
+
+    if (shEl) shEl.textContent = `#${currentPaymentShNoskhe}`;
+    if (remainEl) remainEl.textContent = fmtMoney(currentPaymentRemain);
+    if (amountEl) {
+        amountEl.value = currentPaymentRemain > 0 ? currentPaymentRemain : '';
+        amountEl.max = currentPaymentRemain > 0 ? currentPaymentRemain : '';
+    }
+    if (descEl) descEl.value = '';
+    if (typesEl) {
+        typesEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:12px;color:var(--muted)">⏳ در حال دریافت روش‌های پرداخت...</div>';
+    }
+
+    if (modalEl) modalEl.style.display = 'flex';
+
+    fetch(`${API_BASE}/payments/types`, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: {
+            'Accept': 'application/json'
+        }
+    })
+    .then(async res => {
+        let payload = null;
+        try {
+            payload = await res.json();
+        } catch (_) {
+            throw new Error(`پاسخ نامعتبر از سرور - HTTP ${res.status}`);
+        }
+
+        if (!res.ok) {
+            throw new Error(payload?.message || payload?.error || `HTTP ${res.status}`);
+        }
+
+        return payload;
+    })
+    .then(result => {
+        if (!result || !result.success || !Array.isArray(result.data)) {
+            throw new Error(result?.message || 'لیست روش‌های پرداخت دریافت نشد');
+        }
+
+        if (!typesEl) return;
+
+        typesEl.innerHTML = result.data.map(type => `
+            <div
+                class="option"
+                data-id="${Number(type.id)}"
+                onclick="selectPaymentType(${Number(type.id)})"
+            >
+                <div class="icon">${type.icon || '💳'}</div>
+                <div class="name">${type.name || 'روش پرداخت'}</div>
+            </div>
+        `).join('');
+    })
+    .catch(err => {
+        console.error('Payment types error:', err);
+
+        if (typesEl) {
+            typesEl.innerHTML = `
+                <div style="grid-column:1/-1;text-align:center;padding:12px;color:var(--danger)">
+                    ❌ ${escapeHtml(err.message || 'خطا در دریافت روش‌های پرداخت')}
+                </div>
+            `;
+        }
+
+        showToast('خطا در دریافت روش‌های پرداخت', 'error');
+    });
+}
+
+function closePaymentModal() {
+    const modal = document.getElementById('paymentModal');
+    if (modal) modal.style.display = 'none';
+
+    currentPaymentShNoskhe = null;
+    currentPaymentRemain = 0;
+    selectedPaymentType = null;
+
+    document.querySelectorAll('#paymentTypes .option').forEach(el => {
+        el.classList.remove('selected');
+    });
+}
+
+function selectPaymentType(id) {
+    selectedPaymentType = Number(id);
+
+    document.querySelectorAll('#paymentTypes .option').forEach(el => {
+        el.classList.toggle(
+            'selected',
+            Number(el.dataset.id) === selectedPaymentType
+        );
+    });
+}
+
+async function confirmPayment() {
+    if (!currentPaymentShNoskhe) {
+        showToast('شماره فاکتور نامعتبر است', 'error');
+        return;
+    }
+
+    if (!selectedPaymentType) {
+        showToast('لطفاً نوع پرداخت را انتخاب کنید', 'warning');
+        return;
+    }
+
+    const amountInput = document.getElementById('modalAmount');
+    const amount = Number(amountInput?.value || 0);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        showToast('لطفاً مبلغ معتبر وارد کنید', 'warning');
+        amountInput?.focus();
+        return;
+    }
+
+    // پرداخت برای همه فاکتورها مجاز است؛ حتی اگر مانده فعلی صفر باشد.
+    // در این حالت مبلغ توسط کاربر تعیین می‌شود و محدودیت «مبلغ <= مانده» اعمال نمی‌شود.
+
+    const description = document.getElementById('modalDescription')?.value?.trim() || '';
+    const btn = document.querySelector('#paymentModal .btn-confirm');
+
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ در حال ثبت...';
+    }
+
+    try {
+        const res = await fetch(`${API_BASE}/payments/register`, {
+            method: 'POST',
+            cache: 'no-store',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                sh_noskhe: currentPaymentShNoskhe,
+                amount: amount,
+                payment_type: selectedPaymentType,
+                description: description
+            })
+        });
+
+        let result = null;
+        try {
+            result = await res.json();
+        } catch (_) {
+            throw new Error(`پاسخ نامعتبر از سرور - HTTP ${res.status}`);
+        }
+
+        if (!res.ok || !result?.success) {
+            throw new Error(
+                result?.message ||
+                result?.error ||
+                `خطای سرور - HTTP ${res.status}`
+            );
+        }
+
+        showToast(result.message || '✅ پرداخت با موفقیت ثبت شد', 'success');
+        closePaymentModal();
+
+        await loadAdvancedReports(true);
+
+    } catch (error) {
+        console.error('Payment error:', error);
+        showToast(error.message || 'خطا در ارتباط با سرور', 'error');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = '✅ تایید و ثبت پرداخت';
+        }
+    }
+}
+
+document.addEventListener('click', function(e) {
+    const modal = document.getElementById('paymentModal');
+    if (modal && e.target === modal) {
+        closePaymentModal();
+    }
+});
+
+async function loadInvoice() {
+    const num = document.getElementById('inv-input').value.trim();
+    if (!num) { showToast('شماره فاکتور را وارد کنید', 'warning'); return; }
+    showToast(`فاکتور ${num} در حال بارگذاری...`, 'warning');
+}
+
+function clearAll() {
+    document.getElementById('inv-input').value = '';
+    showToast('پاک شد', 'success');
+}
+
+// ─── مدیریت تنظیمات دیتابیس ───
+async function testDbConnection() {
+    const statusBox = document.getElementById('db-status-box');
+    const statusIcon = document.getElementById('db-status-icon');
+    const statusText = document.getElementById('db-status-text');
+    const resultCard = document.getElementById('db-result-card');
+    const resultDiv = document.getElementById('db-result');
+
+    if (statusIcon) statusIcon.textContent = '⏳';
+    if (statusText) statusText.textContent = 'در حال تست...';
+    if (statusBox) statusBox.className = 'db-status-box';
+    if (resultCard) resultCard.style.display = 'block';
+    if (resultDiv) {
+        resultDiv.textContent = '🔄 در حال ارتباط با سرور...';
+        resultDiv.className = 'db-result-box';
+    }
+
+    try {
+        const res = await fetch(`${API_BASE}/db/test`);
+        const data = await res.json();
+
+        if (data.success) {
+            if (statusIcon) statusIcon.textContent = '✅';
+            if (statusText) statusText.textContent = '✅ اتصال به دیتابیس موفق!';
+            if (statusBox) statusBox.className = 'db-status-box success';
+            if (resultDiv) {
+                resultDiv.className = 'db-result-box';
+                resultDiv.innerHTML = `<span class="success">✅ ${data.message}</span>\n\n${JSON.stringify(data.config, null, 2)}`;
+            }
+            showToast('✅ اتصال به دیتابیس موفق!', 'success');
+        } else {
+            if (statusIcon) statusIcon.textContent = '❌';
+            if (statusText) statusText.textContent = '❌ اتصال ناموفق';
+            if (statusBox) statusBox.className = 'db-status-box error';
+            if (resultDiv) {
+                resultDiv.className = 'db-result-box';
+                resultDiv.innerHTML = `<span class="error">❌ ${data.message}</span>`;
+            }
+            showToast('❌ خطا در اتصال به دیتابیس', 'error');
+        }
+    } catch (error) {
+        if (statusIcon) statusIcon.textContent = '❌';
+        if (statusText) statusText.textContent = '❌ خطا در ارتباط با سرور';
+        if (statusBox) statusBox.className = 'db-status-box error';
+        if (resultDiv) {
+            resultDiv.className = 'db-result-box';
+            resultDiv.innerHTML = `<span class="error">❌ خطا: ${error.message}</span>`;
+        }
+        showToast('❌ خطا در ارتباط با سرور', 'error');
+    }
+}
+
+async function loadDbConfig() {
+    try {
+        const res = await fetch(`${API_BASE}/db/config`);
+        const data = await res.json();
+
+        if (data.success) {
+            document.getElementById('db-server').value = data.config.server || '';
+            document.getElementById('db-database').value = data.config.database || '';
+            document.getElementById('db-username').value = data.config.username || '';
+            document.getElementById('db-driver').value = data.config.driver || 'ODBC Driver 17 for SQL Server';
+            document.getElementById('db-trusted').value = data.config.trusted_connection || 'no';
+            showToast('✅ تنظیمات بارگذاری شد', 'success');
+        } else {
+            showToast('❌ خطا در بارگذاری تنظیمات', 'error');
+        }
+    } catch (error) {
+        showToast('❌ خطا در ارتباط با سرور', 'error');
+    }
+}
+
+async function saveDbConfig() {
+    const config = {
+        server: document.getElementById('db-server').value.trim(),
+        database: document.getElementById('db-database').value.trim(),
+        username: document.getElementById('db-username').value.trim(),
+        password: document.getElementById('db-password').value,
+        driver: document.getElementById('db-driver').value,
+        trusted_connection: document.getElementById('db-trusted').value === 'yes'
+    };
+
+    if (!config.server || !config.database) {
+        showToast('⚠️ لطفاً سرور و نام دیتابیس را وارد کنید', 'warning');
+        return;
+    }
+
+    try {
+        const res = await fetch(`${API_BASE}/db/config`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(config)
+        });
+        const data = await res.json();
+
+        if (data.success) {
+            showToast('✅ تنظیمات با موفقیت ذخیره شد', 'success');
+            setTimeout(testDbConnection, 500);
+        } else {
+            showToast('❌ خطا در ذخیره تنظیمات: ' + (data.message || ''), 'error');
+        }
+    } catch (error) {
+        showToast('❌ خطا در ارتباط با سرور', 'error');
+    }
+}
+
+// ─────────────────────────────────────────────
+// 🕵️ بررسی تغییرات
+// ─────────────────────────────────────────────
+
+function setChangesToday() {
+    const today = getTodayPersian();
+    document.getElementById('chg-date-from').value = today;
+    document.getElementById('chg-date-to').value = today;
+    loadChangesLog();
+}
+
+function fmtChangeValue(field, val) {
+    if (val === null || val === undefined || val === '') return '—';
+    const moneyFields = ['JamKolNoskhe', 'JamKolPardakht', 'SahmBimar', 'SahmSazeman', 'HaghFani3',
+        'Takhfif', 'TakhfifRadif', 'takhfifheader', 'EzafeDaryafty', 'ArzeshAfzodeh', 'HBarbary', 'HOther'];
+    if (moneyFields.includes(field) && !isNaN(Number(val))) {
+        return Number(val).toLocaleString('fa-IR');
+    }
+    return String(val);
+}
+
+function renderChangeCard(item, opts) {
+    opts = opts || {};
+    const dt = item.date_changed ? new Date(item.date_changed) : null;
+    const dtStr = dt ? dt.toLocaleString('fa-IR') : '—';
+    const violationBadge = opts.isViolation
+        ? `<span class="status-badge" style="background:rgba(220,38,38,0.12);color:var(--danger);font-weight:700">🚨 تخلف احتمالی — ${item.hours_after_registration} ساعت بعد از ثبت</span>`
+        : '';
+
+    const diffRows = (item.diffs || []).map(d => `
+        <tr>
+            <td style="font-weight:600">${d.label}</td>
+            <td style="color:var(--danger)">${fmtChangeValue(d.field, d.old)}</td>
+            <td style="color:var(--muted)">→</td>
+            <td style="color:var(--success);font-weight:600">${fmtChangeValue(d.field, d.new)}</td>
+        </tr>
+    `).join('');
+
+    return `
+    <div class="card" style="margin-bottom:12px;border-${document.dir === 'rtl' ? 'right' : 'left'}:4px solid ${opts.isViolation ? 'var(--danger)' : 'var(--primary)'}">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                <span style="font-weight:700;color:var(--primary)">📋 نسخه #${item.sh_noskhe}</span>
+                <span style="color:var(--text2)">🧑 ${item.bimar_name || 'نامشخص'}</span>
+                <span style="color:var(--text2)">👤 ${item.user}</span>
+                <span style="color:var(--muted);font-size:12px">🕐 ${dtStr}</span>
+            </div>
+            ${violationBadge}
+        </div>
+        <table style="width:100%;border-collapse:collapse">
+            <thead><tr style="font-size:11px;color:var(--muted)">
+                <th style="text-align:right;padding:4px">فیلد</th>
+                <th style="text-align:right;padding:4px">مقدار قبلی</th>
+                <th></th>
+                <th style="text-align:right;padding:4px">مقدار جدید</th>
+            </tr></thead>
+            <tbody>${diffRows}</tbody>
+        </table>
+    </div>`;
+}
+
+async function loadChangesLog() {
+    const container = document.getElementById('changes-list');
+    container.innerHTML = '<div class="placeholder"><div class="pi">⏳</div>در حال بارگذاری...</div>';
+
+    const dateFrom = document.getElementById('chg-date-from').value.trim();
+    const dateTo = document.getElementById('chg-date-to').value.trim();
+    const shNoskhe = document.getElementById('chg-sh-noskhe').value.trim();
+    const user = document.getElementById('chg-user').value.trim();
+
+    let url = `${API_BASE}/reports/changes?only_changes=1&limit=300`;
+    if (dateFrom) url += `&date_from=${dateFrom}`;
+    if (dateTo) url += `&date_to=${dateTo}`;
+    if (shNoskhe) url += `&sh_noskhe=${shNoskhe}`;
+    if (user) url += `&user=${encodeURIComponent(user)}`;
+
+    try {
+        const res = await fetch(url);
+        const result = await res.json();
+        if (!result.success) {
+            container.innerHTML = `<div class="placeholder"><div class="pi">❌</div>${result.message || 'خطا در دریافت اطلاعات'}</div>`;
+            return;
+        }
+        const items = result.data || [];
+        if (!items.length) {
+            container.innerHTML = '<div class="placeholder"><div class="pi">📭</div>در این بازه هیچ تغییری ثبت نشده است</div>';
+            return;
+        }
+        container.innerHTML = `<div style="margin-bottom:12px;color:var(--text2)">📊 ${items.length.toLocaleString('fa-IR')} مورد تغییر یافت شد</div>`
+            + items.map(item => renderChangeCard(item)).join('');
+    } catch (error) {
+        container.innerHTML = '<div class="placeholder"><div class="pi">❌</div>خطا در ارتباط با سرور</div>';
+    }
+}
+
+async function loadViolations() {
+    const container = document.getElementById('changes-list');
+    container.innerHTML = '<div class="placeholder"><div class="pi">⏳</div>در حال بررسی تخلفات...</div>';
+
+    const dateFrom = document.getElementById('chg-date-from').value.trim();
+    const dateTo = document.getElementById('chg-date-to').value.trim();
+
+    let url = `${API_BASE}/reports/changes/violations?hours=3`;
+    if (dateFrom) url += `&date_from=${dateFrom}`;
+    if (dateTo) url += `&date_to=${dateTo}`;
+
+    try {
+        const res = await fetch(url);
+        const result = await res.json();
+        if (!result.success) {
+            container.innerHTML = `<div class="placeholder"><div class="pi">❌</div>${result.message || 'خطا در دریافت اطلاعات'}</div>`;
+            return;
+        }
+        const items = result.data || [];
+        if (!items.length) {
+            container.innerHTML = '<div class="placeholder"><div class="pi">✅</div>در این بازه هیچ تخلفی (تغییر بعد از ۳ ساعت) پیدا نشد</div>';
+            return;
+        }
+        container.innerHTML = `<div style="margin-bottom:12px;color:var(--danger);font-weight:700">🚨 ${items.length.toLocaleString('fa-IR')} مورد مشکوک به تخلف پیدا شد (تغییر فیلدهای حساس بیش از ۳ ساعت بعد از ثبت)</div>`
+            + items.map(item => renderChangeCard(item, { isViolation: true })).join('');
+    } catch (error) {
+        container.innerHTML = '<div class="placeholder"><div class="pi">❌</div>خطا در ارتباط با سرور</div>';
+    }
+}
+
+// ─────────────────────────────────────────────
+// 📱 گزارش فروش واتساپی
+// ─────────────────────────────────────────────
+
+function setWhatsappToday() {
+    const today = getTodayPersian();
+    document.getElementById('wa-date-from').value = today;
+    document.getElementById('wa-date-to').value = today;
+    loadWhatsappSales();
+}
+
+async function loadWhatsappSales() {
+    const summary = document.getElementById('whatsapp-summary');
+    const container = document.getElementById('whatsapp-list');
+    container.innerHTML = '<div class="placeholder"><div class="pi">⏳</div>در حال جستجو...</div>';
+    summary.style.display = 'none';
+
+    const dateFrom = document.getElementById('wa-date-from').value.trim();
+    const dateTo = document.getElementById('wa-date-to').value.trim();
+
+    let url = `${API_BASE}/reports/whatsapp-sales`;
+    const qs = [];
+    if (dateFrom) qs.push(`date_from=${dateFrom}`);
+    if (dateTo) qs.push(`date_to=${dateTo}`);
+    if (qs.length) url += `?${qs.join('&')}`;
+
+    try {
+        const res = await fetch(url);
+        const result = await res.json();
+        if (!result.success) {
+            container.innerHTML = `<div class="placeholder"><div class="pi">❌</div>${result.message || 'خطا در دریافت اطلاعات'}</div>`;
+            return;
+        }
+        const items = result.data || [];
+
+        summary.style.display = 'block';
+        summary.innerHTML = `
+            <div class="totals-row">
+                <div class="total-item"><span class="label">📱 تعداد نسخه واتساپی:</span><span class="value">${items.length.toLocaleString('fa-IR')}</span></div>
+                <div class="total-item"><span class="label">💰 جمع مبلغ کل:</span><span class="value">${fmtMoney(result.total_amount || 0)}</span></div>
+            </div>`;
+
+        if (!items.length) {
+            container.innerHTML = '<div class="placeholder"><div class="pi">📭</div>در این بازه نسخه‌ای با توضیح واتساپی یافت نشد</div>';
+            return;
+        }
+
+        container.innerHTML = `
+            <table style="width:100%;border-collapse:collapse">
+                <thead><tr style="font-size:12px;color:var(--text2);border-bottom:1px solid var(--border)">
+                    <th style="text-align:right;padding:8px">شماره نسخه</th>
+                    <th style="text-align:right;padding:8px">بیمار</th>
+                    <th style="text-align:right;padding:8px">تاریخ</th>
+                    <th style="text-align:right;padding:8px">موبایل</th>
+                    <th style="text-align:right;padding:8px">مبلغ کل</th>
+                    <th style="text-align:right;padding:8px">پرداختی</th>
+                    <th style="text-align:right;padding:8px">توضیحات</th>
+                </tr></thead>
+                <tbody>
+                    ${items.map(inv => `
+                        <tr style="border-bottom:1px solid var(--border)">
+                            <td style="padding:8px;font-weight:600;color:var(--primary)">#${inv.sh_noskhe}</td>
+                            <td style="padding:8px">${inv.bimar_name || '—'}</td>
+                            <td style="padding:8px;font-size:12px">${inv.date_fac || '—'}</td>
+                            <td style="padding:8px;font-size:12px">${inv.mobile || '—'}</td>
+                            <td style="padding:8px">${fmtMoney(inv.jam_kol_noskhe)}</td>
+                            <td style="padding:8px;color:var(--success)">${fmtMoney(inv.jam_kol_pardakht)}</td>
+                            <td style="padding:8px;font-size:12px;color:var(--text2);max-width:280px">${inv.sharh || ''}</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>`;
+    } catch (error) {
+        container.innerHTML = '<div class="placeholder"><div class="pi">❌</div>خطا در ارتباط با سرور</div>';
+    }
+}
+
+
+async function setupPatientCRM(){
+  try{
+    const r=await fetch(`${API_BASE}/patients/setup`,{method:'POST'});
+    const j=await r.json();
+    showToast(j.message||'انجام شد',j.success?'success':'error');
+  }catch(e){showToast('خطا در آماده‌سازی جداول','error')}
+}
+
+async function syncPatientCRM(){
+  try{
+    showToast('همگام‌سازی شروع شد...','info');
+    const r=await fetch(`${API_BASE}/patients/sync`,{method:'POST'});
+    const j=await r.json();
+    showToast(j.success?`همگام‌سازی انجام شد؛ ${j.created_profiles||0} پرونده جدید`:(j.message||'خطا'),j.success?'success':'error');
+    if(j.success) searchPatients();
+  }catch(e){showToast('خطا در همگام‌سازی','error')}
+}
+
+function loadPatientPage(){
+  loadCRMOptions();
+  const today=getTodayPersian();
+  const df=document.getElementById('crm-doctor-date-from'), dt=document.getElementById('crm-doctor-date-to');
+  if(df && !df.value) df.value=today;
+  if(dt && !dt.value) dt.value=today;
+  const el=document.getElementById('patient-search');
+  if(el && !el.value) el.focus();
+}
+
+async function searchPatients(){
+  const q=(document.getElementById('patient-search')?.value||'').trim();
+  const box=document.getElementById('patient-search-results');
+  if(!q){ box.innerHTML='<div class="placeholder">کد ملی، موبایل یا نام بیمار را وارد کنید.</div>'; return; }
+  box.innerHTML='<div class="placeholder">⏳ در حال جستجو...</div>';
+  try{
+    const r=await fetch(`${API_BASE}/patients/search?q=${encodeURIComponent(q)}&limit=100`);
+    const j=await r.json();
+    if(!j.success) throw Error(j.message||'خطا');
+    if(!j.data?.length){box.innerHTML='<div class="placeholder">📭 بیماری پیدا نشد.</div>';return;}
+    const seen=new Set(), rows=[];
+    for(const p of j.data){
+      const key=(p.NationalCode&&p.NationalCode!=='0')?`N:${p.NationalCode}`:`M:${p.Mobile||p.BimarName||''}`;
+      if(seen.has(key)) continue; seen.add(key); rows.push(p);
+    }
+    box.innerHTML=renderPatientTable(rows,'نتیجه جستجو');
+  }catch(e){ box.innerHTML=`<div class="placeholder">❌ ${e.message||'خطا در ارتباط با سرور'}</div>`; }
+}
+
+function patientDateKey(v){
+  if(v===null||v===undefined||v==='') return -1;
+  const s=String(v).replace(/[^0-9]/g,'');
+  return s.length>=8 ? Number(s.slice(0,8)) : Number(s)||-1;
+}
+function renderPatientTable(rows,title){
+ if(!rows?.length)return `<div class="card"><div class="placeholder">📭 ${title||'موردی'} پیدا نشد.</div></div>`;
+ const sorted=[...rows].sort((a,b)=>patientDateKey(b.LastVisitDate||b.LastPrescriptionDate)-patientDateKey(a.LastVisitDate||a.LastPrescriptionDate));
+ return `<div class="card" style="margin-top:12px"><div class="card-title">${title||'بیماران'} <span style="font-size:11px;color:var(--text2)">— مرتب‌شده بر اساس آخرین مراجعه</span></div><div class="tbl-wrap" style="max-height:50vh"><table style="min-width:1100px"><thead><tr><th>بیمار</th><th>کد ملی</th><th>موبایل</th><th>مراجعه</th><th>مجموع خرید</th><th>آخرین مراجعه</th><th>دوره بعدی</th><th></th></tr></thead><tbody>${sorted.map(p=>`<tr><td>${p.PatientName||p.FirstName||''} ${p.LastName||''}</td><td>${p.NationalCode||'—'}</td><td>${p.Mobile||'—'}</td><td>${Number(p.VisitCount||0).toLocaleString('fa-IR')}</td><td>${fmtMoney(p.TotalAmount||0)}</td><td>${formatPersianDate(p.LastVisitDate||p.LastPrescriptionDate)||'—'}</td><td>${p.NextDueDate||'—'}</td><td><button class="btn btn-primary btn-sm" onclick='openPatient(${JSON.stringify(p.NationalCode||'')},${JSON.stringify(p.Mobile||'')})'>👁 مشاهده پرونده</button></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+
+async function loadPatientSegment(kind){ return runPatientAnalysis(kind); }
+async function runPatientAnalysis(mode='frequent'){
+ const box=document.getElementById('patient-segment-results'); box.innerHTML='<div class="card"><div class="placeholder">⏳ در حال تحلیل...</div></div>';
+ const qs=new URLSearchParams({mode,limit:200});
+ const df0=document.getElementById('crm-date-from')?.value.trim()||'', dt0=document.getElementById('crm-date-to')?.value.trim()||'';
+ if(!df0||!dt0){box.innerHTML='<div class="card"><div class="placeholder">ابتدا «از تاریخ» و «تا تاریخ» را انتخاب کنید.</div></div>';return;}
+ qs.set('date_from',df0); qs.set('date_to',dt0);
+ const q=document.getElementById('crm-patient-q')?.value.trim()||''; if(q)qs.set('q',q);
+ const d=document.getElementById('crm-doctor-filter')?.value||'', i=document.getElementById('crm-insurance-filter')?.value||'', drug=document.getElementById('crm-drug-code')?.value.trim()||'';
+ if(d)qs.set('doctor_code',d); if(i)qs.set('insurance_code',i); if(drug)qs.set('drug_code',drug);
+ try{const r=await fetch(`${API_BASE}/patients/analytics/patients?${qs}`);const j=await r.json();if(!j.success)throw Error(j.message||'خطا');box.innerHTML=renderPatientTable(j.data,mode==='top_spenders'?'💰 بیشترین خرید':mode==='inactive'?'⏳ کم‌مراجعه/قدیمی':mode==='today'?'📅 بیماران امروز':mode==='all'?'📋 لیست کامل مراجعین':'🔥 پرمراجعه‌ترین‌ها');}
+ catch(e){box.innerHTML=`<div class="card"><div class="placeholder">❌ ${e.message}</div></div>`;}
+}
+async function searchDrugPatients(){
+ const code=document.getElementById('crm-drug-code')?.value.trim(); const box=document.getElementById('patient-segment-results');
+ if(!code){box.innerHTML='<div class="card"><div class="placeholder">کد دارو را وارد کنید.</div></div>';return;}
+ try{const r=await fetch(`${API_BASE}/patients/analytics/drug-patients?drug_code=${encodeURIComponent(code)}`);const j=await r.json();if(!j.success)throw Error(j.message||'خطا');box.innerHTML=renderPatientTable((j.data||[]).map(x=>({...x,VisitCount:x.PrescriptionCount,LastVisitDate:x.LastPrescriptionDate})), '💊 بیماران دریافت‌کننده دارو');}
+ catch(e){box.innerHTML=`<div class="card"><div class="placeholder">❌ ${e.message}</div></div>`;}
+}
+async function loadDue72(){
+ const box=document.getElementById('patient-segment-results');
+ try{
+  const r=await fetch(`${API_BASE}/patients/analytics/due-72`),j=await r.json();
+  if(!j.success)throw Error(j.message||'خطا');
+  const rows=j.data||[];
+  box.innerHTML=`<div class="card"><div class="card-title">⏰ مشتریان/بیماران با سررسید تا ۷۲ ساعت آینده</div>
+  ${rows.length?`<div class="tbl-wrap"><table><thead><tr><th>بیمار</th><th>کد ملی</th><th>دارو</th><th>دستور مصرف</th><th>سررسید</th><th>باقی‌مانده</th><th>وضعیت پیگیری</th></tr></thead><tbody>
+  ${rows.map((x,i)=>`<tr><td>${escapeHtml(x.BimarName||'')}</td><td>${escapeHtml(x.ShomareMeli||'—')}</td><td><strong>${escapeHtml(x.DrugName||'—')}</strong><br><small>${escapeHtml(x.DrugCode||'')}</small></td>
+  <td><small>${escapeHtml(x.InstructionText||'بر اساس مقدار/دفعات مصرف')}</small></td><td>${escapeHtml(x.NextDueDate||'—')}</td><td>${x.HoursRemaining} ساعت</td>
+  <td><div style="display:flex;gap:4px;flex-wrap:wrap">
+    <button class="btn btn-primary btn-sm" onclick='markDueStatus(${JSON.stringify(x)},\"contacted\")'>📞 تماس شد</button>
+    <button class="btn btn-outline btn-sm" onclick='markDueStatus(${JSON.stringify(x)},\"no_answer\")'>📵 پاسخ نداد</button>
+    <button class="btn btn-success btn-sm" onclick='markDueStatus(${JSON.stringify(x)},\"ordered\")'>🛒 خرید شد</button>
+  </div></td></tr>`).join('')}</tbody></table></div>`:'<div class="placeholder">🎉 موردی برای ۷۲ ساعت آینده پیدا نشد.</div>'}</div>`;
+ }catch(e){box.innerHTML=`<div class="card"><div class="placeholder">❌ ${escapeHtml(e.message)}</div></div>`;}
+}
+async function markDueStatus(x,status){
+ try{
+  const r=await fetch(`${API_BASE}/patients/followups/from-due`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+   national_code:x.ShomareMeli,mobile:x.mobile,code_fac_heder:x.CodeFacHeder,
+   due_date:x.NextDueDate?.slice(0,10),due_time:x.NextDueDate?.slice(11,16),
+   description:`${x.DrugName||''} — ${x.InstructionText||''}`
+  })});
+  const j=await r.json(); if(!j.success)throw Error(j.message||'ثبت پیگیری ناموفق بود');
+  if(status!=='open'){
+    await fetch(`${API_BASE}/patients/followups/${j.followup_id}/status`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});
+  }
+  showToast('وضعیت پیگیری ثبت شد','success');
+ }catch(e){showToast(e.message||'خطا','error');}
+}
+
+let crmDoctorOptions=[], crmInsuranceOptions=[];
+let crmPickerTarget='filter';
+let crmDoctorPickerMode='filter';
+let crmSelectedProduct=null;
+
+function ensureCrmModal(){
+  if(document.getElementById('crm-picker-modal')) return;
+  document.body.insertAdjacentHTML('beforeend', `
+  <div id="crm-picker-modal" class="crm-modal-backdrop" onclick="closeCrmPicker(event)">
+    <div class="crm-modal" onclick="event.stopPropagation()">
+      <div class="crm-modal-head"><h3 id="crm-picker-title">انتخاب</h3><button class="btn btn-outline btn-sm" onclick="closeCrmPicker()">✕</button></div>
+      <div class="crm-modal-body"><input id="crm-picker-search" class="crm-picker-search" placeholder="جستجو..." oninput="crmPickerSearch()"><div id="crm-picker-list" class="crm-picker-list"></div></div>
+    </div>
+  </div>`);
+}
+function openCrmPicker(title,target){ensureCrmModal();crmPickerTarget=target||'filter';document.getElementById('crm-picker-title').textContent=title;document.getElementById('crm-picker-modal').style.display='flex';document.getElementById('crm-picker-search').value='';document.getElementById('crm-picker-search').focus();crmPickerSearch();}
+function closeCrmPicker(e){if(e && e.target!==e.currentTarget)return;const m=document.getElementById('crm-picker-modal');if(m)m.style.display='none';}
+
+async function openDoctorPicker(target='filter'){
+  crmDoctorPickerMode=target; crmPickerTarget='doctor'; openCrmPicker('انتخاب پزشک','doctor');
+  await crmPickerSearch();
+}
+async function openInsurancePicker(){
+  crmPickerTarget='insurance'; openCrmPicker('انتخاب بیمه','insurance');
+  await loadInsuranceOptions(); crmPickerSearch();
+}
+async function openProductPicker(){
+  crmPickerTarget='product'; openCrmPicker('انتخاب محصول / دارو','product'); await crmPickerSearch();
+}
+
+async function crmPickerSearch(){
+ const input=document.getElementById('crm-picker-search'), list=document.getElementById('crm-picker-list'); if(!input||!list)return;
+ const q=(input.value||'').trim(); list.innerHTML='<div class="crm-picker-empty">⏳ در حال جستجو...</div>';
+ try{
+  if(crmPickerTarget==='doctor'){
+   const r=await fetch(`${API_BASE}/patients/options/doctors?q=${encodeURIComponent(q)}&limit=120`), j=await r.json();
+   const rows=j.data||[], selected=new Set(((crmDoctorPickerMode==='report'?document.getElementById('crm-doctor-report-filter')?.value:document.getElementById('crm-doctor-filter')?.value)||'').split(',').filter(Boolean));
+   list.innerHTML=`<div class="crm-multi-actions"><button class="btn btn-primary btn-sm" onclick="confirmDoctorMulti()">✅ تأیید انتخاب</button><button class="btn btn-outline btn-sm" onclick="clearDoctorMulti()">پاک کردن</button></div>`+
+    (rows.length?rows.map(x=>`<label class="crm-multi-item"><input type="checkbox" class="crm-doctor-check" value="${escapeHtml(String(x.CodeDr))}" ${selected.has(String(x.CodeDr))?'checked':''}><span><strong>${escapeHtml(x.NameDr||'بدون نام')}</strong><br><small>کد پزشک: ${escapeHtml(x.CodeDr??'—')} | نظام: ${escapeHtml(x.CodeTakh??'—')}</small></span></label>`).join(''):'<div class="crm-picker-empty">پزشکی پیدا نشد.</div>');
+  } else if(crmPickerTarget==='insurance'){
+   const rows=crmInsuranceOptions.filter(x=>!q || String(x.Sazeman||'').toLowerCase().includes(q.toLowerCase()) || String(x.CodeSazeMan||'').includes(q));
+   list.innerHTML=`<button class="crm-picker-item" onclick="selectInsurance('','')"><strong>همه بیمه‌ها</strong></button>`+
+    (rows.length?rows.map(x=>`<button class="crm-picker-item" onclick='selectInsurance(${JSON.stringify(String(x.CodeSazeMan))},${JSON.stringify((x.Sazeman||'')+' — '+(x.CodeSazeMan||''))})'><strong>${escapeHtml(x.Sazeman||'بدون نام')}</strong><span class="crm-picker-meta">کد بیمه: ${escapeHtml(x.CodeSazeMan??'—')}</span></button>`).join(''):'<div class="crm-picker-empty">بیمه‌ای پیدا نشد.</div>');
+  } else {
+   const r=await fetch(`${API_BASE}/product/search?q=${encodeURIComponent(q)}&limit=50`), j=await r.json(); const rows=j.data||[];
+   list.innerHTML=(rows.length?rows.map(x=>`<button class="crm-picker-item" onclick='selectProduct(${JSON.stringify(x)})'><strong>${escapeHtml(x.FaName||'بدون نام')}</strong><span class="crm-picker-meta">${escapeHtml(x.EnName||'')} | کد: ${escapeHtml(x.Code??'—')}</span></button>`).join(''):'<div class="crm-picker-empty">محصولی پیدا نشد.</div>');
+  }
+ }catch(e){list.innerHTML=`<div class="crm-picker-empty">❌ ${escapeHtml(e.message||'خطا در جستجو')}</div>`;}
+}
+
+function escapeHtml(v){return String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+function selectDoctor(code,label){ document.getElementById('crm-doctor-filter').value=code||''; document.getElementById('crm-doctor-display').value=label||'همه پزشکان'; closeCrmPicker(); }
+function confirmDoctorMulti(){
+ const vals=[...document.querySelectorAll('.crm-doctor-check:checked')].map(x=>x.value);
+ if(crmDoctorPickerMode==='report'){
+   const code=vals[0]||'';
+   document.getElementById('crm-doctor-report-filter').value=code;
+   document.getElementById('crm-doctor-report-display').value=code?`پزشک کد ${code}`:'انتخاب پزشک';
+ }else{
+   document.getElementById('crm-doctor-filter').value=vals.join(',');
+   document.getElementById('crm-doctor-display').value=vals.length?`${vals.length} پزشک انتخاب شده`:'همه پزشکان';
+ }
+ closeCrmPicker();
+}
+function clearDoctorMulti(){document.querySelectorAll('.crm-doctor-check').forEach(x=>x.checked=false);document.getElementById('crm-doctor-filter').value='';document.getElementById('crm-doctor-display').value='همه پزشکان';}
+
+function selectInsurance(code,label){document.getElementById('crm-insurance-filter').value=code;document.getElementById('crm-insurance-display').value=label||'همه بیمه‌ها';closeCrmPicker();}
+function selectProduct(x){crmSelectedProduct=x;document.getElementById('crm-drug-code').value=x.Code||'';document.getElementById('crm-product-display').value=`${x.FaName||x.EnName||'محصول'} — ${x.Code||''}`;closeCrmPicker();showProductAnalysis(x.Code);}
+async function loadInsuranceOptions(){
+ try{const r=await fetch(`${API_BASE}/patients/options/insurances`),j=await r.json();if(j.success)crmInsuranceOptions=j.data||[];}catch(e){console.warn(e)}
+}
+async function loadCRMOptions(){ await loadInsuranceOptions(); }
+
+async function showProductAnalysis(code){
+ if(!code)return; const box=document.getElementById('patient-segment-results'); box.innerHTML='<div class="card product-analysis-result"><div class="placeholder">⏳ در حال تحلیل محصول...</div></div>';
+ const df=document.getElementById('crm-date-from')?.value.trim()||'',dt=document.getElementById('crm-date-to')?.value.trim()||''; const qs=new URLSearchParams({code:String(code)});if(df)qs.set('date_from',df);if(dt)qs.set('date_to',dt);
+ try{const r=await fetch(`${API_BASE}/product/analysis?${qs}`),j=await r.json();if(!j.success)throw Error(j.message||'خطا');const d=j.data||{},p=d.product||{},s=d.summary||{};
+ box.innerHTML=`<div class="card product-analysis-result"><div class="card-title">💊 تحلیل محصول: ${escapeHtml(p.FaName||p.EnName||code)}</div><div style="font-size:12px;color:var(--text2);margin-bottom:10px">کد: ${escapeHtml(p.Code)} | نام انگلیسی: ${escapeHtml(p.EnName||'—')}</div><div class="product-analysis-grid">
+ <div class="product-analysis-stat"><div class="n">${Number(s.total_sales||0).toLocaleString('fa-IR')}</div><div class="l">تعداد فروش</div></div><div class="product-analysis-stat"><div class="n">${fmtMoney(s.total_sales_amount||0)}</div><div class="l">مبلغ فروش</div></div><div class="product-analysis-stat"><div class="n">${Number(s.total_purchases||0).toLocaleString('fa-IR')}</div><div class="l">تعداد خرید</div></div><div class="product-analysis-stat"><div class="n">${Number(s.current_stock||0).toLocaleString('fa-IR')}</div><div class="l">موجودی فعلی</div></div><div class="product-analysis-stat"><div class="n">${Number(s.profit_percent||0).toFixed(1)}٪</div><div class="l">درصد سود</div></div></div><div style="margin-top:12px"><button class="btn btn-outline btn-sm" onclick="searchDrugPatients()">👥 بیماران دریافت‌کننده این محصول</button></div></div>`;
+ }catch(e){box.innerHTML=`<div class="card"><div class="placeholder">❌ ${escapeHtml(e.message||'خطا در تحلیل محصول')}</div></div>`;}
+}
+
+function doctorReportQuery(){
+ const d=document.getElementById('crm-doctor-report-filter')?.value||'';
+ const df=document.getElementById('crm-doctor-date-from')?.value.trim()||'';
+ const dt=document.getElementById('crm-doctor-date-to')?.value.trim()||'';
+ return {d,df,dt};
+}
+let doctorReportInvoices=[];
+function toggleDoctorInvoices(){
+ const box=document.getElementById('doctor-invoice-details');
+ const btn=document.getElementById('doctor-invoice-toggle');
+ if(!box)return;
+ const open=box.style.display!=='none'; box.style.display=open?'none':'block'; if(btn)btn.textContent=open?'نمایش شماره نسخه‌ها':'بستن شماره نسخه‌ها';
+}
+async function loadDoctorReport(){
+ const {d,df,dt}=doctorReportQuery(), box=document.getElementById('doctor-report-results');
+ if(!d){box.innerHTML='<div class="placeholder">لطفاً پزشک را انتخاب کنید.</div>';return;}
+ box.innerHTML='<div class="placeholder">⏳ در حال تهیه گزارش...</div>';
+ try{
+  const qs=new URLSearchParams({doctor_code:d}); if(df)qs.set('date_from',df); if(dt)qs.set('date_to',dt);
+  const r=await fetch(`${API_BASE}/patients/analytics/doctor-report?${qs}`); const j=await r.json(); if(!j.success)throw Error(j.message||'خطا');
+  const s=j.summary?.[0]||{}; doctorReportInvoices=j.invoices||[];
+  const rows=doctorReportInvoices;
+  box.innerHTML=`<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+    <div class="crm-stat-card" style="cursor:pointer" onclick="toggleDoctorInvoices()"><div class="num">${Number(s.PrescriptionCount||0).toLocaleString('fa-IR')}</div><div class="lbl">📋 تعداد نسخه — کلیک برای شماره نسخه‌ها</div></div>
+    <div class="crm-stat-card"><div class="num">${Number(s.PatientCount||0).toLocaleString('fa-IR')}</div><div class="lbl">👤 تعداد بیمار</div></div>
+    <div class="crm-stat-card"><div class="num">${fmtMoney(s.TotalAmount||0)}</div><div class="lbl">💰 مبلغ کل نسخه‌ها</div></div>
+  </div>
+  <div style="margin-top:10px"><button id="doctor-invoice-toggle" class="btn btn-outline btn-sm" onclick="toggleDoctorInvoices()">نمایش شماره نسخه‌ها</button></div>
+  <div id="doctor-invoice-details" class="tbl-wrap" style="display:none;margin-top:12px;max-height:45vh"><table><thead><tr><th>شماره نسخه</th><th>تاریخ</th><th>بیمار</th><th>کد ملی</th><th>بیمه</th><th>مبلغ نسخه</th></tr></thead><tbody>${rows.map(x=>`<tr><td><strong>#${x.Sh_Noskhe||''}</strong></td><td>${formatPersianDate(x.DateNoskhe)||'—'}</td><td>${x.PatientName||'—'}</td><td>${x.NationalCode||'—'}</td><td>${x.InsuranceName||'—'}</td><td>${fmtMoney(x.TotalAmount||0)}</td></tr>`).join('')||'<tr><td colspan="6">نسخه‌ای یافت نشد.</td></tr>'}</tbody></table></div>`;
+ }catch(e){box.innerHTML=`<div class="placeholder">❌ ${e.message}</div>`;}
+}
+function exportDoctorReport(){
+ const {d,df,dt}=doctorReportQuery(); if(!d){showToast('لطفاً پزشک را انتخاب کنید','warning');return;} const qs=new URLSearchParams({doctor_code:d});if(df)qs.set('date_from',df);if(dt)qs.set('date_to',dt);window.location.href=`${API_BASE}/patients/analytics/doctor-report/export?${qs}`;
+}
+
+function renderInsuranceCards(insurances){
+  if(!insurances || !insurances.length)
+    return '<div class="placeholder" style="padding:10px">بیمه‌ای برای این بیمار ثبت نشده است.</div>';
+
+  return insurances.map(x=>{
+    const name=x.Sazeman||'نامشخص';
+    const visits=Number(x.VisitCount||0).toLocaleString('fa-IR');
+    const total=fmtMoney(x.TotalAmount||0);
+    const code=x.CodeSazeMan??'—';
+    return `<div style="display:inline-flex;flex-direction:column;gap:4px;
+      margin:4px;padding:10px 14px;border-radius:10px;
+      border:1px solid var(--border);background:var(--bg);min-width:210px">
+      <strong style="color:var(--purple)">🏦 ${name}</strong>
+      <span style="font-size:12px;color:var(--text2)">کد بیمه: ${code}</span>
+      <span style="font-size:12px;color:var(--text2)">تعداد نسخه: ${visits}</span>
+      <span style="font-size:12px;color:var(--text2)">مبلغ کل نسخه‌ها: ${total}</span>
+    </div>`;
+  }).join('');
+}
+
+async function openPatient(national,mobile){
+  const card=document.getElementById('patient-profile-card');
+  card.style.display='block';
+  card.innerHTML='<div class="card"><div class="placeholder">⏳ در حال بارگذاری پرونده...</div></div>';
+
+  try{
+    const url=`${API_BASE}/patients/profile?national_code=${encodeURIComponent(national||'')}&mobile=${encodeURIComponent(mobile||'')}`;
+    const r=await fetch(url);
+    const j=await r.json();
+    if(!j.success) throw new Error(j.message||'خطا');
+
+    const d=j.data||{};
+    const p=d.profile||{};
+    const insurances=d.insurances||[];
+    const doctors=d.doctors||[];
+    const invoices=d.invoices||[];
+
+    card.innerHTML=`<div class="card">
+      <div class="page-title" style="font-size:17px">
+        👤 ${p.FirstName||invoices?.[0]?.BimarName||'پرونده بیمار'} ${p.LastName||''}
+      </div>
+
+      <div class="table-footer" style="margin-bottom:12px">
+        <div class="total-item"><span class="label">کد ملی:</span>
+          <span class="value">${p.NationalCode||national||'—'}</span></div>
+        <div class="total-item"><span class="label">موبایل:</span>
+          <span class="value">${p.Mobile||mobile||'—'}</span></div>
+        <div class="total-item"><span class="label">تعداد مراجعه:</span>
+          <span class="value">${Number(d.stats?.visit_count||0).toLocaleString('fa-IR')}</span></div>
+        <div class="total-item"><span class="label">مبلغ کل خرید:</span>
+          <span class="value">${fmtMoney(d.stats?.total_amount||0)}</span></div>
+        <div class="total-item"><span class="label">تعداد اقلام دارویی:</span>
+          <span class="value">${Number(d.stats?.drug_count||0).toLocaleString('fa-IR')}</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🏦 بیمه‌های بیمار</div>
+        ${renderInsuranceCards(insurances)}
+      </div>
+
+      <div class="card">
+        <div class="card-title">👨‍⚕️ پزشکان مراجعه‌شده</div>
+        ${doctors.length
+          ? doctors.map(x=>`<span class="badge b-blue" style="margin:3px">
+              ${x.NameDr||'نامشخص'} — کد ${x.CodeDr??'—'}
+            </span>`).join('')
+          : '<div class="placeholder" style="padding:10px">پزشکی برای این بیمار ثبت نشده است.</div>'}
+      </div>
+
+      <div class="card"><div class="card-title">⏰ دوره بعدی مصرف دارو</div><div id="patient-due-inline" class="placeholder">برای این بیمار سررسید تقریبی از روی تعداد مصرف و مقدار دارو محاسبه می‌شود.</div></div>
+
+      <div class="card">
+        <div class="card-title">📋 تاریخچه نسخه‌ها</div>
+        <div class="tbl-wrap" style="max-height:55vh">
+          <table style="min-width:900px">
+            <thead><tr>
+              <th>نسخه</th><th>تاریخ</th><th>بیمه</th><th>داروها</th>
+            </tr></thead>
+            <tbody>
+              ${invoices.length ? invoices.map(inv=>`<tr>
+                <td>#${inv.Sh_Noskhe||''}</td>
+                <td>${inv.DateNoskhe||''}</td>
+                <td><strong>${inv.Sazeman||'—'}</strong></td>
+                <td>${(inv.items||[]).slice(0,8).map(it=>
+                  `${it.FaName||it.DrugCode||''} × ${it.Ted||0}`
+                ).join('<br>')||'—'}</td>
+              </tr>`).join('')
+              : '<tr><td colspan="4">سابقه‌ای یافت نشد</td></tr>'}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>`;
+
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){
+    card.innerHTML=`<div class="card"><div class="placeholder">❌ ${e.message||'خطا در دریافت پرونده'}</div></div>`;
+  }
+}
+
+
+let SHAHAB_APP_CONFIG={};
+async function loadAppConfig(){
+ try{
+  const r=await fetch(`${API_BASE}/app/config`),j=await r.json();
+  if(!j.success)return;
+  SHAHAB_APP_CONFIG=j;
+  document.querySelectorAll('[data-app-version]').forEach(x=>x.textContent='v'+(j.version||'1.0.50'));
+  document.querySelectorAll('[data-menu]').forEach(x=>{x.style.display=(j.menu?.[x.dataset.menu]===1||j.menu?.[x.dataset.menu]===true)?'flex':'none';});
+ }catch(e){console.warn('app config',e);}
+}
+function setCRMDateToday(){const d=getTodayPersian();document.getElementById('crm-date-from').value=d;document.getElementById('crm-date-to').value=d;}
+function setCRMDateLast30(){
+ const now=new Date(); const p=toPersianDate(now.getFullYear(),now.getMonth()+1,now.getDate());
+ const end=`${p.jy}${String(p.jm).padStart(2,'0')}${String(p.jd).padStart(2,'0')}`;
+ const d=new Date(Date.now()-29*86400000),q=toPersianDate(d.getFullYear(),d.getMonth()+1,d.getDate());
+ const start=`${q.jy}${String(q.jm).padStart(2,'0')}${String(q.jd).padStart(2,'0')}`;
+ document.getElementById('crm-date-from').value=start;document.getElementById('crm-date-to').value=end;
+}
+async function saveReorderException(){
+ const code=document.getElementById('reorder-ex-code').value.trim(), name=document.getElementById('reorder-ex-name').value.trim(), note=document.getElementById('reorder-ex-note').value.trim();
+ if(!code){showToast('کد دارو را وارد کنید','warning');return;}
+ try{
+  const r=await fetch(`${API_BASE}/patients/reorder/exceptions`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({drug_code:code,drug_name:name,note:note,exclude:true})});
+  const j=await r.json();if(!j.success)throw Error(j.message||'خطا');
+  showToast('دارو به استثناهای تمدید اضافه شد','success');loadReorderExceptions();
+ }catch(e){showToast(e.message,'error');}
+}
+async function loadReorderExceptions(){
+ const box=document.getElementById('reorder-exceptions-list');if(!box)return;
+ try{const r=await fetch(`${API_BASE}/patients/reorder/exceptions`),j=await r.json();const rows=j.data||[];
+ box.innerHTML=rows.length?`<div class="tbl-wrap" style="max-height:35vh"><table><thead><tr><th>کد</th><th>دارو</th><th>دلیل</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.DrugCode}</td><td>${escapeHtml(x.DrugName||'—')}</td><td>${escapeHtml(x.Note||'—')}</td><td><button class="btn btn-danger btn-sm" onclick="deleteReorderException(${x.DrugCode})">حذف از استثنا</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="placeholder">هنوز دارویی استثنا نشده است.</div>';
+ }catch(e){box.innerHTML=`<div class="placeholder">❌ ${escapeHtml(e.message)}</div>`;}
+}
+async function deleteReorderException(code){
+ if(!confirm('این دارو دوباره در محاسبه تمدید قرار بگیرد؟'))return;
+ await fetch(`${API_BASE}/patients/reorder/exceptions/${code}`,{method:'DELETE'});loadReorderExceptions();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadAppConfig();
+    setCRMDateToday();
+    setTimeout(loadReorderExceptions, 500);
+    const today = getTodayPersian();
+    document.getElementById('adv-date-from').value = today;
+    document.getElementById('adv-date-to').value = today;
+    loadAdvancedReports(true);
+    setTimeout(loadDbConfig, 1000);
+    console.log('🚀 سیستم داروخانه - گزارش پیشرفته');
+});
+</script>
+</body>
+</html>

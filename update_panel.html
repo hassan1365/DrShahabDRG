@@ -1,0 +1,292 @@
+<!-- 
+  Update Panel UI Component
+  کامپوننت رابط کاربری برای مدیریت آپدیت‌ها
+-->
+
+<div id="updatePanel" style="display: none; position: fixed; top: 20px; right: 20px; width: 400px; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); z-index: 10000; padding: 20px; border-right: 4px solid #667eea;">
+  
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+    <h3 style="margin: 0; color: #2d3748; font-size: 16px;">📦 مدیریت آپدیت</h3>
+    <button onclick="closeUpdatePanel()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #a0aec0;">×</button>
+  </div>
+  
+  <!-- وضعیت فعلی -->
+  <div id="updateStatus" style="background: #f7fafc; padding: 12px; border-radius: 8px; margin-bottom: 15px; border-left: 3px solid #667eea;">
+    <p style="margin: 0 0 8px 0; font-size: 12px; color: #718096;">نسخه فعلی</p>
+    <p id="currentVersionText" style="margin: 0; font-weight: bold; color: #2d3748; font-size: 14px;">در حال بارگذاری...</p>
+  </div>
+  
+  <!-- بخش چک کردن -->
+  <div id="checkSection">
+    <button onclick="checkForUpdates()" style="width: 100%; padding: 10px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold; transition: background 0.2s;">
+      🔍 چک کردن آپدیت‌های جدید
+    </button>
+  </div>
+  
+  <!-- بخش اطلاعات آپدیت (وقتی آپدیت موجود است) -->
+  <div id="updateInfoSection" style="display: none; margin-top: 15px;">
+    <div style="background: #fef5e7; padding: 12px; border-radius: 8px; border-left: 3px solid #f39c12; margin-bottom: 15px;">
+      <p style="margin: 0 0 8px 0; font-size: 12px; color: #7d6608;">نسخه جدید موجود</p>
+      <p id="newVersionText" style="margin: 0; font-weight: bold; color: #2d3748; font-size: 14px;">1.0.51</p>
+      <p id="changelogText" style="margin: 8px 0 0 0; font-size: 12px; color: #555; line-height: 1.4;"></p>
+      <p id="sizeText" style="margin: 8px 0 0 0; font-size: 11px; color: #666;">💾 حجم: --</p>
+    </div>
+    
+    <!-- شاخص پیشرفت دانلود -->
+    <div id="downloadProgressSection" style="display: none; margin-bottom: 15px;">
+      <p style="margin: 0 0 8px 0; font-size: 12px; color: #718096;">دانلود</p>
+      <div style="width: 100%; height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+        <div id="downloadProgress" style="height: 100%; background: #667eea; width: 0%; transition: width 0.1s;"></div>
+      </div>
+      <p id="downloadStatusText" style="margin: 6px 0 0 0; font-size: 11px; color: #718096;">0%</p>
+    </div>
+    
+    <!-- دکمه‌های اقدام -->
+    <div style="display: flex; gap: 10px;">
+      <button onclick="downloadAndApplyUpdate()" id="updateActionBtn" style="flex: 1; padding: 10px; background: #48bb78; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold; transition: background 0.2s;">
+        ⬇️ دانلود و نصب
+      </button>
+      <button onclick="cancelUpdate()" style="flex: 1; padding: 10px; background: #cbd5e0; color: #2d3748; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: bold; transition: background 0.2s;">
+        ❌ لغو
+      </button>
+    </div>
+  </div>
+  
+  <!-- بخش هیچ آپدیتی موجود نیست -->
+  <div id="noUpdateSection" style="display: none; text-align: center; padding: 15px; background: #edf2f7; border-radius: 8px;">
+    <p style="margin: 0; color: #48bb78; font-weight: bold;">✅ نسخه شما به‌روز است</p>
+    <p style="margin: 8px 0 0 0; font-size: 12px; color: #718096;">هیچ آپدیت جدیدی موجود نیست</p>
+  </div>
+  
+  <!-- بخش خطا -->
+  <div id="errorSection" style="display: none; background: #fed7d7; padding: 12px; border-radius: 8px; border-left: 3px solid #f56565;">
+    <p id="errorText" style="margin: 0; color: #c53030; font-size: 12px;"></p>
+  </div>
+  
+  <!-- بخش سابقه (تاشو) -->
+  <details style="margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px;">
+    <summary style="cursor: pointer; color: #667eea; font-weight: bold; font-size: 13px; user-select: none;">📜 سابقه آپدیت‌ها</summary>
+    <div id="historyList" style="margin-top: 10px; max-height: 200px; overflow-y: auto;">
+      <p style="color: #a0aec0; font-size: 12px; text-align: center;">در حال بارگذاری...</p>
+    </div>
+  </details>
+  
+  <!-- بخش بازگشت -->
+  <div id="rollbackSection" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e2e8f0;">
+    <button onclick="rollbackToPrevious()" style="width: 100%; padding: 8px; background: #ed8936; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: bold;">
+      ↩️ بازگشت به نسخه قبلی
+    </button>
+  </div>
+  
+</div>
+
+<!-- دکمه باز کردن پنل (نوار بالای صفحه) -->
+<button id="updateCheckBtn" onclick="openUpdatePanel()" style="position: fixed; top: 20px; left: 20px; padding: 8px 12px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: bold; z-index: 9999; transition: background 0.2s;">
+  📦 آپدیت
+</button>
+
+<script>
+// ============================================================
+// Update Panel Script
+// ============================================================
+
+let currentUpdateInfo = null;
+let isChecking = false;
+let isUpdating = false;
+
+function openUpdatePanel() {
+  document.getElementById('updatePanel').style.display = 'block';
+  document.getElementById('updateCheckBtn').style.display = 'none';
+  loadCurrentVersion();
+  loadUpdateHistory();
+}
+
+function closeUpdatePanel() {
+  document.getElementById('updatePanel').style.display = 'none';
+  document.getElementById('updateCheckBtn').style.display = 'block';
+}
+
+async function loadCurrentVersion() {
+  try {
+    const res = await fetch('/api/updates/version');
+    const data = await res.json();
+    if (data.status === 'ok') {
+      document.getElementById('currentVersionText').textContent = `v${data.version}`;
+    }
+  } catch (err) {
+    console.error('خطا در بارگذاری نسخه:', err);
+  }
+}
+
+async function checkForUpdates() {
+  if (isChecking) return;
+  isChecking = true;
+  
+  try {
+    document.getElementById('checkSection').innerHTML = '<p style="text-align: center; color: #718096; font-size: 12px;">⏳ در حال چک کردن...</p>';
+    
+    const res = await fetch('/api/updates/check');
+    const data = await res.json();
+    
+    if (data.status !== 'ok') {
+      showError(data.message || 'خطا در چک کردن آپدیت');
+      document.getElementById('checkSection').innerHTML = '<button onclick="checkForUpdates()" style="width: 100%; padding: 10px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold;">🔍 چک کردن دوباره</button>';
+      return;
+    }
+    
+    currentUpdateInfo = data;
+    
+    if (data.has_update) {
+      showUpdateAvailable();
+      document.getElementById('checkSection').style.display = 'none';
+    } else {
+      showNoUpdate();
+      document.getElementById('checkSection').innerHTML = '<button onclick="checkForUpdates()" style="width: 100%; padding: 10px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: bold;">🔍 چک کردن دوباره</button>';
+    }
+  } catch (err) {
+    showError('خطا در ارتباط با سرور');
+    console.error(err);
+  } finally {
+    isChecking = false;
+  }
+}
+
+function showUpdateAvailable() {
+  hideAllSections();
+  document.getElementById('updateInfoSection').style.display = 'block';
+  document.getElementById('newVersionText').textContent = `v${currentUpdateInfo.new_version}`;
+  document.getElementById('changelogText').textContent = currentUpdateInfo.changelog || 'تغییرات جدید';
+  document.getElementById('sizeText').textContent = `💾 حجم: ${currentUpdateInfo.size_mb?.toFixed(1) || '؟'} MB`;
+}
+
+function showNoUpdate() {
+  hideAllSections();
+  document.getElementById('noUpdateSection').style.display = 'block';
+}
+
+function showError(message) {
+  hideAllSections();
+  document.getElementById('errorSection').style.display = 'block';
+  document.getElementById('errorText').textContent = message;
+}
+
+function hideAllSections() {
+  document.getElementById('updateInfoSection').style.display = 'none';
+  document.getElementById('noUpdateSection').style.display = 'none';
+  document.getElementById('errorSection').style.display = 'none';
+}
+
+async function downloadAndApplyUpdate() {
+  if (isUpdating || !currentUpdateInfo) return;
+  isUpdating = true;
+  
+  try {
+    document.getElementById('downloadProgressSection').style.display = 'block';
+    document.getElementById('updateActionBtn').disabled = true;
+    document.getElementById('updateActionBtn').textContent = '⏳ درحال دانلود...';
+    
+    // دانلود
+    const downloadRes = await fetch('/api/updates/download', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        download_url: currentUpdateInfo.download_url,
+        version: currentUpdateInfo.new_version
+      })
+    });
+    
+    const downloadData = await downloadRes.json();
+    if (downloadData.status !== 'ok') {
+      showError('خطا در دانلود');
+      return;
+    }
+    
+    // نصب
+    document.getElementById('updateActionBtn').textContent = '⚙️ درحال نصب...';
+    const applyRes = await fetch('/api/updates/apply', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        version: currentUpdateInfo.new_version
+      })
+    });
+    
+    const applyData = await applyRes.json();
+    if (applyData.status !== 'ok') {
+      showError('خطا در نصب');
+      return;
+    }
+    
+    // موفقیت
+    alert('✅ آپدیت موفق بود!\n\nبرنامه را دوباره شروع کنید.');
+    location.reload();
+  } catch (err) {
+    showError('خطا: ' + err.message);
+    console.error(err);
+  } finally {
+    isUpdating = false;
+    document.getElementById('updateActionBtn').disabled = false;
+    document.getElementById('updateActionBtn').textContent = '⬇️ دانلود و نصب';
+    document.getElementById('downloadProgressSection').style.display = 'none';
+  }
+}
+
+function cancelUpdate() {
+  hideAllSections();
+  currentUpdateInfo = null;
+  document.getElementById('checkSection').style.display = 'block';
+}
+
+async function loadUpdateHistory() {
+  try {
+    const res = await fetch('/api/updates/history');
+    const data = await res.json();
+    
+    if (data.status === 'ok' && data.history && data.history.length > 0) {
+      let html = '<div style="font-size: 11px;">';
+      data.history.forEach(item => {
+        const date = new Date(item.timestamp).toLocaleString('fa-IR');
+        html += `
+          <div style="padding: 8px; background: #f7fafc; border-radius: 6px; margin-bottom: 6px; border-right: 2px solid #667eea;">
+            <div style="font-weight: bold; color: #2d3748;">${item.from_version} → ${item.to_version}</div>
+            <div style="color: #718096; font-size: 10px; margin-top: 2px;">${date}</div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      document.getElementById('historyList').innerHTML = html;
+      document.getElementById('rollbackSection').style.display = data.history.length > 0 ? 'block' : 'none';
+    }
+  } catch (err) {
+    console.error('خطا در بارگذاری سابقه:', err);
+  }
+}
+
+async function rollbackToPrevious() {
+  if (!confirm('آیا می‌خواهید به نسخه‌ی قبلی برگردید؟')) return;
+  
+  try {
+    const res = await fetch('/api/updates/rollback', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    
+    const data = await res.json();
+    if (data.status === 'ok') {
+      alert('✅ ' + data.message + '\n\nبرنامه را دوباره شروع کنید.');
+      location.reload();
+    } else {
+      alert('❌ ' + data.message);
+    }
+  } catch (err) {
+    alert('خطا: ' + err.message);
+    console.error(err);
+  }
+}
+
+// بارگذاری نسخه هنگام باز شدن صفحه
+window.addEventListener('load', () => {
+  loadCurrentVersion();
+});
+</script>

@@ -1,0 +1,58 @@
+# backend/models/sazeman.py
+
+from database import Base
+from sqlalchemy import Column, Integer, String, Float, Boolean
+
+
+class Sazeman(Base):
+    __tablename__ = 'Sazeman'
+    __table_args__ = {'schema': 'dbo'}
+
+    CodeSazeMan = Column(Integer, primary_key=True)
+    Sazeman = Column(String(200))
+    PerSabet = Column(Integer)
+    MaxOk = Column(Integer)
+    Mama = Column(Integer)
+    HaghFani = Column(Float)
+    Pakat = Column(Float)
+    HaghSakht = Column(Float)
+    Chap = Column(Integer)
+    Safhe = Column(Integer)
+    DateNoskhe = Column(Integer)
+    Nezam = Column(Integer)
+    Serial = Column(String(50))
+    Etebar = Column(Integer)
+    BimarName = Column(String(200))
+    PreCode = Column(String(50))
+    tedMojaz = Column(Integer)
+    tedMojaz2 = Column(Integer)
+    tedsh_daftarcheh = Column(Integer)
+    hix_code = Column(String(50))
+    act = Column(Integer)
+    SerialCanEmpty = Column(Boolean)
+    SafheCanEmpty = Column(Boolean)
+    EtebarCanEmpty = Column(Boolean)
+    BimarCanEmpty = Column(Boolean)
+    NezamCanEmpty = Column(Boolean)
+    Nobat = Column(Integer)
+    EtebarEndSal = Column(Integer)
+    AzTarikh = Column(Integer)
+    TaTarikh = Column(Integer)
+    TashkilParvande = Column(Integer)
+    SerialInMobile = Column(Boolean)
+    tedPage = Column(Integer)
+    codemeli = Column(String(20))
+    isAzad = Column(Boolean)
+    mobile = Column(String(20))
+    sen = Column(Integer)
+    Msg = Column(String(500))
+    AutoBimarFetch = Column(Boolean)
+    senCanEmpty = Column(Boolean)
+    mobileCanEmpty = Column(Boolean)
+    BimeSalamatCode = Column(String(50))
+    BimarNameBSave = Column(Boolean)
+    EtebarBSave = Column(Boolean)
+    NezamBSave = Column(Boolean)
+    SafheBSave = Column(Boolean)
+    MobileBSave = Column(Boolean)
+    SenBSave = Column(Boolean)

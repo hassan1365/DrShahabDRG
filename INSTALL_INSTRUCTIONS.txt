@@ -1,0 +1,189 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                  سیستم آپدیت خودکار ShahabDRG                              ║
+║                     Auto-Update System Installation                        ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+✅ فایل‌های نصب‌شده:
+
+Backend:
+  ✓ backend/update_manager.py        (230 lines) - Logic
+  ✓ backend/routes/updates.py        (220 lines) - API
+  ✓ backend/app.py                   (MODIFIED)  - Integration
+
+Frontend:
+  ✓ templates/update_panel.html      (280 lines) - Jinja2
+  ✓ update_panel.html                (280 lines) - Standalone HTML
+
+Documentation:
+  ✓ UPDATE_SETUP_GUIDE.md            - Complete guide (فارسی)
+  ✓ UPDATE_QUICK_REFERENCE.md        - Quick ref (فارسی)
+  ✓ COMPLETION_CHECKLIST.md          - Full checklist (فارسی)
+  ✓ INSTALL_INSTRUCTIONS.txt         - This file
+
+════════════════════════════════════════════════════════════════════════════
+
+🚀 QUICK START (3 Steps):
+
+Step 1: Add UI to your page
+────────────────────────────────────────────────────────────────────────────
+In your templates/base.html or main page, add BEFORE </body>:
+
+    {% include 'update_panel.html' %}
+
+OR copy entire update_panel.html code into your page.
+
+
+Step 2: Set Update Server URL
+────────────────────────────────────────────────────────────────────────────
+Edit: backend/routes/updates.py (Line 25)
+
+Change:
+    VERSION_CHECK_URL = "YOUR_UPDATE_SERVER_URL"
+
+Options:
+  • GitHub:  https://api.github.com/repos/USERNAME/ShahabDRG-Updates/releases/latest
+  • Server:  https://your-server.com/updates/versions.json
+
+
+Step 3: Run & Test
+────────────────────────────────────────────────────────────────────────────
+  $ python run.py
+  
+  Then:
+  1. Open http://localhost:5000
+  2. Click "📦 آپدیت" button (top-left)
+  3. Click "🔍 چک کردن آپدیت‌های جدید"
+
+
+════════════════════════════════════════════════════════════════════════════
+
+📡 UPDATE SERVER SETUP:
+
+Option A: GitHub Releases (FREE)
+────────────────────────────────────────────────────────────────────────────
+1. Create repo: ShahabDRG-Updates
+2. Create Release v1.0.51 with update.zip
+3. Use URL: https://github.com/USERNAME/ShahabDRG-Updates/releases/latest
+
+
+Option B: Your Server (self-hosted)
+────────────────────────────────────────────────────────────────────────────
+Create folder: /var/www/updates/
+
+Create versions.json:
+{
+  "latest_version": "1.0.51",
+  "versions": {
+    "1.0.51": {
+      "download_url": "https://your-server.com/updates/v1.0.51/update.zip",
+      "changelog": "Bug fixes & improvements",
+      "size_mb": 25.5,
+      "release_date": "2026-12-17"
+    }
+  }
+}
+
+Upload update.zip to: /var/www/updates/v1.0.51/
+
+
+════════════════════════════════════════════════════════════════════════════
+
+🔌 API ENDPOINTS:
+
+GET  /api/updates/check         → Check for new version
+GET  /api/updates/version       → Get current version
+POST /api/updates/download      → Download update
+POST /api/updates/apply         → Install update
+POST /api/updates/rollback      → Rollback to previous
+GET  /api/updates/history       → View update history
+
+
+════════════════════════════════════════════════════════════════════════════
+
+📦 UPDATE FILE STRUCTURE:
+
+Your update.zip should contain:
+  update.zip
+  ├── backend/
+  │   ├── app.py
+  │   ├── routes/
+  │   └── ...
+  ├── templates/
+  └── static/
+
+
+════════════════════════════════════════════════════════════════════════════
+
+🛡️ FEATURES:
+
+✓ Automatic version checking
+✓ Safe download & extraction
+✓ Automatic backup before update
+✓ Automatic rollback on failure
+✓ Full update history
+✓ No data loss (database preserved)
+✓ User-friendly UI (Persian + English)
+✓ Error handling & recovery
+
+
+════════════════════════════════════════════════════════════════════════════
+
+🧪 TESTING CHECKLIST:
+
+□ App starts without errors
+□ Update panel shows (📦 button)
+□ Check for updates works
+□ Update server URL is correct
+□ History loads properly
+□ Error messages are clear
+□ Rollback option appears
+□ All text is properly formatted (RTL)
+
+
+════════════════════════════════════════════════════════════════════════════
+
+❌ TROUBLESHOOTING:
+
+Problem: "خطا در چک کردن آپدیت" (Check error)
+  → Verify VERSION_CHECK_URL is correct in backend/routes/updates.py
+  → Test URL in browser
+  → Check server is reachable
+
+Problem: "دانلود ناموفق" (Download failed)
+  → Verify download URL is valid
+  → Check file exists on server
+  → Check firewall/proxy settings
+
+Problem: "نسخه نامشخص" (Unknown version)
+  → Add version to db_config.json:
+     {"app": {"version": "1.0.50"}}
+
+Problem: "بازگشت ناموفق" (Rollback failed)
+  → Check backups/ folder exists
+  → Verify backup files are not corrupted
+
+
+════════════════════════════════════════════════════════════════════════════
+
+📚 DOCUMENTATION:
+
+For more information, read:
+  • UPDATE_SETUP_GUIDE.md      - Complete setup guide
+  • UPDATE_QUICK_REFERENCE.md  - Quick reference
+  • COMPLETION_CHECKLIST.md    - Full checklist
+
+
+════════════════════════════════════════════════════════════════════════════
+
+✨ YOU'RE ALL SET!
+
+The auto-update system is fully integrated and ready to use.
+
+Your app can now be updated online without manual intervention! 🎉
+
+
+════════════════════════════════════════════════════════════════════════════
+Version: 1.0.50
+Date: 2026-12-17
+Language: Persian (Farsi) + English
+════════════════════════════════════════════════════════════════════════════

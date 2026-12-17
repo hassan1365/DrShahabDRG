@@ -1,0 +1,46 @@
+{
+  "payments_bp": {
+    "ok": true,
+    "error": null
+  },
+  "drugs_bp": {
+    "ok": true,
+    "error": null
+  },
+  "kheyrie_bp": {
+    "ok": true,
+    "error": null
+  },
+  "invoices_bp": {
+    "ok": true,
+    "error": null
+  },
+  "buy_bp": {
+    "ok": true,
+    "error": null
+  },
+  "insurance_bp": {
+    "ok": true,
+    "error": null
+  },
+  "returns_bp": {
+    "ok": true,
+    "error": null
+  },
+  "users_bp": {
+    "ok": true,
+    "error": null
+  },
+  "product_analysis_bp": {
+    "ok": true,
+    "error": null
+  },
+  "patients_bp": {
+    "ok": true,
+    "error": null
+  },
+  "shift_report_bp": {
+    "ok": true,
+    "error": null
+  }
+}

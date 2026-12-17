@@ -1,0 +1,39 @@
+{
+    "database": {
+        "server": "192.168.0.250\\ARIASOFT",
+        "database": "Drug",
+        "driver": "ODBC Driver 17 for SQL Server",
+        "trusted_connection": "no",
+        "username": "robot",
+        "password": "No1234"
+    },
+    "crm_database": "ShahabDRG",
+    "app": {
+        "version": "1.0.48",
+        "app_name": "داروخانه شهاب",
+        "fac_state": "1",
+        "cart_cols": 2,
+        "cart_rows": 5,
+        "card_row_height": 70
+    },
+    "server": {
+        "host": "0.0.0.0",
+        "port": 5010,
+        "debug": false
+    },
+    "menu": {
+        "patients": 1,
+        "advanced_reports": 1,
+        "settings": 0,
+        "logs": 1,
+        "whatsapp_sales": 0,
+        "kheyrie_manager": 0,
+        "db_settings": 0
+    },
+    "reorder": {
+        "due_hours": 72,
+        "require_date_range": true,
+        "ignore_prn": true,
+        "ignore_review_instructions": true
+    }
+}

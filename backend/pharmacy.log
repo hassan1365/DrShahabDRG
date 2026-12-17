@@ -1,0 +1,569 @@
+2026-07-19 13:22:22,379 - INFO - ==================================================
+2026-07-19 13:22:22,380 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-19 13:22:22,380 - INFO - ==================================================
+2026-07-19 13:22:22,430 - ERROR - ❌ invoices_bp ثبت نشد: name 'app' is not defined
+2026-07-19 13:22:22,431 - INFO - ✅ drugs_bp ثبت شد
+2026-07-19 13:22:22,432 - ERROR - ❌ reports_bp ثبت نشد: name 'app' is not defined
+2026-07-19 13:22:22,434 - ERROR - ❌ returns_bp ثبت نشد: name 'app' is not defined
+2026-07-19 13:22:22,435 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-19 13:22:22,437 - INFO - ==================================================
+2026-07-19 13:22:22,437 - INFO - 🚀 سیستم داروخانه در حال اجرا...
+2026-07-19 13:22:22,437 - INFO - 📍 http://localhost:5000
+2026-07-19 13:22:22,437 - INFO - ==================================================
+2026-07-19 13:22:22,450 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.13.65:5000
+2026-07-19 13:22:22,450 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-19 13:24:56,060 - INFO - 127.0.0.1 - - [19/Jul/2026 13:24:56] "[33mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 404 -
+2026-07-19 13:24:56,062 - INFO - 127.0.0.1 - - [19/Jul/2026 13:24:56] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-19 13:24:58,690 - INFO - 127.0.0.1 - - [19/Jul/2026 13:24:58] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-19 13:25:01,476 - INFO - 127.0.0.1 - - [19/Jul/2026 13:25:01] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-19 13:25:01,785 - INFO - 🔌 Testing connection to (localdb)\MSSQLLocalDB/Drug
+2026-07-19 13:25:11,075 - INFO - 127.0.0.1 - - [19/Jul/2026 13:25:11] "[35m[1mGET /api/drugs/cardex?q= HTTP/1.1[0m" 500 -
+2026-07-19 13:25:11,307 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: The system cannot find the file specified.\r\n (2) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (2)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-19 13:25:11,307 - INFO - 127.0.0.1 - - [19/Jul/2026 13:25:11] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-19 13:25:16,803 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: The system cannot find the file specified.\r\n (2) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (2)')
+2026-07-19 13:25:16,803 - INFO - 127.0.0.1 - - [19/Jul/2026 13:25:16] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-19 13:25:26,626 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: The system cannot find the file specified.\r\n (2) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (2)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-19 13:25:26,626 - INFO - 127.0.0.1 - - [19/Jul/2026 13:25:26] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-19 13:25:40,708 - INFO - 127.0.0.1 - - [19/Jul/2026 13:25:40] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-19 13:25:55,984 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: The system cannot find the file specified.\r\n (2) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (2)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-19 13:25:55,985 - INFO - 127.0.0.1 - - [19/Jul/2026 13:25:55] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-19 13:26:04,457 - INFO - 127.0.0.1 - - [19/Jul/2026 13:26:04] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-19 13:26:04,765 - INFO - 🔌 Testing connection to WS-TAVAKKOLI\SECONDARYSQL/Drug
+2026-07-19 13:26:04,778 - ERROR - ❌ Connection test failed: ('28000', "[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sharifin\\content'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sharifin\\content'. (18456)")
+2026-07-19 13:26:04,778 - INFO - 127.0.0.1 - - [19/Jul/2026 13:26:04] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-19 13:26:13,290 - INFO - 127.0.0.1 - - [19/Jul/2026 13:26:13] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-19 13:26:13,597 - INFO - 🔌 Testing connection to WS-TAVAKKOLI\\SECONDARYSQL/Drug
+2026-07-19 13:26:13,602 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]The client cannot connect to the server because the requested instance was not available. Use SQL Server Configuration Manager to make sure the SQL Server instance is configured correctly.  (0) (SQLDriverConnect)')
+2026-07-19 13:26:13,603 - INFO - 127.0.0.1 - - [19/Jul/2026 13:26:13] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-19 17:31:53,912 - INFO - ==================================================
+2026-07-19 17:31:53,925 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-19 17:31:53,925 - INFO - ==================================================
+2026-07-19 17:31:53,985 - INFO - ✅ invoices_bp ثبت شد
+2026-07-19 17:31:53,988 - INFO - ✅ drugs_bp ثبت شد
+2026-07-19 17:31:53,990 - INFO - ✅ reports_bp ثبت شد
+2026-07-19 17:31:53,990 - INFO - ✅ returns_bp ثبت شد
+2026-07-19 17:31:54,003 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-19 17:31:54,005 - INFO - ==================================================
+2026-07-19 17:31:54,005 - INFO - 🚀 سیستم داروخانه در حال اجرا...
+2026-07-19 17:31:54,005 - INFO - 📍 http://localhost:5000
+2026-07-19 17:31:54,005 - INFO - ==================================================
+2026-07-19 17:31:54,019 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.13.65:5000
+2026-07-19 17:31:54,019 - INFO - [33mPress CTRL+C to quit[0m
+2026-08-05 09:35:16,439 - INFO - ==================================================
+2026-08-05 09:35:16,455 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-08-05 09:35:16,455 - INFO - ==================================================
+2026-08-05 09:35:16,699 - INFO - ✅ invoices_bp ثبت شد
+2026-08-05 09:35:16,700 - INFO - ✅ drugs_bp ثبت شد
+2026-08-05 09:35:16,701 - INFO - ✅ reports_bp ثبت شد
+2026-08-05 09:35:16,701 - INFO - ✅ returns_bp ثبت شد
+2026-08-05 09:35:16,702 - INFO - ✅ product_analysis_bp ثبت شد
+2026-08-05 09:35:16,718 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.13.65:5000
+2026-08-05 09:35:16,718 - INFO - [33mPress CTRL+C to quit[0m
+2026-08-05 09:35:19,628 - INFO - 127.0.0.1 - - [05/Aug/2026 09:35:19] "GET / HTTP/1.1" 200 -
+2026-08-05 09:35:19,662 - INFO - 127.0.0.1 - - [05/Aug/2026 09:35:19] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-08-05 09:35:41,463 - INFO - ==================================================
+2026-08-05 09:35:41,463 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-08-05 09:35:41,463 - INFO - ==================================================
+2026-08-05 09:35:41,513 - INFO - ✅ invoices_bp ثبت شد
+2026-08-05 09:35:41,514 - INFO - ✅ drugs_bp ثبت شد
+2026-08-05 09:35:41,514 - INFO - ✅ reports_bp ثبت شد
+2026-08-05 09:35:41,515 - INFO - ✅ returns_bp ثبت شد
+2026-08-05 09:35:41,515 - INFO - ✅ product_analysis_bp ثبت شد
+2026-08-05 09:35:41,530 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://172.16.13.65:5000
+2026-08-05 09:35:41,531 - INFO - [33mPress CTRL+C to quit[0m
+2026-08-05 09:35:44,749 - INFO - 127.0.0.1 - - [05/Aug/2026 09:35:44] "GET / HTTP/1.1" 200 -
+2026-08-05 09:36:25,087 - INFO - 127.0.0.1 - - [05/Aug/2026 09:36:25] "GET /api/config/db HTTP/1.1" 200 -
+2026-08-05 09:36:40,121 - INFO - 127.0.0.1 - - [05/Aug/2026 09:36:40] "[35m[1mGET /api/drugs/cardex?q= HTTP/1.1[0m" 500 -
+2026-08-05 09:36:40,121 - INFO - 127.0.0.1 - - [05/Aug/2026 09:36:40] "[35m[1mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 500 -
+2026-08-05 09:36:40,339 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: The system cannot find the file specified.\r\n (2) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (2)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-08-05 09:36:40,339 - INFO - 127.0.0.1 - - [05/Aug/2026 09:36:40] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-08-05 09:36:47,834 - INFO - 127.0.0.1 - - [05/Aug/2026 09:36:47] "GET /api/config/db HTTP/1.1" 200 -
+2026-08-05 09:36:50,976 - INFO - 127.0.0.1 - - [05/Aug/2026 09:36:50] "[35m[1mGET /api/reports/invoices?filter=all&limit=50 HTTP/1.1[0m" 500 -
+2026-08-05 09:36:55,440 - INFO - 127.0.0.1 - - [05/Aug/2026 09:36:55] "[35m[1mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 500 -
+2026-08-05 09:37:03,159 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: The system cannot find the file specified.\r\n (2) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (2)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-08-05 09:37:03,160 - INFO - 127.0.0.1 - - [05/Aug/2026 09:37:03] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-08-05 09:37:39,032 - INFO - 127.0.0.1 - - [05/Aug/2026 09:37:39] "OPTIONS /api/config/save-db HTTP/1.1" 200 -
+2026-08-05 09:37:39,282 - INFO - ✅ Database config saved
+2026-08-05 09:37:39,282 - INFO - 127.0.0.1 - - [05/Aug/2026 09:37:39] "POST /api/config/save-db HTTP/1.1" 200 -
+2026-08-05 09:37:39,343 - INFO - 127.0.0.1 - - [05/Aug/2026 09:37:39] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-08-05 09:37:39,589 - INFO - 🔌 Testing connection to (localdb)\MSSQLLocalDB/Drug
+2026-08-05 09:37:54,590 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: The system cannot find the file specified.\r\n (2) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (2)')
+2026-08-05 09:37:54,590 - INFO - 127.0.0.1 - - [05/Aug/2026 09:37:54] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-08-05 09:38:38,780 - INFO - 127.0.0.1 - - [05/Aug/2026 09:38:38] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-08-05 09:38:39,097 - INFO - 🔌 Testing connection to WS-TAVAKKOLI\SECONDARYSQL/Drug
+2026-08-05 09:38:39,136 - ERROR - ❌ Connection test failed: ('28000', "[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sharifin\\content'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'sharifin\\content'. (18456)")
+2026-08-05 09:38:39,137 - INFO - 127.0.0.1 - - [05/Aug/2026 09:38:39] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-08-05 09:38:49,419 - INFO - 127.0.0.1 - - [05/Aug/2026 09:38:49] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-08-05 09:38:49,735 - INFO - 🔌 Testing connection to WS-TAVAKKOLI\SECONDARYSQL/Drug
+2026-08-05 09:38:49,769 - ERROR - ❌ Connection test failed: ('28000', "[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'robot'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user 'robot'. (18456)")
+2026-08-05 09:38:49,769 - INFO - 127.0.0.1 - - [05/Aug/2026 09:38:49] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-08-05 09:38:58,931 - INFO - 127.0.0.1 - - [05/Aug/2026 09:38:58] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-08-05 09:38:59,234 - INFO - 🔌 Testing connection to WS-TAVAKKOLI\SECONDARYSQL/Drug
+2026-08-05 09:38:59,316 - INFO - 127.0.0.1 - - [05/Aug/2026 09:38:59] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-08-05 09:39:00,652 - INFO - 127.0.0.1 - - [05/Aug/2026 09:39:00] "OPTIONS /api/config/save-db HTTP/1.1" 200 -
+2026-08-05 09:39:00,966 - INFO - ✅ Database config saved
+2026-08-05 09:39:00,966 - INFO - 127.0.0.1 - - [05/Aug/2026 09:39:00] "POST /api/config/save-db HTTP/1.1" 200 -
+2026-08-05 09:39:01,231 - INFO - 127.0.0.1 - - [05/Aug/2026 09:39:01] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-08-05 09:39:01,277 - INFO - 🔌 Testing connection to WS-TAVAKKOLI\SECONDARYSQL/Drug
+2026-08-05 09:39:01,277 - INFO - 127.0.0.1 - - [05/Aug/2026 09:39:01] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-08-05 09:39:17,227 - INFO - 127.0.0.1 - - [05/Aug/2026 09:39:17] "[35m[1mGET /api/reports/invoices?filter=all&limit=50 HTTP/1.1[0m" 500 -
+2026-08-05 09:40:28,350 - INFO - 127.0.0.1 - - [05/Aug/2026 09:40:28] "GET /api/config/db HTTP/1.1" 200 -
+2026-08-05 09:40:43,615 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: The system cannot find the file specified.\r\n (2) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (2)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-08-05 09:40:43,615 - INFO - 127.0.0.1 - - [05/Aug/2026 09:40:43] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-08-05 09:40:53,156 - INFO - 127.0.0.1 - - [05/Aug/2026 09:40:53] "[35m[1mGET /api/product/analysis?code=100 HTTP/1.1[0m" 500 -
+2026-08-05 09:41:00,534 - INFO - 127.0.0.1 - - [05/Aug/2026 09:41:00] "GET /api/config/db HTTP/1.1" 200 -
+2026-08-05 09:41:06,986 - INFO - 127.0.0.1 - - [05/Aug/2026 09:41:06] "[35m[1mGET /api/reports/invoices?filter=all&limit=50 HTTP/1.1[0m" 500 -
+2026-08-05 09:41:15,866 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: The system cannot find the file specified.\r\n (2) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (2)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-08-05 09:41:15,866 - INFO - 127.0.0.1 - - [05/Aug/2026 09:41:15] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-08-05 09:41:18,507 - INFO - 127.0.0.1 - - [05/Aug/2026 09:41:18] "[35m[1mGET /api/drugs/cardex?q= HTTP/1.1[0m" 500 -
+2026-08-05 09:41:25,155 - INFO - 127.0.0.1 - - [05/Aug/2026 09:41:25] "[35m[1mGET /api/reports/invoices?filter=all&limit=50 HTTP/1.1[0m" 500 -
+2026-08-05 12:59:58,967 - INFO - 127.0.0.1 - - [05/Aug/2026 12:59:58] "[35m[1mGET /api/reports/invoices?filter=all&limit=50 HTTP/1.1[0m" 500 -
+2026-08-05 13:03:15,414 - INFO - 127.0.0.1 - - [05/Aug/2026 13:03:15] "[35m[1mGET /api/reports/invoices?filter=all&date_from=14050426&date_to=14050426 HTTP/1.1[0m" 500 -
+2026-08-05 17:03:15,397 - INFO - 127.0.0.1 - - [05/Aug/2026 17:03:15] "[35m[1mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 15:00:50,929 - INFO - ==================================================
+2026-07-23 15:00:50,929 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 15:00:50,929 - INFO - ==================================================
+2026-07-23 15:00:51,116 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 15:00:51,118 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 15:00:51,119 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 15:00:51,121 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 15:00:51,124 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 15:00:51,182 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.100.108:5000
+2026-07-23 15:00:51,190 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 15:00:53,362 - INFO - 127.0.0.1 - - [23/Jul/2026 15:00:53] "GET / HTTP/1.1" 200 -
+2026-07-23 15:00:53,501 - INFO - 127.0.0.1 - - [23/Jul/2026 15:00:53] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-23 15:01:04,273 - INFO - 127.0.0.1 - - [23/Jul/2026 15:01:04] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 15:01:21,536 - INFO - 127.0.0.1 - - [23/Jul/2026 15:01:21] "[35m[1mGET /api/drugs/cardex?q= HTTP/1.1[0m" 500 -
+2026-07-23 15:01:21,536 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-23 15:01:21,537 - INFO - 127.0.0.1 - - [23/Jul/2026 15:01:21] "[35m[1mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 15:01:21,540 - INFO - 127.0.0.1 - - [23/Jul/2026 15:01:21] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-23 15:01:22,309 - INFO - 127.0.0.1 - - [23/Jul/2026 15:01:22] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 15:01:25,928 - INFO - 127.0.0.1 - - [23/Jul/2026 15:01:25] "[35m[1mGET /api/reports/invoices?filter=all&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 15:01:39,052 - INFO - 127.0.0.1 - - [23/Jul/2026 15:01:39] "[35m[1mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 15:01:39,821 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-23 15:01:39,822 - INFO - 127.0.0.1 - - [23/Jul/2026 15:01:39] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-23 15:02:42,737 - INFO - 127.0.0.1 - - [23/Jul/2026 15:02:42] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 15:02:44,870 - INFO - 127.0.0.1 - - [23/Jul/2026 15:02:44] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 15:02:47,922 - INFO - 127.0.0.1 - - [23/Jul/2026 15:02:47] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 15:02:48,587 - INFO - 🔌 Testing connection to (localdb)\MSSQLLocalDB/Drug
+2026-07-23 15:02:50,618 - ERROR - ❌ Connection test failed: ('28000', '[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'robot\'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "Drug" requested by the login. The login failed. (4060); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'robot\'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "Drug" requested by the login. The login failed. (4060)')
+2026-07-23 15:02:50,619 - INFO - 127.0.0.1 - - [23/Jul/2026 15:02:50] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 15:02:55,288 - INFO - 127.0.0.1 - - [23/Jul/2026 15:02:55] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 15:02:55,600 - INFO - 🔌 Testing connection to (localdb)\MSSQLLocalDB/Drug
+2026-07-23 15:02:55,680 - INFO - 127.0.0.1 - - [23/Jul/2026 15:02:55] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 15:03:00,006 - INFO - 127.0.0.1 - - [23/Jul/2026 15:03:00] "[35m[1mGET /api/drugs/cardex?q= HTTP/1.1[0m" 500 -
+2026-07-23 15:03:00,009 - INFO - 127.0.0.1 - - [23/Jul/2026 15:03:00] "[35m[1mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 15:03:00,256 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-23 15:03:00,258 - INFO - 127.0.0.1 - - [23/Jul/2026 15:03:00] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-23 15:03:17,564 - INFO - 127.0.0.1 - - [23/Jul/2026 15:03:17] "[35m[1mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 15:03:17,798 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-23 15:03:17,800 - INFO - 127.0.0.1 - - [23/Jul/2026 15:03:17] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-23 15:03:22,153 - INFO - 127.0.0.1 - - [23/Jul/2026 15:03:22] "[35m[1mGET /api/reports/invoices?filter=all&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 15:09:48,587 - INFO - 127.0.0.1 - - [23/Jul/2026 15:09:48] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 15:10:06,075 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-23 15:10:06,077 - INFO - 127.0.0.1 - - [23/Jul/2026 15:10:06] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-23 15:10:07,693 - INFO - 127.0.0.1 - - [23/Jul/2026 15:10:07] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 15:10:08,018 - INFO - 🔌 Testing connection to (localdb)\MSSQLLocalDB/Drug
+2026-07-23 15:10:09,866 - ERROR - ❌ Connection test failed: ('28000', '[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'robot\'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "Drug" requested by the login. The login failed. (4060); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'robot\'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "Drug" requested by the login. The login failed. (4060)')
+2026-07-23 15:10:09,868 - INFO - 127.0.0.1 - - [23/Jul/2026 15:10:09] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:32:29,213 - INFO - 127.0.0.1 - - [23/Jul/2026 19:32:29] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:32:29,506 - INFO - 🔌 Testing connection to 192.168.0.250\\ARIASOFT/Drug
+2026-07-23 19:32:45,159 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+2026-07-23 19:32:45,160 - INFO - 127.0.0.1 - - [23/Jul/2026 19:32:45] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:36:08,718 - INFO - ==================================================
+2026-07-23 19:36:08,719 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 19:36:08,719 - INFO - ==================================================
+2026-07-23 19:36:08,960 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 19:36:08,968 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 19:36:08,971 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 19:36:08,973 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 19:36:08,978 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 19:36:09,035 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 19:36:09,035 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 19:36:11,032 - INFO - 127.0.0.1 - - [23/Jul/2026 19:36:11] "GET / HTTP/1.1" 200 -
+2026-07-23 19:36:38,358 - INFO - 127.0.0.1 - - [23/Jul/2026 19:36:38] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 19:36:40,637 - ERROR - ❌ خطا در health check: (pyodbc.InterfaceError) ('28000', '[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'robot\'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "Drug" requested by the login. The login failed. (4060); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'robot\'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "Drug" requested by the login. The login failed. (4060)')
+(Background on this error at: https://sqlalche.me/e/20/rvf5)
+2026-07-23 19:36:40,639 - INFO - 127.0.0.1 - - [23/Jul/2026 19:36:40] "[35m[1mGET /api/drugs/cardex?q= HTTP/1.1[0m" 500 -
+2026-07-23 19:36:40,640 - INFO - 127.0.0.1 - - [23/Jul/2026 19:36:40] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-23 19:36:40,655 - INFO - 127.0.0.1 - - [23/Jul/2026 19:36:40] "[35m[1mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 19:36:40,688 - INFO - 127.0.0.1 - - [23/Jul/2026 19:36:40] "[35m[1mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 19:36:44,080 - INFO - 127.0.0.1 - - [23/Jul/2026 19:36:44] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 19:36:44,363 - ERROR - ❌ خطا در health check: (pyodbc.InterfaceError) ('28000', '[28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'robot\'. (18456) (SQLDriverConnect); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "Drug" requested by the login. The login failed. (4060); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Login failed for user \'robot\'. (18456); [28000] [Microsoft][ODBC Driver 17 for SQL Server][SQL Server]Cannot open database "Drug" requested by the login. The login failed. (4060)')
+(Background on this error at: https://sqlalche.me/e/20/rvf5)
+2026-07-23 19:36:44,365 - INFO - 127.0.0.1 - - [23/Jul/2026 19:36:44] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-23 19:36:50,258 - INFO - 127.0.0.1 - - [23/Jul/2026 19:36:50] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:36:50,580 - INFO - 🔌 Testing connection to ARIYA\ARIASOFT/Drug
+2026-07-23 19:37:03,445 - INFO - 127.0.0.1 - - [23/Jul/2026 19:37:03] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:37:03,763 - INFO - 🔌 Testing connection to ARIYA\ARIASOFT/Drug
+2026-07-23 19:37:07,810 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+2026-07-23 19:37:07,811 - INFO - 127.0.0.1 - - [23/Jul/2026 19:37:07] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:37:20,945 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+2026-07-23 19:37:20,946 - INFO - 127.0.0.1 - - [23/Jul/2026 19:37:20] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:37:41,412 - INFO - 127.0.0.1 - - [23/Jul/2026 19:37:41] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:37:41,675 - INFO - 🔌 Testing connection to 192.168.0.250\\ARIASOFT/Drug
+2026-07-23 19:37:57,322 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+2026-07-23 19:37:57,323 - INFO - 127.0.0.1 - - [23/Jul/2026 19:37:57] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:38:07,059 - INFO - 127.0.0.1 - - [23/Jul/2026 19:38:07] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:38:07,368 - INFO - 🔌 Testing connection to 192.168.0.250\\ARIASOFT/Drug
+2026-07-23 19:38:22,998 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+2026-07-23 19:38:22,999 - INFO - 127.0.0.1 - - [23/Jul/2026 19:38:22] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:41:09,905 - INFO - ==================================================
+2026-07-23 19:41:09,907 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 19:41:09,907 - INFO - ==================================================
+2026-07-23 19:41:10,212 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 19:41:10,222 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 19:41:10,225 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 19:41:10,226 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 19:41:10,235 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 19:41:10,342 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 19:41:10,343 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 19:41:10,415 - INFO - ==================================================
+2026-07-23 19:41:10,416 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 19:41:10,416 - INFO - ==================================================
+2026-07-23 19:41:10,794 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 19:41:10,798 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 19:41:10,802 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 19:41:10,807 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 19:41:10,815 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 19:41:10,905 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 19:41:10,906 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 19:41:11,432 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:11] "GET / HTTP/1.1" 200 -
+2026-07-23 19:41:12,559 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:12] "GET / HTTP/1.1" 200 -
+2026-07-23 19:41:21,752 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:21] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 19:41:23,083 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:23] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 19:41:25,357 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:25] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:41:25,669 - INFO - 🔌 Testing connection to 192.168.0.250\\ARIASOFT/Drug
+2026-07-23 19:41:34,271 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:34] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:41:34,583 - INFO - 🔌 Testing connection to 192.168.0.250\\ARIASOFT/Drug
+2026-07-23 19:41:35,924 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:35] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 19:41:37,047 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:37] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 19:41:37,395 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:37] "[35m[1mGET /api/drugs/cardex?q= HTTP/1.1[0m" 500 -
+2026-07-23 19:41:37,396 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:37] "[35m[1mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 19:41:37,552 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-23 19:41:37,553 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:37] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-23 19:41:39,333 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:39] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:41:39,647 - INFO - 🔌 Testing connection to 192.168.0.250\\ARIASOFT/Drug
+2026-07-23 19:41:41,299 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+2026-07-23 19:41:41,301 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:41] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:41:50,261 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+2026-07-23 19:41:50,262 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:50] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:41:51,548 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:51] "[35m[1mGET /api/reports/invoices?filter=today&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 19:41:51,550 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:51] "[35m[1mGET /api/drugs/cardex?q= HTTP/1.1[0m" 500 -
+2026-07-23 19:41:51,801 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-23 19:41:51,802 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:51] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-23 19:41:55,292 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+2026-07-23 19:41:55,295 - INFO - 127.0.0.1 - - [23/Jul/2026 19:41:55] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:42:07,769 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-23 19:42:07,771 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:07] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-23 19:42:26,730 - INFO - ==================================================
+2026-07-23 19:42:26,731 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 19:42:26,731 - INFO - ==================================================
+2026-07-23 19:42:27,222 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 19:42:27,230 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 19:42:27,232 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 19:42:27,234 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 19:42:27,242 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 19:42:27,313 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 19:42:27,313 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 19:42:28,857 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:28] "GET / HTTP/1.1" 200 -
+2026-07-23 19:42:31,752 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:31] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 19:42:32,156 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:32] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 19:42:32,981 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:32] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 19:42:33,344 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:33] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 19:42:37,272 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:37] "GET /api/drugs/cardex?q= HTTP/1.1" 200 -
+2026-07-23 19:42:38,794 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:38] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:42:38,991 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:38] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:42:39,107 - INFO - 🔌 Testing connection to 192.168.0.250\ARIASOFT/Drug
+2026-07-23 19:42:39,171 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:39] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:42:43,767 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:43] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:42:52,227 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:52] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:42:56,478 - INFO - 127.0.0.1 - - [23/Jul/2026 19:42:56] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:45:58,930 - INFO - ==================================================
+2026-07-23 19:45:58,932 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 19:45:58,932 - INFO - ==================================================
+2026-07-23 19:45:59,231 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 19:45:59,236 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 19:45:59,240 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 19:45:59,240 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 19:45:59,242 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 19:45:59,293 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 19:45:59,294 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 19:46:01,467 - INFO - 127.0.0.1 - - [23/Jul/2026 19:46:01] "GET / HTTP/1.1" 200 -
+2026-07-23 19:46:03,577 - INFO - 127.0.0.1 - - [23/Jul/2026 19:46:03] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 19:46:04,134 - INFO - 127.0.0.1 - - [23/Jul/2026 19:46:04] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 19:46:09,506 - INFO - 127.0.0.1 - - [23/Jul/2026 19:46:09] "GET /api/drugs/cardex?q= HTTP/1.1" 200 -
+2026-07-23 19:46:09,964 - INFO - 127.0.0.1 - - [23/Jul/2026 19:46:09] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:46:11,972 - INFO - 127.0.0.1 - - [23/Jul/2026 19:46:11] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:46:36,134 - INFO - 127.0.0.1 - - [23/Jul/2026 19:46:36] "GET /api/reports/invoices?filter=all&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:46:36,724 - INFO - 127.0.0.1 - - [23/Jul/2026 19:46:36] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:50:28,402 - INFO - 127.0.0.1 - - [23/Jul/2026 19:50:28] "[35m[1mGET /api/reports/invoices?filter=all&limit=50 HTTP/1.1[0m" 500 -
+2026-07-23 19:50:31,729 - INFO - 127.0.0.1 - - [23/Jul/2026 19:50:31] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:51:02,273 - INFO - ==================================================
+2026-07-23 19:51:02,273 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 19:51:02,274 - INFO - ==================================================
+2026-07-23 19:51:02,645 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 19:51:02,651 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 19:51:02,661 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 19:51:02,663 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 19:51:02,670 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 19:51:02,752 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 19:51:02,752 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 19:51:04,421 - INFO - 127.0.0.1 - - [23/Jul/2026 19:51:04] "GET / HTTP/1.1" 200 -
+2026-07-23 19:51:15,737 - INFO - 127.0.0.1 - - [23/Jul/2026 19:51:15] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 19:51:16,097 - INFO - 127.0.0.1 - - [23/Jul/2026 19:51:16] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 19:51:18,640 - INFO - 127.0.0.1 - - [23/Jul/2026 19:51:18] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:51:21,532 - INFO - 127.0.0.1 - - [23/Jul/2026 19:51:21] "GET /api/drugs/cardex?q= HTTP/1.1" 200 -
+2026-07-23 19:51:23,071 - INFO - 127.0.0.1 - - [23/Jul/2026 19:51:23] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:52:06,315 - INFO - 127.0.0.1 - - [23/Jul/2026 19:52:06] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 19:52:17,924 - INFO - 127.0.0.1 - - [23/Jul/2026 19:52:17] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 19:52:20,492 - INFO - 127.0.0.1 - - [23/Jul/2026 19:52:20] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 19:52:29,408 - INFO - 127.0.0.1 - - [23/Jul/2026 19:52:29] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 19:52:38,915 - INFO - 127.0.0.1 - - [23/Jul/2026 19:52:38] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:52:39,167 - INFO - 🔌 Testing connection to 192.168.0.250\ARIASOFT/Drug
+2026-07-23 19:52:39,270 - INFO - 127.0.0.1 - - [23/Jul/2026 19:52:39] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:52:50,668 - INFO - 127.0.0.1 - - [23/Jul/2026 19:52:50] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 19:53:07,812 - INFO - 127.0.0.1 - - [23/Jul/2026 19:53:07] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 19:53:09,255 - INFO - 127.0.0.1 - - [23/Jul/2026 19:53:09] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
+2026-07-23 19:54:50,425 - INFO - ==================================================
+2026-07-23 19:54:50,427 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 19:54:50,427 - INFO - ==================================================
+2026-07-23 19:54:50,772 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 19:54:50,782 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 19:54:50,795 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 19:54:50,802 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 19:54:50,814 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 19:54:51,041 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 19:54:51,041 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 19:54:52,696 - INFO - 127.0.0.1 - - [23/Jul/2026 19:54:52] "GET / HTTP/1.1" 200 -
+2026-07-23 19:54:56,269 - INFO - 127.0.0.1 - - [23/Jul/2026 19:54:56] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 19:55:05,723 - INFO - 127.0.0.1 - - [23/Jul/2026 19:55:05] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 19:55:09,996 - INFO - 127.0.0.1 - - [23/Jul/2026 19:55:09] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 19:55:16,082 - INFO - 127.0.0.1 - - [23/Jul/2026 19:55:16] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:55:16,392 - INFO - 🔌 Testing connection to 192.168.0.250\\ARIASOFT/drug
+2026-07-23 19:55:32,014 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+2026-07-23 19:55:32,015 - INFO - 127.0.0.1 - - [23/Jul/2026 19:55:32] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:55:40,004 - INFO - 127.0.0.1 - - [23/Jul/2026 19:55:40] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:55:40,320 - INFO - 🔌 Testing connection to 192.168.0.250\ARIASOFT/drug
+2026-07-23 19:55:40,386 - INFO - 127.0.0.1 - - [23/Jul/2026 19:55:40] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:55:41,582 - INFO - 127.0.0.1 - - [23/Jul/2026 19:55:41] "OPTIONS /api/config/save-db HTTP/1.1" 200 -
+2026-07-23 19:55:41,904 - INFO - ✅ Database config saved
+2026-07-23 19:55:41,905 - INFO - 127.0.0.1 - - [23/Jul/2026 19:55:41] "POST /api/config/save-db HTTP/1.1" 200 -
+2026-07-23 19:55:42,171 - INFO - 127.0.0.1 - - [23/Jul/2026 19:55:42] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:55:42,217 - INFO - 🔌 Testing connection to 192.168.0.250\ARIASOFT/drug
+2026-07-23 19:55:42,229 - INFO - 127.0.0.1 - - [23/Jul/2026 19:55:42] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 19:55:52,157 - INFO - 127.0.0.1 - - [23/Jul/2026 19:55:52] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 19:56:01,428 - INFO - 127.0.0.1 - - [23/Jul/2026 19:56:01] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 19:56:03,051 - INFO - 127.0.0.1 - - [23/Jul/2026 19:56:03] "GET /api/drugs/cardex?q=12&filter=all HTTP/1.1" 200 -
+2026-07-23 19:56:08,158 - INFO - 127.0.0.1 - - [23/Jul/2026 19:56:08] "GET /api/drugs/cardex?q=1&filter=all HTTP/1.1" 200 -
+2026-07-23 19:56:29,271 - INFO - 127.0.0.1 - - [23/Jul/2026 19:56:29] "GET /api/drugs/cardex?q=1&filter=all HTTP/1.1" 200 -
+2026-07-23 19:56:32,410 - INFO - 127.0.0.1 - - [23/Jul/2026 19:56:32] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 19:56:55,644 - INFO - 127.0.0.1 - - [23/Jul/2026 19:56:55] "GET /api/config/db HTTP/1.1" 200 -
+2026-07-23 19:56:55,974 - INFO - 127.0.0.1 - - [23/Jul/2026 19:56:55] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 19:56:58,058 - INFO - 127.0.0.1 - - [23/Jul/2026 19:56:58] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:57:01,957 - INFO - 127.0.0.1 - - [23/Jul/2026 19:57:01] "GET /api/drugs/cardex?q= HTTP/1.1" 200 -
+2026-07-23 19:57:04,017 - INFO - 127.0.0.1 - - [23/Jul/2026 19:57:04] "GET /api/reports/invoices?filter=today&limit=50 HTTP/1.1" 200 -
+2026-07-23 19:57:15,250 - INFO - 127.0.0.1 - - [23/Jul/2026 19:57:15] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 19:57:19,695 - INFO - 127.0.0.1 - - [23/Jul/2026 19:57:19] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 19:57:26,446 - INFO - 127.0.0.1 - - [23/Jul/2026 19:57:26] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 19:58:18,819 - INFO - ==================================================
+2026-07-23 19:58:18,820 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 19:58:18,820 - INFO - ==================================================
+2026-07-23 19:58:18,977 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 19:58:18,981 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 19:58:18,985 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 19:58:18,987 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 19:58:18,989 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 19:58:19,038 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 19:58:19,038 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 19:58:21,180 - INFO - 127.0.0.1 - - [23/Jul/2026 19:58:21] "GET / HTTP/1.1" 200 -
+2026-07-23 19:58:45,817 - ERROR - ❌ خطا در health check: (pyodbc.OperationalError) ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-07-23 19:58:45,818 - INFO - 127.0.0.1 - - [23/Jul/2026 19:58:45] "[35m[1mGET /api/health HTTP/1.1[0m" 500 -
+2026-07-23 19:58:46,021 - INFO - 127.0.0.1 - - [23/Jul/2026 19:58:46] "[35m[1mGET /api/reports/invoices?filter=today&limit=200 HTTP/1.1[0m" 500 -
+2026-07-23 19:58:46,023 - INFO - 127.0.0.1 - - [23/Jul/2026 19:58:46] "[35m[1mGET /api/drugs/cardex?q=&filter=all HTTP/1.1[0m" 500 -
+2026-07-23 19:59:03,330 - INFO - 127.0.0.1 - - [23/Jul/2026 19:59:03] "[35m[1mGET /api/reports/invoices?filter=today&limit=200 HTTP/1.1[0m" 500 -
+2026-07-23 19:59:20,914 - INFO - 127.0.0.1 - - [23/Jul/2026 19:59:20] "[35m[1mGET /api/reports/invoices?filter=today&limit=200 HTTP/1.1[0m" 500 -
+2026-07-23 19:59:59,211 - INFO - 127.0.0.1 - - [23/Jul/2026 19:59:59] "[35m[1mGET /api/reports/invoices?filter=today&limit=200 HTTP/1.1[0m" 500 -
+2026-07-23 20:00:19,349 - INFO - 127.0.0.1 - - [23/Jul/2026 20:00:19] "[35m[1mGET /api/reports/invoices?filter=today&limit=200 HTTP/1.1[0m" 500 -
+2026-07-23 20:01:51,012 - INFO - ==================================================
+2026-07-23 20:01:51,013 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 20:01:51,013 - INFO - ==================================================
+2026-07-23 20:01:51,171 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 20:01:51,173 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 20:01:51,176 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 20:01:51,177 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 20:01:51,180 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 20:01:51,224 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 20:01:51,226 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 20:01:53,360 - INFO - 127.0.0.1 - - [23/Jul/2026 20:01:53] "GET / HTTP/1.1" 200 -
+2026-07-23 20:01:56,263 - INFO - 127.0.0.1 - - [23/Jul/2026 20:01:56] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 20:02:02,030 - INFO - 127.0.0.1 - - [23/Jul/2026 20:02:02] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 20:02:11,375 - INFO - 127.0.0.1 - - [23/Jul/2026 20:02:11] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:04:46,701 - INFO - ==================================================
+2026-07-23 20:04:46,702 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 20:04:46,703 - INFO - ==================================================
+2026-07-23 20:04:46,903 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 20:04:46,919 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 20:04:46,929 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 20:04:46,932 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 20:04:46,937 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 20:04:47,040 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 20:04:47,041 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 20:04:48,171 - INFO - 127.0.0.1 - - [23/Jul/2026 20:04:48] "GET / HTTP/1.1" 200 -
+2026-07-23 20:04:52,820 - INFO - 127.0.0.1 - - [23/Jul/2026 20:04:52] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 20:04:58,729 - INFO - 127.0.0.1 - - [23/Jul/2026 20:04:58] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 20:05:07,946 - INFO - 127.0.0.1 - - [23/Jul/2026 20:05:07] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:05:11,686 - INFO - 127.0.0.1 - - [23/Jul/2026 20:05:11] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 20:05:19,690 - INFO - 127.0.0.1 - - [23/Jul/2026 20:05:19] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 20:05:27,073 - INFO - 127.0.0.1 - - [23/Jul/2026 20:05:27] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:05:37,501 - INFO - 127.0.0.1 - - [23/Jul/2026 20:05:37] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 20:05:37,753 - INFO - 🔌 Testing connection to 192.168.0.250\\ARIASOFT/Drug
+2026-07-23 20:05:53,391 - ERROR - ❌ Connection test failed: ('08001', '[08001] [Microsoft][ODBC Driver 17 for SQL Server]SQL Server Network Interfaces: Error Locating Server/Instance Specified [xFFFFFFFF].  (-1) (SQLDriverConnect); [08001] [Microsoft][ODBC Driver 17 for SQL Server]Login timeout expired (0); [08001] [Microsoft][ODBC Driver 17 for SQL Server]A network-related or instance-specific error has occurred while establishing a connection to SQL Server. Server is not found or not accessible. Check if instance name is correct and if SQL Server is configured to allow remote connections. For more information see SQL Server Books Online. (-1)')
+2026-07-23 20:05:53,392 - INFO - 127.0.0.1 - - [23/Jul/2026 20:05:53] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 20:06:10,443 - INFO - 127.0.0.1 - - [23/Jul/2026 20:06:10] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 20:06:10,754 - INFO - 🔌 Testing connection to 192.168.0.250\ARIASOFT/Drug
+2026-07-23 20:06:10,825 - INFO - 127.0.0.1 - - [23/Jul/2026 20:06:10] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 20:06:12,226 - INFO - 127.0.0.1 - - [23/Jul/2026 20:06:12] "OPTIONS /api/config/save-db HTTP/1.1" 200 -
+2026-07-23 20:06:12,544 - INFO - ✅ Database config saved
+2026-07-23 20:06:12,545 - INFO - 127.0.0.1 - - [23/Jul/2026 20:06:12] "POST /api/config/save-db HTTP/1.1" 200 -
+2026-07-23 20:06:12,811 - INFO - 127.0.0.1 - - [23/Jul/2026 20:06:12] "OPTIONS /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 20:06:12,873 - INFO - 🔌 Testing connection to 192.168.0.250\ARIASOFT/Drug
+2026-07-23 20:06:12,882 - INFO - 127.0.0.1 - - [23/Jul/2026 20:06:12] "POST /api/config/test-db HTTP/1.1" 200 -
+2026-07-23 20:06:15,753 - INFO - 127.0.0.1 - - [23/Jul/2026 20:06:15] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 20:06:23,102 - INFO - 127.0.0.1 - - [23/Jul/2026 20:06:23] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 20:06:31,376 - INFO - 127.0.0.1 - - [23/Jul/2026 20:06:31] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:10:41,718 - INFO - ==================================================
+2026-07-23 20:10:41,719 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 20:10:41,720 - INFO - ==================================================
+2026-07-23 20:10:41,944 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 20:10:41,970 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 20:10:41,975 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 20:10:41,977 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 20:10:41,984 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 20:10:42,126 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 20:10:42,126 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 20:10:43,703 - INFO - 127.0.0.1 - - [23/Jul/2026 20:10:43] "GET / HTTP/1.1" 200 -
+2026-07-23 20:10:50,160 - INFO - 127.0.0.1 - - [23/Jul/2026 20:10:50] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 20:10:55,011 - INFO - 127.0.0.1 - - [23/Jul/2026 20:10:55] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 20:11:00,714 - INFO - 127.0.0.1 - - [23/Jul/2026 20:11:00] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 20:11:07,035 - INFO - 127.0.0.1 - - [23/Jul/2026 20:11:07] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 20:11:08,612 - INFO - 127.0.0.1 - - [23/Jul/2026 20:11:08] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:11:16,984 - INFO - 127.0.0.1 - - [23/Jul/2026 20:11:16] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:11:42,087 - INFO - 127.0.0.1 - - [23/Jul/2026 20:11:42] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:11:54,661 - INFO - 127.0.0.1 - - [23/Jul/2026 20:11:54] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:12:15,425 - INFO - 127.0.0.1 - - [23/Jul/2026 20:12:15] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:12:43,876 - INFO - 127.0.0.1 - - [23/Jul/2026 20:12:43] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:13:14,425 - INFO - 127.0.0.1 - - [23/Jul/2026 20:13:14] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:13:44,733 - INFO - 127.0.0.1 - - [23/Jul/2026 20:13:44] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:14:13,516 - INFO - 127.0.0.1 - - [23/Jul/2026 20:14:13] "GET /api/reports/invoices?filter=today&limit=200&date_from=1405/0 HTTP/1.1" 200 -
+2026-07-23 20:14:15,346 - INFO - 127.0.0.1 - - [23/Jul/2026 20:14:15] "GET /api/reports/invoices?filter=today&limit=200&date_from=1405/05/13&date_to=1405/05/13 HTTP/1.1" 200 -
+2026-07-23 20:14:33,507 - INFO - 127.0.0.1 - - [23/Jul/2026 20:14:33] "GET /api/reports/invoices?filter=today&limit=200&date_from=1405/05/13&date_to=1405/05/13 HTTP/1.1" 200 -
+2026-07-23 20:15:03,433 - INFO - 127.0.0.1 - - [23/Jul/2026 20:15:03] "GET /api/reports/invoices?filter=today&limit=200&date_from=1405/05/13&date_to=1405/05/13 HTTP/1.1" 200 -
+2026-07-23 20:15:32,878 - INFO - 127.0.0.1 - - [23/Jul/2026 20:15:32] "GET /api/reports/invoices?filter=today&limit=200&date_from=1405/05/13&date_to=1405/05/13 HTTP/1.1" 200 -
+2026-07-23 20:15:34,362 - INFO - 127.0.0.1 - - [23/Jul/2026 20:15:34] "GET /api/reports/invoices?filter=today&limit=200&date_from=1405/05/13&date_to=1405/05/13 HTTP/1.1" 200 -
+2026-07-23 20:15:51,590 - INFO - 127.0.0.1 - - [23/Jul/2026 20:15:51] "GET /api/reports/invoices?filter=all&limit=200&date_from=1405/05/13&date_to=1405/05/13 HTTP/1.1" 200 -
+2026-07-23 20:17:01,173 - INFO - 127.0.0.1 - - [23/Jul/2026 20:17:01] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:17:35,424 - INFO - 127.0.0.1 - - [23/Jul/2026 20:17:35] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:17:48,100 - INFO - 127.0.0.1 - - [23/Jul/2026 20:17:48] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:18:17,676 - INFO - 127.0.0.1 - - [23/Jul/2026 20:18:17] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:18:28,970 - INFO - 127.0.0.1 - - [23/Jul/2026 20:18:28] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:19:16,952 - INFO - 127.0.0.1 - - [23/Jul/2026 20:19:16] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:19:46,288 - INFO - 127.0.0.1 - - [23/Jul/2026 20:19:46] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:19:54,557 - INFO - 127.0.0.1 - - [23/Jul/2026 20:19:54] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:20:56,191 - INFO - 127.0.0.1 - - [23/Jul/2026 20:20:56] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:21:31,186 - INFO - 127.0.0.1 - - [23/Jul/2026 20:21:31] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:21:39,387 - INFO - 127.0.0.1 - - [23/Jul/2026 20:21:39] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:22:45,279 - INFO - 127.0.0.1 - - [23/Jul/2026 20:22:45] "GET /api/reports/invoices?filter=all&limit=1000 HTTP/1.1" 200 -
+2026-07-23 20:23:44,352 - INFO - ==================================================
+2026-07-23 20:23:44,353 - INFO - 🚀 شروع راه‌اندازی سیستم داروخانه
+2026-07-23 20:23:44,354 - INFO - ==================================================
+2026-07-23 20:23:44,740 - INFO - ✅ invoices_bp ثبت شد
+2026-07-23 20:23:44,749 - INFO - ✅ drugs_bp ثبت شد
+2026-07-23 20:23:44,757 - INFO - ✅ reports_bp ثبت شد
+2026-07-23 20:23:44,763 - INFO - ✅ returns_bp ثبت شد
+2026-07-23 20:23:44,771 - INFO - ✅ product_analysis_bp ثبت شد
+2026-07-23 20:23:44,861 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.101.140:5000
+2026-07-23 20:23:44,862 - INFO - [33mPress CTRL+C to quit[0m
+2026-07-23 20:23:46,079 - INFO - 127.0.0.1 - - [23/Jul/2026 20:23:46] "GET / HTTP/1.1" 200 -
+2026-07-23 20:23:46,297 - INFO - 127.0.0.1 - - [23/Jul/2026 20:23:46] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-07-23 20:23:52,822 - INFO - 127.0.0.1 - - [23/Jul/2026 20:23:52] "GET /api/health HTTP/1.1" 200 -
+2026-07-23 20:23:57,715 - INFO - 127.0.0.1 - - [23/Jul/2026 20:23:57] "GET /api/drugs/cardex?q=&filter=all HTTP/1.1" 200 -
+2026-07-23 20:24:08,519 - INFO - 127.0.0.1 - - [23/Jul/2026 20:24:08] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:24:13,140 - INFO - 127.0.0.1 - - [23/Jul/2026 20:24:13] "GET /api/reports/invoices?filter=today&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:24:22,174 - INFO - 127.0.0.1 - - [23/Jul/2026 20:24:22] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:24:33,729 - INFO - 127.0.0.1 - - [23/Jul/2026 20:24:33] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:24:45,940 - INFO - 127.0.0.1 - - [23/Jul/2026 20:24:45] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:24:57,152 - INFO - 127.0.0.1 - - [23/Jul/2026 20:24:57] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:25:05,974 - INFO - 127.0.0.1 - - [23/Jul/2026 20:25:05] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:25:36,131 - INFO - 127.0.0.1 - - [23/Jul/2026 20:25:36] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:26:06,010 - INFO - 127.0.0.1 - - [23/Jul/2026 20:26:06] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:26:35,806 - INFO - 127.0.0.1 - - [23/Jul/2026 20:26:35] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:27:06,883 - INFO - 127.0.0.1 - - [23/Jul/2026 20:27:06] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
+2026-07-23 20:27:40,972 - INFO - 127.0.0.1 - - [23/Jul/2026 20:27:40] "GET /api/reports/invoices?filter=all&limit=200 HTTP/1.1" 200 -
