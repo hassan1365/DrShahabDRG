@@ -1,0 +1,28 @@
+name: Release Update Package
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create update zip
+        run: |
+          mkdir -p dist
+          zip -r dist/update-${{ github.ref_name }}.zip backend/ templates/ run.py
+          if [ -d static ]; then zip -r dist/update-${{ github.ref_name }}.zip static/; fi
+          if [ -d frontend ]; then zip -r dist/update-${{ github.ref_name }}.zip frontend/; fi
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/update-${{ github.ref_name }}.zip
+          generate_release_notes: true

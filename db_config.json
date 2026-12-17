@@ -8,8 +8,12 @@
         "password": "No1234"
     },
     "crm_database": "ShahabDRG",
+    "github": {
+        "token": "ghp_توکن_واقعی_شما",
+        "repo": "hassan1365/DrShahabDRG"
+    },
     "app": {
-        "version": "1.0.48",
+        "version": "1.0.50",
         "app_name": "داروخانه شهاب",
         "fac_state": "1",
         "cart_cols": 2,
